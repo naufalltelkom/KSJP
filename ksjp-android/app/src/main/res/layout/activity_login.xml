@@ -243,7 +243,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="35 Siswa Terdaftar • Wali Kelas: Firda Ayu Nirmala, S.Kom"
+                    android:text="29 Siswa Terdaftar • Wali Kelas: Firda Ayu Nirmala, S.Kom"
                     android:textColor="@color/ksjp_text_muted"
                     android:textSize="12sp" />
             </LinearLayout>
