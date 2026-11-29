@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 const PREVIEW_SIZE = 256;
 const OUTPUT_SIZE = 320;
@@ -228,9 +229,14 @@ export default function ProfilePhotoModal({
     }
   };
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#061222]/75 backdrop-blur-xs">
-      <div className="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl coastal-glass-tile overflow-hidden shadow-2xl">
+  return createPortal(
+    <div
+      onClick={(e) => {
+        if (e.target === e.currentTarget && !saving) onClose();
+      }}
+      className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-[#061222]/70 backdrop-blur-xs"
+    >
+      <div className="ksjp-modal-pop w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-3xl coastal-glass-tile shadow-2xl">
         {/* Modal Header */}
         <div className="bg-gradient-to-r from-[#061222] to-[#123249] border-b border-[#2D5B75] text-white px-5 py-4 flex items-center justify-between">
           <div>
@@ -435,6 +441,7 @@ export default function ProfilePhotoModal({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

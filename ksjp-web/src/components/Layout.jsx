@@ -64,7 +64,7 @@ export default function Layout({
   useEffect(() => {
     setLiquidMorphing(true);
     if (morphTimerRef.current) clearTimeout(morphTimerRef.current);
-    morphTimerRef.current = setTimeout(() => setLiquidMorphing(false), 360);
+    morphTimerRef.current = setTimeout(() => setLiquidMorphing(false), 220);
     return () => {
       if (morphTimerRef.current) clearTimeout(morphTimerRef.current);
     };

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   CALENDAR_LEGEND_ITEMS,
   HARI_MINGGU,
@@ -403,69 +404,76 @@ export default function KalenderPage({ kalenderItems = [], externalSearch = '' }
         </div>
       </div>
 
-      {/* Modal Detail Agenda */}
-      {selectedModal && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-xs">
-          <div className="w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl overflow-hidden">
-            <div className="bg-gradient-to-r from-[#061222] to-[#123249] text-white px-6 py-4 flex items-center justify-between">
-              <div>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-white/80">
-                  Detail Agenda Kalender
+      {/* Modal Detail Agenda (Portal directly onto document.body so it's ALWAYS centered on screen) */}
+      {selectedModal &&
+        createPortal(
+          <div
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setSelectedModal(null);
+            }}
+            className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-[#061222]/65 backdrop-blur-xs"
+          >
+            <div className="ksjp-modal-pop w-full max-w-lg rounded-3xl bg-white shadow-2xl overflow-hidden">
+              <div className="bg-gradient-to-r from-[#061222] to-[#123249] text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-white/80">
+                    Detail Agenda Kalender
+                  </div>
+                  <h3 className="text-lg font-extrabold">{formatTanggalIndo(selectedModal.date)}</h3>
                 </div>
-                <h3 className="text-lg font-extrabold">{formatTanggalIndo(selectedModal.date)}</h3>
+                <button
+                  type="button"
+                  onClick={() => setSelectedModal(null)}
+                  className="p-1.5 rounded-full bg-white/15 hover:bg-white/25 cursor-pointer"
+                >
+                  <span className="material-symbols-outlined">close</span>
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setSelectedModal(null)}
-                className="p-1.5 rounded-full bg-white/15 hover:bg-white/25 cursor-pointer"
-              >
-                <span className="material-symbols-outlined">close</span>
-              </button>
-            </div>
 
-            <div className="p-6 space-y-3 max-h-[70vh] overflow-y-auto">
-              {selectedModal.events.map((ev) => {
-                const style = getCategoryStyle(ev.kategori, ev.sumber);
-                return (
-                  <div
-                    key={ev.id}
-                    className="rounded-2xl coastal-glass-subtile p-4 space-y-2"
-                  >
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${style.badge}`}>
-                        {style.label}
-                      </span>
-                      {ev.sumber === 'organisasi' && (
-                        <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold">
-                          Agenda {ev.penyelenggara}
+              <div className="p-6 space-y-3 max-h-[70dvh] overflow-y-auto">
+                {selectedModal.events.map((ev) => {
+                  const style = getCategoryStyle(ev.kategori, ev.sumber);
+                  return (
+                    <div
+                      key={ev.id}
+                      className="rounded-2xl coastal-glass-subtile p-4 space-y-2"
+                    >
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${style.badge}`}>
+                          {style.label}
                         </span>
+                        {ev.sumber === 'organisasi' && (
+                          <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold">
+                            Agenda {ev.penyelenggara}
+                          </span>
+                        )}
+                      </div>
+                      <h4 className="font-bold text-base text-on-surface">{ev.judul}</h4>
+                      <div className="text-xs text-secondary">
+                        Tanggal: {formatRentangTanggal(ev.tanggal_mulai, ev.tanggal_selesai)} •
+                        Target: {ev.target_kelas || 'Semua Kelas'}
+                      </div>
+                      {ev.deskripsi && (
+                        <p className="text-xs text-on-surface-variant leading-relaxed">
+                          {ev.deskripsi}
+                        </p>
                       )}
                     </div>
-                    <h4 className="font-bold text-base text-on-surface">{ev.judul}</h4>
-                    <div className="text-xs text-secondary">
-                      Tanggal: {formatRentangTanggal(ev.tanggal_mulai, ev.tanggal_selesai)} •
-                      Target: {ev.target_kelas || 'Semua Kelas'}
-                    </div>
-                    {ev.deskripsi && (
-                      <p className="text-xs text-on-surface-variant leading-relaxed">
-                        {ev.deskripsi}
-                      </p>
-                    )}
-                  </div>
-                );
-              })}
+                  );
+                })}
 
-              <button
-                type="button"
-                onClick={() => setSelectedModal(null)}
-                className="w-full rounded-xl bg-primary-container text-white py-2.5 text-sm font-semibold cursor-pointer"
-              >
-                Tutup
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedModal(null)}
+                  className="w-full rounded-xl bg-primary-container text-white py-2.5 text-sm font-semibold cursor-pointer"
+                >
+                  Tutup
+                </button>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

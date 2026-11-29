@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 const PwaContext = createContext(null);
 
@@ -84,9 +85,15 @@ export function PwaProvider({ children }) {
     <PwaContext.Provider value={value}>
       {children}
 
-      {guideOpen && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-xs">
-          <div className="w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl overflow-hidden animate-in">
+      {guideOpen &&
+        createPortal(
+          <div
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setGuideOpen(false);
+            }}
+            className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-[#061222]/65 backdrop-blur-xs"
+          >
+            <div className="ksjp-modal-pop w-full max-w-md rounded-3xl bg-white shadow-2xl overflow-hidden">
             <div className="bg-gradient-to-r from-primary to-primary-container text-white px-5 py-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
@@ -214,7 +221,8 @@ export function PwaProvider({ children }) {
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </PwaContext.Provider>
   );

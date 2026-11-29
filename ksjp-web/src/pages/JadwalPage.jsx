@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { fetchJadwal } from '../services/api';
 import {
   computeLiveSlotStatus,
@@ -98,17 +99,22 @@ export default function JadwalPage({ initialHarianData }) {
   const activePayload = payloadByKey[cacheKey] || null;
 
   const loadSchedule = async (nextMode = mode, nextDate = tanggal) => {
-    setLoading(true);
+    const key = `${nextMode}:${nextDate}`;
+    if (!payloadByKey[key]) {
+      setLoading(true);
+    }
     setError('');
     try {
       const res = await fetchJadwal({ mode: nextMode, tanggal: nextDate });
       if (res?.kelas) setKelasMeta(res.kelas);
       setPayloadByKey((prev) => ({
         ...prev,
-        [`${nextMode}:${nextDate}`]: res,
+        [key]: res,
       }));
     } catch (err) {
-      setError(err.message || 'Gagal memuat jadwal pelajaran.');
+      if (!payloadByKey[key]) {
+        setError(err.message || 'Gagal memuat jadwal pelajaran.');
+      }
     } finally {
       setLoading(false);
     }
@@ -579,77 +585,84 @@ export default function JadwalPage({ initialHarianData }) {
         </div>
       )}
 
-      {/* Modal Detail Sesi */}
-      {selectedSlot && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#061222]/65 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-3xl bg-white border border-[#E2E8F0] shadow-2xl overflow-hidden">
-            <div className="bg-gradient-to-r from-[#061222] to-[#123249] text-white px-6 py-4 flex items-center justify-between">
-              <div>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#EBF3F9]/80">
-                  Detail Slot Pelajaran • Jam ke-{selectedSlot.jam_ke}
-                </div>
-                <h3 className="text-lg font-extrabold">{selectedSlot.mata_pelajaran}</h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedSlot(null)}
-                className="p-1.5 rounded-full bg-white/15 hover:bg-white/25 cursor-pointer"
-              >
-                <span className="material-symbols-outlined">close</span>
-              </button>
-            </div>
-
-            <div className="p-6 space-y-4 text-sm">
-              <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-2xl coastal-glass-subtile p-3">
-                  <div className="text-[11px] text-slate-600">Waktu</div>
-                  <div className="font-bold text-[#061222] mt-0.5">
-                    {formatJamPendek(selectedSlot.jam_mulai)} –{' '}
-                    {formatJamPendek(selectedSlot.jam_selesai)} WIB
+      {/* Modal Detail Sesi (Portal directly onto document.body so it's ALWAYS centered on screen) */}
+      {selectedSlot &&
+        createPortal(
+          <div
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setSelectedSlot(null);
+            }}
+            className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-[#061222]/65 backdrop-blur-xs"
+          >
+            <div className="ksjp-modal-pop w-full max-w-lg max-h-[88dvh] overflow-y-auto rounded-3xl bg-white border border-[#E2E8F0] shadow-2xl">
+              <div className="bg-gradient-to-r from-[#061222] to-[#123249] text-white px-6 py-4 flex items-center justify-between sticky top-0 z-10">
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#EBF3F9]/80">
+                    Detail Slot Pelajaran • Jam ke-{selectedSlot.jam_ke}
                   </div>
+                  <h3 className="text-lg font-extrabold">{selectedSlot.mata_pelajaran}</h3>
                 </div>
-                <div className="rounded-2xl coastal-glass-subtile p-3">
-                  <div className="text-[11px] text-slate-600">Ruangan</div>
-                  <div className="font-bold text-[#123249] mt-0.5">{selectedSlot.ruangan}</div>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedSlot(null)}
+                  className="p-1.5 rounded-full bg-white/15 hover:bg-white/25 cursor-pointer"
+                >
+                  <span className="material-symbols-outlined">close</span>
+                </button>
               </div>
 
-              <div className="rounded-2xl coastal-glass-subtile p-3">
-                <div className="text-[11px] text-slate-600">Guru Pengampu</div>
-                <div className="font-bold text-[#061222] mt-0.5">{selectedSlot.nama_guru}</div>
-              </div>
-
-              {selectedSlot.is_momentum && (
-                <div className="rounded-2xl bg-[#FEF3C7] border border-[#F59E0B] p-4 space-y-2">
-                  <div className="flex items-center gap-2 text-xs font-extrabold text-[#061222]">
-                    <span className="material-symbols-outlined text-[18px]">bolt</span>
-                    JADWAL DINAMIS (MOMENTUM) —{' '}
-                    {getMomentumLabel(selectedSlot.status_perubahan)}
-                  </div>
-                  {selectedSlot.keterangan && (
-                    <p className="text-xs text-[#061222]">{selectedSlot.keterangan}</p>
-                  )}
-                  {selectedSlot.jadwal_reguler_asli && (
-                    <div className="text-xs text-slate-700 pt-1 border-t border-[#F59E0B]/40">
-                      Jadwal reguler awal: {selectedSlot.jadwal_reguler_asli.mata_pelajaran} •{' '}
-                      {selectedSlot.jadwal_reguler_asli.ruangan} (
-                      {selectedSlot.jadwal_reguler_asli.nama_guru})
+              <div className="p-6 space-y-4 text-sm">
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="rounded-2xl coastal-glass-subtile p-3">
+                    <div className="text-[11px] text-slate-600">Waktu</div>
+                    <div className="font-bold text-[#061222] mt-0.5">
+                      {formatJamPendek(selectedSlot.jam_mulai)} –{' '}
+                      {formatJamPendek(selectedSlot.jam_selesai)} WIB
                     </div>
-                  )}
+                  </div>
+                  <div className="rounded-2xl coastal-glass-subtile p-3">
+                    <div className="text-[11px] text-slate-600">Ruangan</div>
+                    <div className="font-bold text-[#123249] mt-0.5">{selectedSlot.ruangan}</div>
+                  </div>
                 </div>
-              )}
 
-              <button
-                type="button"
-                onClick={() => setSelectedSlot(null)}
-                className="w-full rounded-xl bg-[#123249] hover:bg-[#0D2638] py-2.5 text-sm font-semibold text-white cursor-pointer"
-              >
-                Tutup
-              </button>
+                <div className="rounded-2xl coastal-glass-subtile p-3">
+                  <div className="text-[11px] text-slate-600">Guru Pengampu</div>
+                  <div className="font-bold text-[#061222] mt-0.5">{selectedSlot.nama_guru}</div>
+                </div>
+
+                {selectedSlot.is_momentum && (
+                  <div className="rounded-2xl bg-[#FEF3C7] border border-[#F59E0B] p-4 space-y-2">
+                    <div className="flex items-center gap-2 text-xs font-extrabold text-[#061222]">
+                      <span className="material-symbols-outlined text-[18px]">bolt</span>
+                      JADWAL DINAMIS (MOMENTUM) —{' '}
+                      {getMomentumLabel(selectedSlot.status_perubahan)}
+                    </div>
+                    {selectedSlot.keterangan && (
+                      <p className="text-xs text-[#061222]">{selectedSlot.keterangan}</p>
+                    )}
+                    {selectedSlot.jadwal_reguler_asli && (
+                      <div className="text-xs text-slate-700 pt-1 border-t border-[#F59E0B]/40">
+                        Jadwal reguler awal: {selectedSlot.jadwal_reguler_asli.mata_pelajaran} •{' '}
+                        {selectedSlot.jadwal_reguler_asli.ruangan} (
+                        {selectedSlot.jadwal_reguler_asli.nama_guru})
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedSlot(null)}
+                  className="w-full rounded-xl bg-[#123249] hover:bg-[#0D2638] py-2.5 text-sm font-semibold text-white cursor-pointer"
+                >
+                  Tutup
+                </button>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </div>
   );
 }
