@@ -9,7 +9,9 @@ import android.widget.EditText
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import com.google.gson.Gson
 import com.smktelkom.ksjp.data.local.SessionManager
+import com.smktelkom.ksjp.data.model.BasicResponse
 import com.smktelkom.ksjp.data.model.KalenderFormRequest
 import com.smktelkom.ksjp.data.model.KalenderItemDto
 import com.smktelkom.ksjp.data.model.MomentumAdminDto
@@ -154,7 +156,8 @@ class DataFormActivity : AppCompatActivity() {
         lifecycleScope.launch {
             try {
                 val api = ApiClient.create(sessionManager)
-                val success: Boolean
+                var success = false
+                var errorDetail: String? = null
                 if (entityType == ENTITY_MOMENTUM) {
                     val mapel = binding.etMomMapel.text?.toString()?.trim().orEmpty()
                     val guru = binding.etMomGuru.text?.toString()?.trim().orEmpty()
@@ -188,11 +191,14 @@ class DataFormActivity : AppCompatActivity() {
                         api.createAdminMomentum(req)
                     }
                     success = resp.isSuccessful && resp.body()?.success == true
+                    if (!success) {
+                        errorDetail = parseErrorMessage(resp.errorBody()?.string(), resp.code())
+                    }
                 } else {
                     val judul = binding.etCalJudul.text?.toString()?.trim().orEmpty()
                     val tglMulai = binding.etCalTanggalMulai.text?.toString()?.trim().orEmpty()
                     val tglSelesai = binding.etCalTanggalSelesai.text?.toString()?.trim().orEmpty().ifBlank { tglMulai }
-                    val kategori = binding.actCalKategori.text?.toString()?.trim().orEmpty().ifBlank { "kegiatan_sekolah" }
+                    val kategori = binding.actCalKategori.text?.toString()?.trim().orEmpty().ifBlank { "agenda_organisasi" }
                     val penyelenggara = binding.etCalPenyelenggara.text?.toString()?.trim()
                     val isLibur = binding.switchCalLibur.isChecked
                     val deskripsi = binding.etCalDeskripsi.text?.toString()?.trim()
@@ -204,13 +210,11 @@ class DataFormActivity : AppCompatActivity() {
                     }
 
                     val user = sessionManager.getUser()
-                    val sumber = when (user?.role?.lowercase()) {
-                        "admin_organisasi" -> when (user.jabatanOrganisasi?.lowercase()) {
-                            "mpk" -> "mpk"
-                            "pramuka" -> "pramuka"
-                            else -> "osis"
-                        }
-                        else -> existingKalender?.sumber ?: "kurikulum"
+                    // Backend strict rule: sumber in:resmi_sekolah,organisasi
+                    val sumber = if (user?.role?.equals("admin_organisasi", ignoreCase = true) == true) {
+                        "organisasi"
+                    } else {
+                        "resmi_sekolah"
                     }
 
                     val req = KalenderFormRequest(
@@ -229,6 +233,9 @@ class DataFormActivity : AppCompatActivity() {
                         api.createAdminKalender(req)
                     }
                     success = resp.isSuccessful && resp.body()?.success == true
+                    if (!success) {
+                        errorDetail = parseErrorMessage(resp.errorBody()?.string(), resp.code())
+                    }
                 }
 
                 if (success) {
@@ -240,7 +247,11 @@ class DataFormActivity : AppCompatActivity() {
                     setResult(RESULT_OK)
                     finish()
                 } else {
-                    Toast.makeText(this@DataFormActivity, "Gagal menyimpan data. Periksa isian & izin akses.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        this@DataFormActivity,
+                        errorDetail ?: "Gagal menyimpan data. Periksa isian & izin akses.",
+                        Toast.LENGTH_LONG,
+                    ).show()
                 }
             } catch (ex: Exception) {
                 Toast.makeText(this@DataFormActivity, "Error: ${ex.message}", Toast.LENGTH_SHORT).show()
@@ -248,6 +259,15 @@ class DataFormActivity : AppCompatActivity() {
                 binding.btnSaveFormData.isEnabled = true
             }
         }
+    }
+
+    private fun parseErrorMessage(rawBody: String?, statusCode: Int): String {
+        val parsed = try {
+            rawBody?.let { Gson().fromJson(it, BasicResponse::class.java)?.message }
+        } catch (_: Exception) {
+            null
+        }
+        return parsed?.takeIf { it.isNotBlank() } ?: "Gagal menyimpan data (HTTP $statusCode)."
     }
 
     private fun pickDate(target: EditText) {
