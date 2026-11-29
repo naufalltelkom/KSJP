@@ -8,6 +8,7 @@ import {
   getCategoryStyle,
   getMomentumLabel,
   getRoleLabel,
+  getScheduleSlotTheme,
   toLocalDateString,
 } from '../utils/date';
 import { useAuth } from '../context/AuthContext';
@@ -342,26 +343,16 @@ export default function DashboardPage({
               </div>
             ) : (
               <div className="space-y-2.5">
-                {slotsWithLive.map(({ slot, live }, idx) => (
+                {slotsWithLive.map(({ slot, live }, idx) => {
+                  const theme = getScheduleSlotTheme(live);
+                  return (
                   <div
                     key={`${slot.id ?? 'm'}-${slot.momentum_id ?? idx}`}
-                    className={`rounded-2xl coastal-glass-subtile p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
-                      live.isLive
-                        ? '!border-[#F59E0B] ring-1 ring-[#F59E0B]/40'
-                        : slot.is_momentum
-                          ? '!border-[#123249]/35'
-                          : ''
-                    }`}
+                    className={`rounded-2xl coastal-glass-subtile border-l-[5px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${theme.cardClass}`}
                   >
                     <div className="flex items-start gap-3.5">
                       <div
-                        className={`px-3 py-2 rounded-xl text-center shrink-0 ${
-                          live.isLive
-                            ? 'bg-[#F59E0B] text-[#061222]'
-                            : slot.is_momentum
-                              ? 'bg-[#123249] text-white'
-                              : 'bg-white border border-[#E2E8F0] text-[#061222]'
-                        }`}
+                        className={`px-3 py-2 rounded-xl text-center shrink-0 ${theme.timeBox}`}
                       >
                         <div className="text-xs font-bold">
                           {formatJamPendek(slot.jam_mulai)}
@@ -390,9 +381,9 @@ export default function DashboardPage({
                             </span>
                           )}
 
-                          {!live.isLive && live.status === 'selesai' && (
-                            <span className="px-2 py-0.5 rounded-full bg-[#E2E8F0] text-slate-700 text-[10px] font-semibold">
-                              Selesai
+                          {!live.isLive && (
+                            <span className={`px-2 py-0.5 rounded-full text-[10px] ${theme.statusBadge}`}>
+                              {theme.label}
                             </span>
                           )}
                         </div>
@@ -416,7 +407,8 @@ export default function DashboardPage({
                       </div>
                     )}
                   </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>

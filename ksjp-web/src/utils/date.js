@@ -285,6 +285,63 @@ export function computeLiveSlotStatus(slot, targetDateStr, now = new Date()) {
   };
 }
 
+/**
+ * Pewarnaan seragam slot jadwal di semua hari:
+ * - Selesai -> Hijau (emerald)
+ * - Sedang Berlangsung (Live) -> Kuning (amber #F59E0B)
+ * - Mendatang / Akan Datang -> Merah (rose / #ba1a1a)
+ * - Istirahat (saat tidak live) -> Netral gelap/abu
+ */
+export function getScheduleSlotTheme(live) {
+  if (live?.isBreak) {
+    if (live.isLive) {
+      return {
+        cardClass: '!border-[#F59E0B] !border-l-[#F59E0B] ring-1 ring-[#F59E0B]/40 !bg-[#FEF9E7]/90',
+        weeklyClass: '!border-[#F59E0B] !border-l-[5px] !border-l-[#F59E0B] !bg-[#FEF3C7]/65',
+        timeBox: 'bg-[#F59E0B] text-[#061222]',
+        statusBadge: 'bg-[#F59E0B] text-[#061222] font-extrabold',
+        label: 'Istirahat • Live',
+      };
+    }
+
+    return {
+      cardClass: '!border-slate-300/80 !border-l-slate-500',
+      weeklyClass: '!border-slate-200 !border-l-[5px] !border-l-slate-500 bg-slate-50/70',
+      timeBox: 'bg-slate-100 border border-slate-300 text-slate-800',
+      statusBadge: 'bg-slate-200/80 text-slate-700 font-semibold',
+      label: live?.status === 'selesai' ? 'Selesai' : live?.status === 'akan_datang' ? 'Akan Datang' : 'Istirahat',
+    };
+  }
+
+  if (live?.isLive || live?.status === 'sedang_berlangsung') {
+    return {
+      cardClass: '!border-[#F59E0B] !border-l-[#F59E0B] ring-1 ring-[#F59E0B]/40 !bg-[#FEF9E7]/90',
+      weeklyClass: '!border-[#F59E0B] !border-l-[5px] !border-l-[#F59E0B] !bg-[#FEF3C7]/65',
+      timeBox: 'bg-[#F59E0B] text-[#061222] shadow-xs',
+      statusBadge: 'bg-[#F59E0B] text-[#061222] font-extrabold',
+      label: 'Sedang Berlangsung',
+    };
+  }
+
+  if (live?.status === 'selesai') {
+    return {
+      cardClass: '!border-emerald-300/90 !border-l-emerald-500 !bg-emerald-50/55',
+      weeklyClass: '!border-emerald-200 !border-l-[5px] !border-l-emerald-500 !bg-emerald-50/55',
+      timeBox: 'bg-emerald-100 border border-emerald-300 text-emerald-950',
+      statusBadge: 'bg-emerald-100 border border-emerald-300 text-emerald-800 font-bold',
+      label: 'Selesai',
+    };
+  }
+
+  return {
+    cardClass: '!border-rose-300/90 !border-l-[#ba1a1a] !bg-rose-50/55',
+    weeklyClass: '!border-rose-200 !border-l-[5px] !border-l-[#ba1a1a] !bg-rose-50/55',
+    timeBox: 'bg-rose-100 border border-rose-300 text-[#881337]',
+    statusBadge: 'bg-rose-100 border border-rose-300 text-[#ba1a1a] font-bold',
+    label: 'Akan Datang',
+  };
+}
+
 export function getMomentumLabel(status) {
   const map = {
     penggantian_guru: 'Penggantian Guru',

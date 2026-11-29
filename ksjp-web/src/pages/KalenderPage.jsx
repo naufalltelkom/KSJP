@@ -35,6 +35,8 @@ export default function KalenderPage({ kalenderItems = [], externalSearch = '' }
   const [kategori, setKategori] = useState('all');
   const [search, setSearch] = useState(externalSearch);
   const [selectedModal, setSelectedModal] = useState(null);
+  const [showOriginalImage, setShowOriginalImage] = useState(false);
+  const [originalZoom, setOriginalZoom] = useState(1);
   const [mobileMonthOnly, setMobileMonthOnly] = useState(true);
   const [mobileMonthIndex, setMobileMonthIndex] = useState(() => {
     const now = new Date();
@@ -131,6 +133,22 @@ export default function KalenderPage({ kalenderItems = [], externalSearch = '' }
               <span className="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant">
                 SMK Telkom Purwokerto • Juli 2026 – Juni 2027
               </span>
+            </div>
+
+            <div className="mt-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setOriginalZoom(1);
+                  setShowOriginalImage(true);
+                }}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#123249] hover:bg-[#0D2638] text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer"
+              >
+                <span className="material-symbols-outlined text-[18px] text-[#F59E0B]">
+                  image
+                </span>
+                Lihat Gambar Kalender Akademik Asli
+              </button>
             </div>
           </div>
 
@@ -466,6 +484,74 @@ export default function KalenderPage({ kalenderItems = [], externalSearch = '' }
                   type="button"
                   onClick={() => setSelectedModal(null)}
                   className="w-full rounded-xl bg-primary-container text-white py-2.5 text-sm font-semibold cursor-pointer"
+                >
+                  Tutup
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
+
+      {/* Lightbox Modal Gambar Kalender Pendidikan Asli */}
+      {showOriginalImage &&
+        createPortal(
+          <div
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setShowOriginalImage(false);
+            }}
+            className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-5 bg-[#061222]/80 backdrop-blur-xs"
+          >
+            <div className="ksjp-modal-pop w-full max-w-4xl max-h-[92dvh] flex flex-col rounded-3xl bg-white border border-[#2D5B75] shadow-2xl overflow-hidden">
+              <div className="bg-gradient-to-r from-[#061222] to-[#123249] text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                <div className="min-w-0">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-[#F59E0B]">
+                    DOKUMEN RESMI SMK TELKOM PURWOKERTO
+                  </div>
+                  <h3 className="text-sm sm:text-base font-extrabold text-white truncate">
+                    Kalender Pendidikan Asli T.A. 2026/2027
+                  </h3>
+                </div>
+
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setOriginalZoom((z) => (z === 1 ? 1.6 : z === 1.6 ? 2.2 : 1))}
+                    className="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-[16px]">
+                      {originalZoom > 1 ? 'zoom_in' : 'search'}
+                    </span>
+                    {Math.round(originalZoom * 100)}%
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowOriginalImage(false)}
+                    className="p-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white cursor-pointer"
+                    aria-label="Tutup gambar kalender asli"
+                  >
+                    <span className="material-symbols-outlined text-[20px]">close</span>
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex-1 overflow-auto bg-[#061222]/95 p-3 sm:p-4 flex items-start justify-center">
+                <img
+                  src="/images/kalender-akademik-asli.jpg"
+                  alt="Kalender Pendidikan Asli SMK Telkom Purwokerto T.A. 2026/2027"
+                  style={{ width: `${originalZoom * 100}%`, maxWidth: originalZoom === 1 ? '100%' : 'none' }}
+                  className="rounded-xl shadow-lg object-contain h-auto transition-[width] duration-150"
+                />
+              </div>
+
+              <div className="px-5 py-3 bg-[#EBF3F9] border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 shrink-0">
+                <span className="text-xs font-semibold text-[#123249]">
+                  Ketuk tombol zoom di atas untuk memperbesar rincian tanggal.
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowOriginalImage(false)}
+                  className="px-4 py-2 rounded-xl bg-[#123249] hover:bg-[#0D2638] text-white text-xs font-bold cursor-pointer"
                 >
                   Tutup
                 </button>

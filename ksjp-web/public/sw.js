@@ -1,8 +1,9 @@
-const CACHE_NAME = 'ksjp-stematel-shell-v22';
+const CACHE_NAME = 'ksjp-stematel-shell-v23';
 const APP_SHELL = [
   '/',
   '/manifest.webmanifest?v=5',
   '/favicon.svg?v=4',
+  '/images/kalender-akademik-asli.jpg',
   '/images/ksjp-logo-v4.png',
   '/images/ksjp-logo-v3.png',
   '/images/ksjp-logo.png',

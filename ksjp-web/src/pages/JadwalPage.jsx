@@ -7,6 +7,7 @@ import {
   formatJamPendek,
   formatTanggalIndo,
   getMomentumLabel,
+  getScheduleSlotTheme,
   toLocalDateString,
 } from '../utils/date';
 
@@ -15,7 +16,8 @@ const QUICK_WEEKDAYS = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
 function getDateForWeekdayInCurrentWeek(targetDayIndex) {
   const now = new Date();
   const currentDay = now.getDay();
-  const diffToMonday = currentDay === 0 ? -6 : 1 - currentDay;
+  // Jika hari Minggu, arahkan pill Senin-Jumat ke pekan aktif berikutnya agar status Akan Datang akurat
+  const diffToMonday = currentDay === 0 ? 1 : 1 - currentDay;
   const monday = new Date(now);
   monday.setDate(now.getDate() + diffToMonday);
   monday.setDate(monday.getDate() + targetDayIndex);
@@ -372,6 +374,22 @@ export default function JadwalPage({ initialHarianData }) {
         </div>
       )}
 
+      {/* Color Status Key (Berlaku di Semua Hari) */}
+      <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800">
+          <span className="w-2 h-2 rounded-full bg-emerald-500" />
+          Hijau: Selesai
+        </span>
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF3C7] border border-[#F59E0B] text-[#061222]">
+          <span className="w-2 h-2 rounded-full bg-[#F59E0B]" />
+          Kuning: Sedang Berlangsung
+        </span>
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 border border-rose-300 text-[#ba1a1a]">
+          <span className="w-2 h-2 rounded-full bg-[#ba1a1a]" />
+          Merah: Mendatang
+        </span>
+      </div>
+
       {/* Content: Harian Timeline vs Mingguan Grouped Cards */}
       {loading && !activePayload ? (
         mode === 'mingguan' ? <WeeklySkeletonGrid /> : <DailySkeletonList />
@@ -391,30 +409,18 @@ export default function JadwalPage({ initialHarianData }) {
             </div>
           ) : (
             <div className="space-y-3">
-              {filteredHarianSlots.map(({ slot, live }, idx) => (
+              {filteredHarianSlots.map(({ slot, live }, idx) => {
+                const theme = getScheduleSlotTheme(live);
+                return (
                 <div
                   key={`${slot.id ?? 'm'}-${slot.momentum_id ?? idx}`}
                   onClick={() => setSelectedSlot(slot)}
-                  className={`rounded-2xl coastal-glass-tile overflow-hidden flex cursor-pointer border-l-[6px] ${
-                    live.isLive
-                      ? 'border-[#F59E0B] border-l-[#F59E0B]'
-                      : slot.is_momentum
-                        ? 'border-l-[#123249]'
-                        : live.isBreak
-                          ? 'border-l-[#E2E8F0]'
-                          : 'border-l-[#123249]/40'
-                  }`}
+                  className={`rounded-2xl coastal-glass-tile overflow-hidden flex cursor-pointer border-l-[6px] ${theme.cardClass}`}
                 >
                   <div className="flex-1 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="flex items-start gap-4">
                       <div
-                        className={`rounded-xl px-3.5 py-2.5 text-center shrink-0 ${
-                          live.isLive
-                            ? 'bg-[#F59E0B] text-[#061222]'
-                            : slot.is_momentum
-                              ? 'bg-[#123249] text-white'
-                              : 'bg-[#EBF3F9] border border-[#E2E8F0] text-[#061222]'
-                        }`}
+                        className={`rounded-xl px-3.5 py-2.5 text-center shrink-0 ${theme.timeBox}`}
                       >
                         <div className="text-sm font-extrabold">
                           {formatJamPendek(slot.jam_mulai)}
@@ -433,7 +439,7 @@ export default function JadwalPage({ initialHarianData }) {
                           {live.isLive && (
                             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#F59E0B] text-[#061222] text-[11px] font-extrabold">
                               <span className="w-1.5 h-1.5 rounded-full bg-[#061222] animate-ping" />
-                              Live
+                              Sedang Berlangsung
                             </span>
                           )}
 
@@ -449,14 +455,8 @@ export default function JadwalPage({ initialHarianData }) {
                           )}
 
                           {!live.isLive && (
-                            <span
-                              className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
-                                live.status === 'selesai'
-                                  ? 'bg-[#E2E8F0] text-slate-700'
-                                  : 'bg-[#EBF3F9] text-[#123249]'
-                              }`}
-                            >
-                              {live.label}
+                            <span className={`px-2.5 py-0.5 rounded-full text-[10px] ${theme.statusBadge}`}>
+                              {theme.label}
                             </span>
                           )}
                         </div>
@@ -500,7 +500,8 @@ export default function JadwalPage({ initialHarianData }) {
                     </div>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
@@ -539,33 +540,27 @@ export default function JadwalPage({ initialHarianData }) {
                   <div className="space-y-2.5">
                     {daySlots.map((slot, idx) => {
                       const live = computeLiveSlotStatus(slot, day.tanggal, now);
+                      const theme = getScheduleSlotTheme(live);
                       return (
                         <div
                           key={`${day.tanggal}-${idx}`}
                           onClick={() => setSelectedSlot(slot)}
-                          className={`rounded-xl coastal-glass-subtile p-3 cursor-pointer ${
-                            live.isLive
-                              ? 'border-[#F59E0B] ring-1 ring-[#F59E0B]/35'
-                              : slot.is_momentum
-                                ? 'border-[#123249]/40'
-                                : ''
-                          }`}
+                          className={`rounded-xl coastal-glass-subtile p-3 cursor-pointer ${theme.weeklyClass}`}
                         >
                           <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
                             <span className="text-[#123249]">
                               {formatJamPendek(slot.jam_mulai)} – {formatJamPendek(slot.jam_selesai)}
                             </span>
-                            {live.isLive ? (
-                              <span className="px-2 py-0.5 rounded-full bg-[#F59E0B] text-[#061222] text-[10px] font-extrabold">
-                                LIVE
-                              </span>
-                            ) : (
-                              slot.is_momentum && (
+                            <div className="flex items-center gap-1">
+                              {slot.is_momentum && (
                                 <span className="px-2 py-0.5 rounded-full bg-[#123249] text-white text-[10px]">
                                   MOMENTUM
                                 </span>
-                              )
-                            )}
+                              )}
+                              <span className={`px-2 py-0.5 rounded-full text-[10px] ${theme.statusBadge}`}>
+                                {live.isLive ? 'LIVE' : theme.label}
+                              </span>
+                            </div>
                           </div>
                           <div className="font-bold text-xs text-[#061222] mt-1">
                             {slot.mata_pelajaran}

@@ -1,5 +1,5 @@
 <x-filament-widgets::widget>
-    <div style="border-radius:18px;background:#ffffff;border:1px solid #e5e7eb;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,0.03);display:flex;flex-direction:column;gap:16px;color:#191c1d;">
+    <div class="ksjp-cal-light-card" style="border-radius:18px;background:#ffffff;border:1px solid #e5e7eb;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,0.03);display:flex;flex-direction:column;gap:16px;color:#191c1d;">
         {{-- Header & Controls (Coastal Midnight + Pale Ice-White) --}}
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
             <div>

@@ -773,6 +773,83 @@
     .fi-simple-main {
         background-color: #123249 !important;
         border: 1px solid #2d5b75 !important;
+        color: #f1f5f9 !important;
+    }
+
+    /* Global Broken White Text Contrast over Deep Midnight (#061222) & Coastal Navy (#123249) */
+    .fi-header-heading,
+    .fi-section-header-heading,
+    .fi-wi-stats-overview-stat-value,
+    .fi-account-widget-heading,
+    .fi-simple-header-heading,
+    .fi-modal-heading,
+    .fi-ta-header-cell-label,
+    .fi-ta-cell-primary,
+    .fi-main :is(h1, h2, h3, h4, th, strong, .fi-fo-field-wrp-label span):not(.ksjp-cal-light-card):not(.ksjp-cal-light-card *):not(.fi-btn.fi-color-primary):not(.fi-btn.fi-color-primary *):not(.fi-badge):not(.fi-badge *):not(.fi-avatar):not(.fi-avatar *),
+    .fi-simple-main :is(h1, h2, h3, label, .fi-fo-field-wrp-label span) {
+        color: #f4f6f9 !important;
+    }
+
+    .fi-header-subheading,
+    .fi-breadcrumbs-item-label,
+    .fi-breadcrumbs-item-separator,
+    .fi-section-header-description,
+    .fi-wi-stats-overview-stat-label,
+    .fi-wi-stats-overview-stat-description,
+    .fi-ta-cell,
+    .fi-ta-text-item-label,
+    .fi-ta-empty-state-heading,
+    .fi-ta-empty-state-description,
+    .fi-pagination-overview,
+    .fi-fo-field-wrp-helper-text,
+    .fi-fo-field-wrp-hint,
+    .fi-modal-description,
+    .fi-dropdown-list-item-label,
+    .fi-main :is(p, td, label, .text-gray-950, .text-gray-900, .text-gray-800, .text-gray-700, .text-gray-600, .text-gray-500, .text-zinc-900, .text-zinc-700, .text-zinc-500):not(.ksjp-cal-light-card):not(.ksjp-cal-light-card *):not(.fi-btn.fi-color-primary):not(.fi-btn.fi-color-primary *):not(.fi-badge):not(.fi-badge *):not(.fi-avatar):not(.fi-avatar *),
+    .fi-simple-main :is(p, span, a):not(.fi-btn.fi-color-primary):not(.fi-btn.fi-color-primary *) {
+        color: #e2e8f0 !important;
+    }
+
+    /* Filament Outlined / Gray Secondary Buttons over #061222 / #123249 (e.g. Sign out, Filter, Export, Columns) */
+    .fi-main .fi-btn.fi-color-gray:not(.ksjp-cal-light-card *),
+    .fi-main .fi-icon-btn:not(.ksjp-cal-light-card *),
+    .fi-dropdown-panel .fi-dropdown-list-item,
+    .fi-dropdown-panel .fi-dropdown-list-item * {
+        color: #f1f5f9 !important;
+    }
+
+    .fi-main .fi-btn.fi-color-gray:not(.ksjp-cal-light-card *) {
+        background-color: #0b1f34 !important;
+        border: 1px solid #2d5b75 !important;
+    }
+
+    /* Dark Coastal Navy Inputs & Search Bars inside Filament Forms / Tables / Modals */
+    .fi-main .fi-input-wrp:not(.ksjp-cal-light-card *),
+    .fi-modal-window .fi-input-wrp {
+        background-color: #0b1f34 !important;
+        border: 1px solid #2d5b75 !important;
+        color: #f1f5f9 !important;
+    }
+
+    .fi-main :is(input, select, textarea):not(.ksjp-cal-light-card *),
+    .fi-modal-window :is(input, select, textarea) {
+        color: #f1f5f9 !important;
+    }
+
+    .fi-main :is(input, textarea)::placeholder:not(.ksjp-cal-light-card *) {
+        color: #94a3b8 !important;
+    }
+
+    .fi-ta-header-row,
+    .fi-ta-header-toolbar,
+    .fi-ta-filters-above-content-ctn,
+    .fi-pagination {
+        background-color: #0d263d !important;
+        border-color: #2d5b75 !important;
+    }
+
+    .fi-ta-row:hover {
+        background-color: rgba(255, 255, 255, 0.05) !important;
     }
 
     /* Strict Contrast Rule: Deep Midnight #061222 bold text/icons inside Warm Amber #F59E0B CTA buttons */
