@@ -43,7 +43,7 @@
                 </a>
 
                 <a href="https://ksjp-web.vercel.app" target="_blank" rel="noreferrer" class="ksjp-fi-dot-row">
-                    <span class="ksjp-fi-dot is-rose"></span>
+                    <span class="ksjp-fi-dot is-amber"></span>
                     <span x-show="$store.sidebar.isOpen" class="ksjp-fi-dot-text">Bel Real-Time</span>
                     <span x-show="$store.sidebar.isOpen" class="ksjp-fi-dot-badge">1x Lock</span>
                     <span x-show="! $store.sidebar.isOpen" class="ksjp-fi-tooltip">Bel Real-Time • 1x Lock</span>

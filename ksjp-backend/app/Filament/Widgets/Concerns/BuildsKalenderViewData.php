@@ -48,15 +48,15 @@ trait BuildsKalenderViewData
     protected function legendItems(): array
     {
         return [
-            ['label' => 'Libur Umum / Cuti Bersama', 'dotStyle' => 'background:#ba1a1a;'],
-            ['label' => 'Libur Tahun / Akhir Semester', 'dotStyle' => 'background:#ffffff;border:2px solid #ba1a1a;'],
-            ['label' => 'Hari Pertama Masuk Sekolah', 'dotStyle' => 'background:#fbbf24;'],
-            ['label' => 'Upacara Hari Besar Nasional', 'dotStyle' => 'background:#ffdad7;border:1px solid rgba(177,0,25,0.45);'],
-            ['label' => 'PSTS / PSAS / TKA / PSAJ / UKK', 'dotStyle' => 'background:#eff6ff;border:1px solid #3b82f6;'],
-            ['label' => 'Penyerahan Raport (LHB)', 'dotStyle' => 'background:#2563eb;'],
+            ['label' => 'Libur Umum / Cuti Bersama', 'dotStyle' => 'background:#123249;'],
+            ['label' => 'Libur Tahun / Akhir Semester', 'dotStyle' => 'background:#ffffff;border:2px solid #123249;'],
+            ['label' => 'Hari Pertama Masuk Sekolah', 'dotStyle' => 'background:#f59e0b;'],
+            ['label' => 'Upacara Hari Besar Nasional', 'dotStyle' => 'background:#ebf3f9;border:1px solid #2d5b75;'],
+            ['label' => 'PSTS / PSAS / TKA / PSAJ / UKK', 'dotStyle' => 'background:#ebf3f9;border:1px solid #2d5b75;'],
+            ['label' => 'Penyerahan Raport (LHB)', 'dotStyle' => 'background:#061222;'],
             ['label' => 'Libur Ramadhan / Idul Fitri', 'dotStyle' => 'background:#34d399;'],
-            ['label' => 'PKL / Prakerin', 'dotStyle' => 'background:#a8a29e;'],
-            ['label' => 'HUT SMK Telkom', 'dotStyle' => 'background:#fb7185;'],
+            ['label' => 'PKL / Prakerin', 'dotStyle' => 'background:#94a3b8;'],
+            ['label' => 'HUT SMK Telkom', 'dotStyle' => 'background:#fbbf24;border:1px solid #f59e0b;'],
             ['label' => 'Agenda Organisasi (OSIS/MPK/Pramuka)', 'dotStyle' => 'background:#f59e0b;'],
         ];
     }
@@ -69,41 +69,41 @@ trait BuildsKalenderViewData
         if ($sumber === 'organisasi' || $kategori === 'agenda_organisasi') {
             return [
                 'label' => 'Agenda Organisasi',
-                'cellStyle' => 'background:#fef3c7;color:#78350f;font-weight:700;',
-                'badgeStyle' => 'background:#fffbeb;color:#92400e;border:1px solid #fde68a;',
+                'cellStyle' => 'background:#f59e0b;color:#061222;font-weight:800;',
+                'badgeStyle' => 'background:#f59e0b;color:#061222;font-weight:800;',
             ];
         }
 
         return match ($kategori) {
             'libur_umum' => [
                 'label' => 'Libur Umum',
-                'cellStyle' => 'background:#ba1a1a;color:#ffffff;font-weight:700;',
-                'badgeStyle' => 'background:#fef2f2;color:#ba1a1a;border:1px solid #fecaca;',
+                'cellStyle' => 'background:#123249;color:#ffffff;font-weight:700;',
+                'badgeStyle' => 'background:#123249;color:#ffffff;',
             ],
             'libur_tahun_pelajaran', 'libur_semester' => [
                 'label' => 'Libur Semester / Tahun',
-                'cellStyle' => 'background:#ffffff;color:#ba1a1a;border:2px solid #ba1a1a;font-weight:700;',
-                'badgeStyle' => 'background:#fff1f2;color:#ba1a1a;border:1px solid #fecdd3;',
+                'cellStyle' => 'background:#ffffff;color:#123249;border:2px solid #123249;font-weight:700;',
+                'badgeStyle' => 'background:#ebf3f9;color:#123249;border:1px solid #2d5b75;',
             ],
             'masuk_sekolah' => [
                 'label' => 'Hari Pertama Masuk',
-                'cellStyle' => 'background:#fbbf24;color:#191c1d;font-weight:800;',
-                'badgeStyle' => 'background:#fef3c7;color:#78350f;',
+                'cellStyle' => 'background:#f59e0b;color:#061222;font-weight:800;',
+                'badgeStyle' => 'background:#f59e0b;color:#061222;font-weight:800;',
             ],
             'upacara' => [
                 'label' => 'Upacara Nasional',
-                'cellStyle' => 'background:#ffdad7;color:#b10019;font-weight:700;',
-                'badgeStyle' => 'background:#ffdad7;color:#b10019;',
+                'cellStyle' => 'background:#ebf3f9;color:#123249;border:1px solid #2d5b75;font-weight:700;',
+                'badgeStyle' => 'background:#ebf3f9;color:#123249;border:1px solid #2d5b75;',
             ],
             'ujian_asesmen', 'ukk' => [
                 'label' => $kategori === 'ukk' ? 'Perkiraan UKK' : 'Asesmen / Ujian',
-                'cellStyle' => 'background:#eff6ff;color:#1d4ed8;border:1px solid #60a5fa;font-weight:700;',
-                'badgeStyle' => 'background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;',
+                'cellStyle' => 'background:#ebf3f9;color:#123249;border:1px solid #2d5b75;font-weight:700;',
+                'badgeStyle' => 'background:#ebf3f9;color:#123249;border:1px solid #2d5b75;',
             ],
             'penyerahan_lhb' => [
                 'label' => 'Penyerahan LHB',
-                'cellStyle' => 'background:#2563eb;color:#ffffff;font-weight:700;',
-                'badgeStyle' => 'background:#2563eb;color:#ffffff;',
+                'cellStyle' => 'background:#061222;color:#ffffff;font-weight:700;',
+                'badgeStyle' => 'background:#061222;color:#ffffff;',
             ],
             'ramadhan_idul_fitri' => [
                 'label' => 'Ramadhan / Idul Fitri',
@@ -112,18 +112,18 @@ trait BuildsKalenderViewData
             ],
             'pkl' => [
                 'label' => 'PKL / Prakerin',
-                'cellStyle' => 'background:#e7e5e4;color:#292524;font-weight:700;',
-                'badgeStyle' => 'background:#f5f5f4;color:#44403c;',
+                'cellStyle' => 'background:#e2e8f0;color:#061222;font-weight:700;',
+                'badgeStyle' => 'background:#f1f5f9;color:#123249;',
             ],
             'hut_sekolah' => [
                 'label' => 'HUT SMK Telkom',
-                'cellStyle' => 'background:#ffe4e6;color:#b10019;font-weight:800;',
-                'badgeStyle' => 'background:#ffe4e6;color:#b10019;',
+                'cellStyle' => 'background:#fef3c7;color:#061222;border:1px solid #f59e0b;font-weight:800;',
+                'badgeStyle' => 'background:#fef3c7;color:#061222;border:1px solid #f59e0b;',
             ],
             default => [
                 'label' => 'Kegiatan Sekolah',
-                'cellStyle' => 'background:#f3f4f6;color:#1f2937;font-weight:600;',
-                'badgeStyle' => 'background:#f3f4f6;color:#374151;',
+                'cellStyle' => 'background:#ebf3f9;color:#123249;font-weight:600;',
+                'badgeStyle' => 'background:#ebf3f9;color:#123249;',
             ],
         };
     }

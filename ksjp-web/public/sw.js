@@ -1,13 +1,13 @@
-const CACHE_NAME = 'ksjp-stematel-shell-v16';
+const CACHE_NAME = 'ksjp-stematel-shell-v17';
 const APP_SHELL = [
   '/',
-  '/manifest.webmanifest?v=2',
-  '/favicon.svg?v=2',
-  '/images/ksjp-logo-v2.png',
+  '/manifest.webmanifest?v=3',
+  '/favicon.svg?v=3',
+  '/images/ksjp-logo-v3.png',
   '/images/ksjp-logo.png',
-  '/icons/ksjp-icon-192-v2.png',
-  '/icons/ksjp-icon-512-v2.png',
-  '/icons/ksjp-apple-touch-icon-v2.png',
+  '/icons/ksjp-icon-192-v3.png',
+  '/icons/ksjp-icon-512-v3.png',
+  '/icons/ksjp-apple-touch-icon-v3.png',
   '/icons/icon-192.png',
   '/icons/apple-touch-icon.png',
 ];
@@ -104,8 +104,8 @@ self.addEventListener('push', (event) => {
   const title = payload.title || 'KSJP SMK Telkom Purwokerto';
   const options = {
     body: payload.body || 'Ada pembaruan jadwal atau kalender terbaru.',
-    icon: '/icons/ksjp-icon-192-v2.png',
-    badge: '/icons/ksjp-icon-192-v2.png',
+    icon: '/icons/ksjp-icon-192-v3.png',
+    badge: '/icons/ksjp-icon-192-v3.png',
     tag: payload.tag || 'ksjp-push',
     renotify: Boolean(payload.renotify),
     vibrate: [200, 100, 200],

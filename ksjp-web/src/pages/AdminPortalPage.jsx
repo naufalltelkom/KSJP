@@ -3,8 +3,8 @@ import { useAuth } from '../context/AuthContext';
 import { createFilamentSso } from '../services/api';
 
 /**
- * Halaman Admin Terintegrasi yang langsung menampilkan panel Filament Admin
- * (tanpa perlu berpindah ke website eksternal maupun tombol "Buka Filament Admin Penuh").
+ * Halaman Admin Terintegrasi dengan tema Deep Midnight (#061222) + Deep Coastal Navy (#123249)
+ * dan border pemisah #2D5B75. Langsung menampilkan Filament Admin tanpa tombol link eksternal.
  */
 export default function AdminPortalPage() {
   const { user } = useAuth();
@@ -39,18 +39,18 @@ export default function AdminPortalPage() {
 
   return (
     <div className="flex-1 flex flex-col min-h-0 w-full">
-      <div className="h-[calc(100dvh-180px)] lg:h-[calc(100dvh-118px)] min-h-[480px] flex flex-col rounded-[24px] sm:rounded-[28px] bg-[#09090b] border border-white/12 shadow-2xl overflow-hidden">
-        {/* Compact Dark Filament Header Strip */}
-        <div className="px-4 py-2.5 bg-[#121216] border-b border-white/10 flex flex-wrap items-center justify-between gap-2 text-white shrink-0">
+      <div className="h-[calc(100dvh-180px)] lg:h-[calc(100dvh-118px)] min-h-[480px] flex flex-col rounded-[24px] sm:rounded-[28px] bg-[#061222] border border-[#2D5B75] shadow-2xl overflow-hidden">
+        {/* Compact Coastal Navy Header Strip over Deep Midnight */}
+        <div className="px-4 py-2.5 bg-[#123249] border-b border-[#2D5B75] flex flex-wrap items-center justify-between gap-2 text-white shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)] shrink-0" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#F59E0B] shadow-[0_0_8px_rgba(245,158,11,0.85)] shrink-0" />
             <div className="min-w-0">
-              <div className="text-xs sm:text-sm font-extrabold tracking-tight truncate">
+              <div className="text-xs sm:text-sm font-extrabold tracking-tight text-white truncate">
                 {isGuru
                   ? 'Filament Admin • Guru & Wali Kelas'
                   : 'Filament Admin • Organisasi (OSIS / MPK / Pramuka)'}
               </div>
-              <div className="text-[10px] sm:text-[11px] text-zinc-400 truncate">
+              <div className="text-[10px] sm:text-[11px] text-[#EBF3F9]/80 truncate">
                 {user?.nama_lengkap} • Sinkronisasi Langsung Database KSJP
               </div>
             </div>
@@ -59,7 +59,7 @@ export default function AdminPortalPage() {
           <button
             type="button"
             onClick={loadFilamentSession}
-            className="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/18 border border-white/15 text-xs font-bold text-white inline-flex items-center gap-1.5 transition cursor-pointer shrink-0"
+            className="px-3 py-1.5 rounded-full bg-[#061222] hover:bg-[#0B1D36] border border-[#2D5B75] text-xs font-bold text-white inline-flex items-center gap-1.5 transition cursor-pointer shrink-0"
           >
             <span className="material-symbols-outlined text-[15px]">refresh</span>
             <span>Muat Ulang</span>
@@ -67,12 +67,12 @@ export default function AdminPortalPage() {
         </div>
 
         {error && (
-          <div className="m-4 rounded-2xl bg-red-950/60 border border-red-500/35 px-4 py-3 text-xs font-semibold text-rose-200 flex items-center justify-between gap-3">
+          <div className="m-4 rounded-2xl bg-[#123249] border border-[#F59E0B] px-4 py-3 text-xs font-semibold text-white flex items-center justify-between gap-3">
             <span>{error}</span>
             <button
               type="button"
               onClick={loadFilamentSession}
-              className="px-3 py-1 rounded-full bg-[#d91e2a] text-white text-[11px] font-bold cursor-pointer shrink-0"
+              className="px-3 py-1 rounded-full bg-[#F59E0B] text-[#061222] text-[11px] font-extrabold cursor-pointer shrink-0"
             >
               Coba Lagi
             </button>
@@ -80,14 +80,14 @@ export default function AdminPortalPage() {
         )}
 
         {/* Direct Embedded Filament Admin Viewport */}
-        <div className="relative flex-1 min-h-0 bg-[#09090b] flex flex-col">
+        <div className="relative flex-1 min-h-0 bg-[#061222] flex flex-col">
           {(loading || (ssoUrl && !iframeLoaded)) && (
-            <div className="absolute inset-0 z-10 bg-[#09090b] flex flex-col items-center justify-center gap-3 text-white p-6">
-              <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#d91e2a] to-[#930012] flex items-center justify-center shadow-lg shadow-rose-900/40 animate-pulse">
+            <div className="absolute inset-0 z-10 bg-[#061222] flex flex-col items-center justify-center gap-3 text-white p-6">
+              <div className="w-11 h-11 rounded-2xl bg-[#123249] border border-[#2D5B75] text-[#F59E0B] flex items-center justify-center shadow-lg animate-pulse">
                 <span className="material-symbols-outlined text-[24px]">admin_panel_settings</span>
               </div>
-              <div className="text-sm font-bold">Menyiapkan Filament Admin KSJP...</div>
-              <div className="text-xs text-zinc-400 text-center max-w-sm">
+              <div className="text-sm font-bold text-white">Menyiapkan Filament Admin KSJP...</div>
+              <div className="text-xs text-[#EBF3F9]/75 text-center max-w-sm">
                 Menghubungkan sesi pengelola langsung ke panel Filament tanpa perlu login ulang.
               </div>
             </div>
@@ -99,7 +99,7 @@ export default function AdminPortalPage() {
               src={ssoUrl}
               title="KSJP Stematel — Filament Admin"
               onLoad={() => setIframeLoaded(true)}
-              className="w-full flex-1 min-h-0 border-0 bg-[#09090b]"
+              className="w-full flex-1 min-h-0 border-0 bg-[#061222]"
               allow="fullscreen"
             />
           )}

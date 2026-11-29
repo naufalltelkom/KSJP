@@ -3,27 +3,29 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  --color-primary: #b10019;
-  --color-primary-container: #d91e2a;
-  --color-primary-fixed: #ffdad7;
-  --color-on-primary-fixed: #410004;
-  --color-surface-tint: #c0001c;
-  --color-tertiary: #a52522;
-  --color-tertiary-container: #c73e37;
+  /* Hardened Coastal Midnight + Warm Amber 60/30/10 System */
+  --color-primary: #123249;
+  --color-primary-container: #123249;
+  --color-primary-fixed: #EBF3F9;
+  --color-on-primary-fixed: #061222;
+  --color-surface-tint: #0E283B;
+  --color-tertiary: #061222;
+  --color-tertiary-container: #1B4666;
 
-  --color-surface: #f8f9fa;
-  --color-surface-lowest: #ffffff;
-  --color-surface-low: #f3f4f5;
-  --color-surface-container: #edeeef;
-  --color-surface-high: #e7e8e9;
-  --color-surface-highest: #e1e3e4;
+  --color-surface: #FAFBFD;
+  --color-surface-lowest: #FFFFFF;
+  --color-surface-low: #EBF3F9;
+  --color-surface-container: #EBF3F9;
+  --color-surface-high: #E2E8F0;
+  --color-surface-highest: #CBD5E1;
 
-  --color-on-surface: #191c1d;
-  --color-on-surface-variant: #5c3f3d;
-  --color-secondary: #5e5e67;
-  --color-secondary-container: #e0dee9;
-  --color-on-secondary-container: #62626b;
-  --color-outline-variant: #e6bdb9;
+  --color-on-surface: #061222;
+  --color-on-surface-variant: #123249;
+  --color-secondary: #475569;
+  --color-secondary-container: #EBF3F9;
+  --color-on-secondary-container: #123249;
+  --color-outline-variant: #E2E8F0;
+  --color-accent-amber: #F59E0B;
 }
 
 @layer base {
@@ -59,22 +61,22 @@
 }
 
 /* ============================================================
-   Glassy Sidebar V10 — SMK Telkom Crimson Theme
+   Glassy Sidebar V10 — Coastal Midnight Theme (#123249 -> #061222)
    ============================================================ */
 .glassy-sidebar-shell {
   background: linear-gradient(
     180deg,
-    rgba(217, 30, 42, 0.90) 0%,
-    rgba(162, 16, 30, 0.93) 34%,
-    rgba(58, 9, 17, 0.97) 100%
+    rgba(22, 61, 89, 0.96) 0%,
+    rgba(18, 50, 73, 0.98) 46%,
+    rgba(6, 18, 34, 0.99) 100%
   );
   backdrop-filter: blur(22px) saturate(165%);
   -webkit-backdrop-filter: blur(22px) saturate(165%);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  border: 1px solid #2D5B75;
   box-shadow:
-    0 24px 60px -14px rgba(88, 12, 22, 0.40),
-    0 8px 20px -6px rgba(65, 0, 4, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.46);
+    0 24px 60px -14px rgba(6, 18, 34, 0.45),
+    0 8px 20px -6px rgba(6, 18, 34, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
   transition:
     width 320ms cubic-bezier(0.22, 1, 0.36, 1),
     border-radius 320ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -84,8 +86,8 @@
 .glassy-pill {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.14);
-  color: rgba(255, 255, 255, 0.94);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
   transition:
     background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -95,22 +97,22 @@
 }
 
 .glassy-pill:hover {
-  background: rgba(255, 255, 255, 0.20);
-  border-color: rgba(255, 255, 255, 0.36);
-  color: #ffffff;
+  background: rgba(45, 91, 117, 0.45);
+  border-color: #2D5B75;
+  color: #FFFFFF;
   transform: translateX(2px);
   box-shadow:
-    0 6px 18px rgba(65, 0, 4, 0.26),
-    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+    0 6px 18px rgba(6, 18, 34, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 .glassy-tab-active {
   position: relative;
-  background: #ffffff;
-  color: #191c1d;
-  border: 1px solid #ffffff;
+  background: #FAFBFD;
+  color: #061222;
+  border: 1px solid #FAFBFD;
   border-radius: 9999px 0 0 9999px;
-  box-shadow: -6px 6px 20px rgba(65, 0, 4, 0.22);
+  box-shadow: -6px 6px 20px rgba(6, 18, 34, 0.24);
   transition: all 240ms cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 2;
 }
@@ -127,35 +129,35 @@
 
 .glassy-tab-active::before {
   top: -16px;
-  background: radial-gradient(circle at 0 0, transparent 15.5px, #ffffff 16px);
+  background: radial-gradient(circle at 0 0, transparent 15.5px, #FAFBFD 16px);
 }
 
 .glassy-tab-active::after {
   bottom: -16px;
-  background: radial-gradient(circle at 0 100%, transparent 15.5px, #ffffff 16px);
+  background: radial-gradient(circle at 0 100%, transparent 15.5px, #FAFBFD 16px);
 }
 
 .glassy-circle-btn {
   background: rgba(255, 255, 255, 0.10);
-  border: 1px solid rgba(255, 255, 255, 0.20);
-  color: rgba(255, 255, 255, 0.94);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(45, 91, 117, 0.85);
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
   transition: all 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .glassy-circle-btn:hover {
-  background: rgba(255, 255, 255, 0.26);
-  border-color: rgba(255, 255, 255, 0.52);
+  background: rgba(45, 91, 117, 0.65);
+  border-color: #F59E0B;
   box-shadow:
-    0 0 18px rgba(253, 164, 175, 0.48),
-    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    0 0 16px rgba(245, 158, 11, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
 }
 
 .glassy-circle-active {
-  background: #ffffff;
-  color: #191c1d;
-  border: 1px solid #ffffff;
-  box-shadow: 0 6px 18px rgba(65, 0, 4, 0.30);
+  background: #FAFBFD;
+  color: #061222;
+  border: 1px solid #FAFBFD;
+  box-shadow: 0 6px 18px rgba(6, 18, 34, 0.30);
 }
 
 .glassy-tooltip {
@@ -168,12 +170,12 @@
   white-space: nowrap;
   padding: 5px 10px;
   border-radius: 10px;
-  background: rgba(28, 12, 15, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #fff5f5;
+  background: #061222;
+  border: 1px solid #2D5B75;
+  color: #FFFFFF;
   font-size: 11px;
   font-weight: 600;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.38);
   transition: opacity 150ms ease, transform 150ms ease;
   z-index: 60;
 }
@@ -222,8 +224,7 @@
 }
 
 /* ============================================================
-   iOS 26 Liquid Glass Navigation Bar (Grey Glass + Red Text)
-   Inspired by @aadty4_ TikTok Reference
+   iOS 26 Liquid Glass Navigation Bar (Coastal Glass + Midnight Ink)
    ============================================================ */
 @layer components {
   .ios-liquid-glass-nav {
@@ -231,20 +232,19 @@
     overflow: hidden;
     background: linear-gradient(
       180deg,
-      rgba(218, 222, 230, 0.76) 0%,
-      rgba(192, 197, 208, 0.62) 52%,
-      rgba(176, 182, 194, 0.70) 100%
+      rgba(235, 243, 249, 0.86) 0%,
+      rgba(216, 229, 240, 0.78) 52%,
+      rgba(202, 219, 234, 0.84) 100%
     );
     -webkit-backdrop-filter: blur(24px) saturate(185%) contrast(104%);
     backdrop-filter: blur(24px) saturate(185%) contrast(104%);
     box-shadow:
-      0 14px 36px -10px rgba(15, 23, 42, 0.22),
-      0 4px 12px -4px rgba(15, 23, 42, 0.12),
-      inset 0 1.5px 1px rgba(255, 255, 255, 0.82),
-      inset 0 -1px 1px rgba(255, 255, 255, 0.42);
+      0 14px 36px -10px rgba(6, 18, 34, 0.22),
+      0 4px 12px -4px rgba(18, 50, 73, 0.14),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.88),
+      inset 0 -1px 1px rgba(226, 232, 240, 0.65);
   }
 
-  /* Directional specular shoulder rim (brightest top-left & bottom-right corners) */
   .ios-liquid-glass-nav::before {
     content: "";
     position: absolute;
@@ -254,8 +254,8 @@
     background: linear-gradient(
       135deg,
       rgba(255, 255, 255, 0.95) 0%,
-      rgba(255, 255, 255, 0.30) 32%,
-      rgba(148, 163, 184, 0.28) 68%,
+      rgba(226, 232, 240, 0.45) 32%,
+      rgba(45, 91, 117, 0.30) 68%,
       rgba(255, 255, 255, 0.85) 100%
     );
     -webkit-mask:
@@ -276,13 +276,13 @@
   border-radius: 9999px;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.56) 0%,
-    rgba(236, 239, 245, 0.38) 100%
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(235, 243, 249, 0.56) 100%
   );
-  border: 1px solid rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.90),
-    0 4px 14px rgba(15, 23, 42, 0.10);
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    0 4px 14px rgba(18, 50, 73, 0.14);
   transition:
     transform 360ms cubic-bezier(0.22, 1.24, 0.36, 1),
     background 200ms ease,
@@ -291,19 +291,18 @@
   z-index: 2;
 }
 
-/* Lifted transparent refractive crystal droplet during tap/drag transition */
 .ios-liquid-droplet.is-morphing {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.30) 0%,
-    rgba(255, 255, 255, 0.16) 100%
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(235, 243, 249, 0.25) 100%
   );
-  border-color: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(6px) brightness(1.08);
-  -webkit-backdrop-filter: blur(6px) brightness(1.08);
+  border-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px) brightness(1.06);
+  -webkit-backdrop-filter: blur(6px) brightness(1.06);
   box-shadow:
     inset 0 2px 3px rgba(255, 255, 255, 0.95),
-    inset 0 -2px 4px rgba(255, 255, 255, 0.65),
-    0 0 0 1px rgba(255, 255, 255, 0.55),
-    0 8px 24px rgba(177, 0, 25, 0.14);
+    inset 0 -2px 4px rgba(235, 243, 249, 0.75),
+    0 0 0 1px rgba(45, 91, 117, 0.35),
+    0 8px 24px rgba(18, 50, 73, 0.18);
 }

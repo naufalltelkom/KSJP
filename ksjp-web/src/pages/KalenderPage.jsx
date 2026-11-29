@@ -274,7 +274,7 @@ export default function KalenderPage({ kalenderItems = [], externalSearch = '' }
                       <div
                         key={i}
                         className={`text-[10px] font-bold ${
-                          i === 0 ? 'text-[#ba1a1a]' : 'text-secondary'
+                          i === 0 ? 'text-[#123249] font-extrabold' : 'text-slate-500'
                         }`}
                       >
                         {h}
@@ -304,8 +304,8 @@ export default function KalenderPage({ kalenderItems = [], externalSearch = '' }
                             style
                               ? `${style.cell} cursor-pointer hover:scale-105`
                               : cell.isSunday
-                                ? 'text-[#ba1a1a] font-medium'
-                                : 'text-on-surface hover:bg-surface-low'
+                                ? 'text-[#123249] font-bold'
+                                : 'text-[#061222] hover:bg-[#EBF3F9]'
                           }`}
                         >
                           {cell.day}
@@ -407,7 +407,7 @@ export default function KalenderPage({ kalenderItems = [], externalSearch = '' }
       {selectedModal && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-xs">
           <div className="w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl overflow-hidden">
-            <div className="bg-gradient-to-r from-primary to-primary-container text-white px-6 py-4 flex items-center justify-between">
+            <div className="bg-gradient-to-r from-[#061222] to-[#123249] text-white px-6 py-4 flex items-center justify-between">
               <div>
                 <div className="text-[11px] font-bold uppercase tracking-wider text-white/80">
                   Detail Agenda Kalender

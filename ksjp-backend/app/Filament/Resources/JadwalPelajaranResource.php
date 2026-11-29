@@ -123,7 +123,7 @@ class JadwalPelajaranResource extends Resource
                     ->label('Jam')
                     ->formatStateUsing(fn ($state): string => "Jam {$state}")
                     ->badge()
-                    ->color('danger')
+                    ->color('info')
                     ->sortable(),
                 TextColumn::make('jam_mulai')
                     ->label('Waktu (WIB)')

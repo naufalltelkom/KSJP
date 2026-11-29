@@ -150,7 +150,7 @@ export default function Layout({
       id: 'notifikasi',
       label: 'Bel Real-Time',
       badge: pergantianAktif ? 'Dekat' : 'Siaga',
-      dotClass: 'bg-rose-400 shadow-[0_0_8px_rgba(251,113,133,0.85)]',
+      dotClass: 'bg-[#F59E0B] shadow-[0_0_8px_rgba(245,158,11,0.85)]',
     },
   ];
 
@@ -184,7 +184,7 @@ export default function Layout({
   return (
     <div
       className={`min-h-screen w-full overflow-x-clip flex transition-colors duration-300 ${
-        isAdminTab ? 'bg-[#09090b] text-slate-100' : 'bg-surface text-on-surface'
+        isAdminTab ? 'bg-[#061222] text-white' : 'bg-[#FAFBFD] text-[#061222]'
       }`}
     >
       {/* Desktop Floating Glassy Sidebar V10 */}
@@ -218,9 +218,9 @@ export default function Layout({
                   </span>
                 ) : (
                   <img
-                    src="/images/ksjp-logo.png"
+                    src="/images/ksjp-logo-v3.png"
                     alt="Logo KSJP"
-                    className="w-8 h-8 rounded-full object-cover border border-white/40"
+                    className="w-8 h-8 rounded-full object-cover border border-[#2D5B75]"
                   />
                 )}
                 <span className="glassy-tooltip flex items-center gap-2">
@@ -235,16 +235,16 @@ export default function Layout({
             <div className="px-3.5 pb-3 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
                 <img
-                  src="/images/ksjp-logo.png"
+                  src="/images/ksjp-logo-v3.png"
                   alt="Logo KSJP"
-                  className="w-9 h-9 rounded-xl border border-white/40 shadow-sm object-cover shrink-0"
+                  className="w-9 h-9 rounded-xl border border-[#2D5B75] shadow-sm object-cover shrink-0"
                 />
                 <div className="min-w-0 glassy-stagger-item">
                   <div className="text-[13px] font-extrabold tracking-tight text-white truncate">
                     KSJP Stematel
                   </div>
-                  <div className="text-[10px] font-medium text-rose-100/80 truncate">
-                    Portal Siswa & Jadwal
+                  <div className="text-[10px] font-medium text-[#EBF3F9]/80 truncate">
+                    Portal Siswa &amp; Jadwal
                   </div>
                 </div>
               </div>
@@ -332,14 +332,14 @@ export default function Layout({
                   >
                     <span
                       className={`material-symbols-outlined text-[19px] ${
-                        isActive ? 'material-symbols-fill text-slate-900' : 'text-white'
+                        isActive ? 'material-symbols-fill text-[#061222]' : 'text-white'
                       }`}
                     >
                       {item.icon}
                     </span>
 
                     {item.id === 'notifikasi' && unreadCount > 0 && (
-                      <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-amber-400 ring-2 ring-[#7a0e19]" />
+                      <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#F59E0B] ring-2 ring-[#061222]" />
                     )}
 
                     <span className="glassy-tooltip">
@@ -365,7 +365,7 @@ export default function Layout({
                   <span className="flex items-center gap-2.5 min-w-0">
                     <span
                       className={`material-symbols-outlined text-[18px] shrink-0 ${
-                        isActive ? 'material-symbols-fill text-slate-900' : 'text-white/90'
+                        isActive ? 'material-symbols-fill text-[#061222]' : 'text-white/95'
                       }`}
                     >
                       {item.icon}
@@ -374,15 +374,15 @@ export default function Layout({
                   </span>
 
                   {item.id === 'notifikasi' && unreadCount > 0 && (
-                    <span className="w-5 h-5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold flex items-center justify-center shrink-0 shadow-xs">
+                    <span className="w-5 h-5 rounded-full bg-[#F59E0B] text-[#061222] text-[10px] font-extrabold flex items-center justify-center shrink-0 shadow-xs">
                       {unreadCount}
                     </span>
                   )}
 
                   {item.id === 'jadwal' && momentumCount > 0 && (
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[9px] font-bold shrink-0 ${
-                        isActive ? 'bg-slate-900/10 text-slate-800' : 'bg-white/15 text-amber-200'
+                      className={`px-2 py-0.5 rounded-full text-[9px] font-extrabold shrink-0 ${
+                        isActive ? 'bg-[#123249] text-white' : 'bg-[#F59E0B] text-[#061222]'
                       }`}
                     >
                       {momentumCount} Mom
@@ -392,27 +392,26 @@ export default function Layout({
               );
             })}
 
-            {/* Divider + Ringkasan Hari Ini (Matches PROJECTS Section with 3 Glowing Dots) */}
+            {/* Divider + Ringkasan Hari Ini */}
             <div
               className={`${
-                collapsed ? 'w-6 my-1 border-t border-white/15' : 'mr-3 my-2 pt-2 border-t border-white/15'
+                collapsed ? 'w-6 my-1 border-t border-[#2D5B75]' : 'mr-3 my-2 pt-2 border-t border-[#2D5B75]'
               }`}
             >
               {!collapsed && (
                 <div className="flex items-center justify-between px-1 mb-2 glassy-stagger-item">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-rose-100/75">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#EBF3F9]/75">
                     Ringkasan
                   </span>
                   {isStaff && (
-                    <a
-                      href={adminUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      title="Buka KSJP Admin"
-                      className="w-5 h-5 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition"
+                    <button
+                      type="button"
+                      onClick={() => onSelectTab('admin')}
+                      title="Buka Halaman Admin"
+                      className="w-5 h-5 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer"
                     >
                       <span className="material-symbols-outlined text-[13px]">admin_panel_settings</span>
-                    </a>
+                    </button>
                   )}
                 </div>
               )}
@@ -437,13 +436,13 @@ export default function Layout({
                       key={dot.id}
                       type="button"
                       onClick={() => onSelectTab(dot.id)}
-                      className="w-full flex items-center justify-between px-2 py-1.5 rounded-xl text-[12px] text-white/85 hover:bg-white/10 hover:text-white transition cursor-pointer"
+                      className="w-full flex items-center justify-between px-2 py-1.5 rounded-xl text-[12px] text-[#EBF3F9] hover:bg-white/10 hover:text-white transition cursor-pointer"
                     >
                       <span className="flex items-center gap-2.5 min-w-0">
                         <span className={`w-2 h-2 rounded-full shrink-0 ${dot.dotClass}`} />
                         <span className="truncate font-medium">{dot.label}</span>
                       </span>
-                      <span className="px-2 py-0.5 rounded-full bg-white/12 text-[10px] font-bold text-rose-100/95 shrink-0">
+                      <span className="px-2 py-0.5 rounded-full bg-white/12 border border-[#2D5B75]/60 text-[10px] font-bold text-[#EBF3F9] shrink-0">
                         {dot.badge}
                       </span>
                     </button>
@@ -476,21 +475,21 @@ export default function Layout({
                 type="button"
                 onClick={() => onSelectTab('profil')}
                 aria-label={user?.nama_lengkap || 'Profil'}
-                className="glassy-tip-trigger relative w-[38px] h-[38px] rounded-full bg-gradient-to-br from-[#f8b384] to-[#e67e5f] text-slate-900 text-xs font-extrabold flex items-center justify-center cursor-pointer shadow-md"
+                className="glassy-tip-trigger relative w-[38px] h-[38px] rounded-full bg-[#F59E0B] text-[#061222] text-xs font-extrabold flex items-center justify-center cursor-pointer shadow-md"
               >
                 {initials}
-                <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#3a0911]" />
+                <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#061222]" />
                 <span className="glassy-tooltip">
                   {user?.nama_lengkap} • {user?.kelas?.nama_kelas || getRoleLabel(user?.role)}
                 </span>
               </button>
             </div>
           ) : (
-            <div className="px-3 pt-2 border-t border-white/15 space-y-2.5 glassy-stagger-item">
+            <div className="px-3 pt-2 border-t border-[#2D5B75] space-y-2.5 glassy-stagger-item">
               {isMobileDevice && (
-                <div className="rounded-2xl bg-white/10 border border-white/15 p-2.5 flex items-center justify-between gap-2">
+                <div className="rounded-2xl bg-white/10 border border-[#2D5B75] p-2.5 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-8 h-8 rounded-full border-2 border-amber-400/90 bg-slate-900/40 text-amber-300 flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-full border-2 border-[#F59E0B] bg-[#061222] text-[#F59E0B] flex items-center justify-center shrink-0">
                       <span className="material-symbols-outlined text-[16px]">
                         {installed ? 'verified' : 'install_mobile'}
                       </span>
@@ -499,7 +498,7 @@ export default function Layout({
                       <div className="text-[11px] font-bold text-white leading-tight truncate">
                         {installed ? 'App Terpasang' : 'PWA Mobile'}
                       </div>
-                      <div className="text-[10px] text-rose-100/75 leading-tight truncate">
+                      <div className="text-[10px] text-[#EBF3F9]/80 leading-tight truncate">
                         {installed ? 'Android & iOS OK' : 'Notif Real-Time'}
                       </div>
                     </div>
@@ -507,7 +506,7 @@ export default function Layout({
                   <button
                     type="button"
                     onClick={triggerInstall}
-                    className="px-2.5 py-1 rounded-full bg-[#e3bc6e] hover:bg-[#f0ca7d] text-slate-950 text-[10px] font-extrabold transition shrink-0 cursor-pointer"
+                    className="px-2.5 py-1 rounded-full bg-[#F59E0B] hover:bg-[#FBBF24] text-[#061222] text-[10px] font-extrabold transition shrink-0 cursor-pointer"
                   >
                     {installed ? 'Aktif' : 'Install'}
                   </button>
@@ -520,15 +519,15 @@ export default function Layout({
                   onClick={() => onSelectTab('profil')}
                   className="flex items-center gap-2.5 min-w-0 text-left cursor-pointer group"
                 >
-                  <div className="relative w-8 h-8 rounded-full bg-gradient-to-br from-[#f8b384] to-[#e67e5f] text-slate-900 text-xs font-extrabold flex items-center justify-center shrink-0 shadow-sm">
+                  <div className="relative w-8 h-8 rounded-full bg-[#F59E0B] text-[#061222] text-xs font-extrabold flex items-center justify-center shrink-0 shadow-sm">
                     {initials}
-                    <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#3a0911]" />
+                    <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#061222]" />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs font-bold text-white truncate max-w-[125px] group-hover:text-rose-200 transition">
+                    <div className="text-xs font-bold text-white truncate max-w-[125px] group-hover:text-[#F59E0B] transition">
                       {user?.nama_lengkap}
                     </div>
-                    <div className="text-[10px] text-rose-100/75 truncate">
+                    <div className="text-[10px] text-[#EBF3F9]/75 truncate">
                       {user?.kelas?.nama_kelas || getRoleLabel(user?.role)}
                     </div>
                   </div>
@@ -539,7 +538,7 @@ export default function Layout({
                   onClick={logout}
                   title="Keluar Akun"
                   aria-label="Keluar Akun"
-                  className="w-7 h-7 rounded-full hover:bg-white/15 text-rose-100/80 hover:text-white flex items-center justify-center transition shrink-0 cursor-pointer"
+                  className="w-7 h-7 rounded-full hover:bg-white/15 text-[#EBF3F9]/85 hover:text-white flex items-center justify-center transition shrink-0 cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-[16px]">logout</span>
                 </button>
@@ -557,12 +556,12 @@ export default function Layout({
           }`}
         >
           <div className="flex flex-col items-center gap-3">
-            {/* Vibrant Crimson Top Action Square */}
+            {/* Vibrant Coastal Navy Top Action Square */}
             <button
               type="button"
               onClick={() => onSelectTab('jadwal')}
               title="Buka Jadwal Hari Ini"
-              className="w-9 h-9 rounded-xl bg-[#d91e2a] hover:bg-[#b10019] text-white shadow-md shadow-rose-600/30 flex items-center justify-center transition cursor-pointer"
+              className="w-9 h-9 rounded-xl bg-[#123249] hover:bg-[#0D2638] text-white border border-[#2D5B75]/40 shadow-md flex items-center justify-center transition cursor-pointer"
             >
               <span className="material-symbols-outlined text-[18px]">event_note</span>
             </button>
@@ -585,30 +584,30 @@ export default function Layout({
           </div>
 
           {/* Vertical Rotated Active Tab Label */}
-          <div className="glassy-vertical-label text-[10px] font-extrabold text-slate-400 select-none pb-1">
+          <div className="glassy-vertical-label text-[10px] font-extrabold text-[#123249]/70 select-none pb-1">
             {activeNavMeta.railLabel}
           </div>
         </div>
       </aside>
 
-      {/* Mobile Drawer (Glassy V10 Theme) */}
+      {/* Mobile Drawer (Coastal Midnight Theme) */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-slate-950/50 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#061222]/65 backdrop-blur-xs"
             onClick={() => setMobileMenuOpen(false)}
           />
           <div className="relative w-72 max-w-[85vw] glassy-sidebar-shell rounded-r-[28px] h-full flex flex-col z-10 p-4 text-white">
-            <div className="flex items-center justify-between pb-4 border-b border-white/15">
+            <div className="flex items-center justify-between pb-4 border-b border-[#2D5B75]">
               <div className="flex items-center gap-2.5">
                 <img
-                  src="/images/ksjp-logo.png"
+                  src="/images/ksjp-logo-v3.png"
                   alt="Logo KSJP"
-                  className="w-9 h-9 rounded-xl border border-white/40 object-cover shrink-0"
+                  className="w-9 h-9 rounded-xl border border-[#2D5B75] object-cover shrink-0"
                 />
                 <div>
-                  <div className="text-sm font-extrabold">KSJP STEMATEL</div>
-                  <div className="text-[10px] text-rose-100/80">Portal Siswa & Jadwal</div>
+                  <div className="text-sm font-extrabold text-white">KSJP STEMATEL</div>
+                  <div className="text-[10px] text-[#EBF3F9]/80">Portal Siswa &amp; Jadwal</div>
                 </div>
               </div>
               <button
@@ -631,13 +630,13 @@ export default function Layout({
                       setMobileMenuOpen(false);
                     }}
                     className={`w-full flex items-center justify-between px-4 py-2.5 rounded-full text-sm font-semibold transition ${
-                      isActive ? 'bg-white text-slate-900 shadow-md' : 'glassy-pill'
+                      isActive ? 'bg-[#FAFBFD] text-[#061222] shadow-md' : 'glassy-pill'
                     }`}
                   >
                     <span className="flex items-center gap-3">
                       <span
                         className={`material-symbols-outlined text-[20px] ${
-                          isActive ? 'material-symbols-fill text-slate-900' : 'text-white'
+                          isActive ? 'material-symbols-fill text-[#123249]' : 'text-white'
                         }`}
                       >
                         {item.icon}
@@ -645,7 +644,7 @@ export default function Layout({
                       {item.label}
                     </span>
                     {item.id === 'notifikasi' && unreadCount > 0 && (
-                      <span className="w-5 h-5 rounded-full text-[11px] bg-amber-400 text-slate-950 font-extrabold flex items-center justify-center">
+                      <span className="w-5 h-5 rounded-full text-[11px] bg-[#F59E0B] text-[#061222] font-extrabold flex items-center justify-center">
                         {unreadCount}
                       </span>
                     )}
@@ -653,7 +652,7 @@ export default function Layout({
                 );
               })}
             </div>
-            <div className="space-y-2 pt-3 border-t border-white/15">
+            <div className="space-y-2 pt-3 border-t border-[#2D5B75]">
               {isMobileDevice && (
                 <button
                   type="button"
@@ -661,7 +660,7 @@ export default function Layout({
                     setMobileMenuOpen(false);
                     triggerInstall();
                   }}
-                  className="w-full rounded-full bg-[#e3bc6e] text-slate-950 py-2.5 px-3 text-sm font-bold flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full rounded-full bg-[#F59E0B] text-[#061222] py-2.5 px-3 text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-[18px]">install_mobile</span>
                   {installed ? 'Aplikasi Terpasang' : 'Install App (Android & iOS)'}
@@ -670,7 +669,7 @@ export default function Layout({
               <button
                 type="button"
                 onClick={logout}
-                className="w-full rounded-full bg-rose-500/20 border border-rose-300/30 text-rose-100 py-2.5 text-sm font-semibold cursor-pointer"
+                className="w-full rounded-full bg-[#123249] border border-[#2D5B75] text-white py-2.5 text-sm font-semibold cursor-pointer hover:bg-[#0D2638]"
               >
                 Keluar Akun
               </button>
@@ -699,11 +698,11 @@ export default function Layout({
 
             <div className="flex sm:hidden items-center gap-2 min-w-0">
               <img
-                src="/images/ksjp-logo.png"
+                src="/images/ksjp-logo-v3.png"
                 alt="Logo KSJP"
-                className="w-8 h-8 rounded-xl object-cover border border-white/60 shrink-0"
+                className="w-8 h-8 rounded-xl object-cover border border-[#2D5B75]/40 shrink-0"
               />
-              <span className="text-xs font-extrabold text-[#111827] truncate">KSJP</span>
+              <span className="text-xs font-extrabold text-[#061222] truncate">KSJP</span>
             </div>
 
             <form onSubmit={handleSearch} className="hidden sm:flex flex-1 max-w-md relative">
@@ -741,11 +740,11 @@ export default function Layout({
               className="relative p-2 rounded-full bg-white/45 border border-white/65 hover:bg-white/70 transition cursor-pointer"
               aria-label="Notifikasi"
             >
-              <span className="material-symbols-outlined text-[20px] text-[#111827]">
+              <span className="material-symbols-outlined text-[20px] text-[#061222]">
                 notifications
               </span>
               {(unreadCount > 0 || pergantianAktif) && (
-                <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-primary-container ring-2 ring-white animate-pulse" />
+                <span className="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-[#F59E0B] ring-2 ring-[#061222] animate-pulse" />
               )}
             </button>
 
@@ -754,7 +753,7 @@ export default function Layout({
               onClick={() => onSelectTab('profil')}
               className="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-white/45 border border-white/65 hover:bg-white/70 transition cursor-pointer"
             >
-              <div className="w-8 h-8 rounded-full bg-primary-container text-white text-xs font-bold flex items-center justify-center shadow-xs">
+              <div className="w-8 h-8 rounded-full bg-[#123249] text-white text-xs font-bold flex items-center justify-center shadow-xs">
                 {initials}
               </div>
               <div className="hidden sm:block text-left">
@@ -835,12 +834,12 @@ export default function Layout({
               className={`relative z-10 flex flex-col items-center justify-center gap-0.5 py-2 rounded-full transition-colors duration-200 cursor-pointer min-w-0 ${
                 navItems.length > 5 ? 'text-[9.5px] sm:text-[10px]' : 'text-[10px]'
               } ${
-                isSettledActive ? 'text-[#b10019] font-extrabold' : 'text-[#111827] font-semibold'
+                isSettledActive ? 'text-[#123249] font-extrabold' : 'text-[#061222] font-semibold'
               }`}
             >
               <span
                 className={`material-symbols-outlined text-[19px] sm:text-[20px] transition-transform duration-200 ${
-                  isSettledActive ? 'material-symbols-fill scale-105' : ''
+                  isSettledActive ? 'material-symbols-fill scale-105 text-[#123249]' : 'text-[#061222]'
                 }`}
               >
                 {item.icon}
@@ -849,27 +848,27 @@ export default function Layout({
                 {item.mobileLabel || item.label.split(' ')[0]}
               </span>
               {item.id === 'notifikasi' && unreadCount > 0 && (
-                <span className="absolute top-1.5 right-3 w-2 h-2 rounded-full bg-[#d91e2a] ring-1 ring-white" />
+                <span className="absolute top-1.5 right-3 w-2 h-2 rounded-full bg-[#F59E0B] ring-1 ring-[#061222]" />
               )}
             </button>
           );
         })}
       </nav>
 
-      {/* Real-time Notification / Sync Toast */}
+      {/* Real-time Notification / Sync Toast (Coastal Navy + #2D5B75 border + Warm Amber badge) */}
       {toast && (
-        <div className="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-40 max-w-sm w-full bg-white rounded-2xl shadow-2xl border border-surface-high p-4 flex items-start gap-3">
-          <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
-            <span className="material-symbols-outlined text-[20px]">notifications_active</span>
+        <div className="fixed bottom-20 lg:bottom-6 right-4 sm:right-6 z-40 max-w-sm w-[calc(100vw-2rem)] sm:w-full bg-[#123249] text-white rounded-2xl shadow-2xl border border-[#2D5B75] p-4 flex items-start gap-3">
+          <div className="w-9 h-9 rounded-xl bg-[#F59E0B] text-[#061222] flex items-center justify-center shrink-0 shadow-xs">
+            <span className="material-symbols-outlined text-[20px] font-bold">notifications_active</span>
           </div>
           <div className="flex-1 min-w-0">
-            <div className="text-sm font-bold text-on-surface">{toast.title}</div>
-            <div className="text-xs text-secondary mt-0.5 leading-relaxed">{toast.message}</div>
+            <div className="text-sm font-bold text-white">{toast.title}</div>
+            <div className="text-xs text-[#EBF3F9]/90 mt-0.5 leading-relaxed">{toast.message}</div>
           </div>
           <button
             type="button"
             onClick={onDismissToast}
-            className="text-secondary hover:text-on-surface p-1"
+            className="text-[#EBF3F9]/80 hover:text-white p-1 cursor-pointer"
             aria-label="Tutup"
           >
             <span className="material-symbols-outlined text-[18px]">close</span>

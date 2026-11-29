@@ -1,17 +1,25 @@
 <style>
     /* =========================================================================
-       Glassy Sidebar V10 for Filament v5 (Inspired by @paulcodes4 TikTok Video)
+       Glassy Sidebar V10 for Filament v5 — Coastal Midnight + Warm Amber Theme
        ========================================================================= */
+    html,
+    body,
+    .fi-body {
+        background-color: #061222 !important;
+        color: #ffffff !important;
+    }
+
     .fi-sidebar .ksjp-brand-icon-wrap {
-        background: rgba(255, 255, 255, 0.20) !important;
-        border: 1px solid rgba(255, 255, 255, 0.35) !important;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+        background: rgba(255, 255, 255, 0.16) !important;
+        border: 1px solid #2d5b75 !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
     }
     .fi-sidebar .ksjp-brand-title {
         color: #ffffff !important;
     }
     .fi-sidebar .ksjp-brand-subtitle {
-        color: rgba(255, 228, 230, 0.85) !important;
+        color: #ebf3f9 !important;
+        opacity: 0.85;
     }
 
     @media (min-width: 1024px) {
@@ -27,7 +35,6 @@
             transition: padding-inline-start 320ms cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* Fallback for non-:has browsers synced via JS */
         body.ksjp-fi-open .fi-topbar-ctn,
         body.ksjp-fi-open .fi-main-ctn {
             padding-inline-start: 340px !important;
@@ -38,21 +45,21 @@
         }
     }
 
-    /* Main Floating Glass Container — SMK Telkom Crimson Theme */
+    /* Main Floating Glass Container — Deep Coastal Navy -> Midnight */
     .fi-sidebar.fi-main-sidebar {
         background: linear-gradient(
             180deg,
-            rgba(217, 30, 42, 0.90) 0%,
-            rgba(162, 16, 30, 0.94) 34%,
-            rgba(58, 9, 17, 0.97) 100%
+            rgba(22, 61, 89, 0.96) 0%,
+            rgba(18, 50, 73, 0.98) 46%,
+            rgba(6, 18, 34, 0.99) 100%
         ) !important;
         backdrop-filter: blur(22px) saturate(165%) !important;
         -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
-        border: 1px solid rgba(255, 255, 255, 0.28) !important;
+        border: 1px solid #2d5b75 !important;
         box-shadow:
-            0 24px 60px -14px rgba(88, 12, 22, 0.40),
-            0 8px 20px -6px rgba(65, 0, 4, 0.28),
-            inset 0 1px 0 rgba(255, 255, 255, 0.46) !important;
+            0 24px 60px -14px rgba(6, 18, 34, 0.55),
+            0 8px 20px -6px rgba(6, 18, 34, 0.38),
+            inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
         color: #ffffff !important;
     }
 
@@ -85,6 +92,7 @@
         }
     }
 
+    /* Fix Mobile Filament Admin Header Overlap & Drawer Radius */
     @media (max-width: 1023px) {
         .fi-sidebar.fi-main-sidebar {
             border-radius: 0 28px 28px 0 !important;
@@ -92,6 +100,24 @@
         .ksjp-fi-white-rail,
         .ksjp-fi-header-toggle {
             display: none !important;
+        }
+        .fi-topbar-ctn {
+            position: relative !important;
+            top: 0 !important;
+            z-index: 25 !important;
+            padding: 10px 12px 6px 12px !important;
+            margin-bottom: 6px !important;
+        }
+        .fi-main-ctn {
+            padding-top: 4px !important;
+        }
+        .fi-main {
+            padding-top: 12px !important;
+            padding-inline: 12px !important;
+        }
+        .fi-header {
+            padding-top: 8px !important;
+            margin-top: 0 !important;
         }
     }
 
@@ -105,8 +131,7 @@
     .fi-sidebar .fi-sidebar-header {
         background: transparent !important;
         box-shadow: none !important;
-        ring: 0 !important;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+        border-bottom: 1px solid #2d5b75 !important;
         padding: 12px 14px !important;
         min-height: 62px !important;
         height: auto !important;
@@ -129,7 +154,7 @@
         height: 30px;
         border-radius: 9999px;
         background: rgba(255, 255, 255, 0.12);
-        border: 1px solid rgba(255, 255, 255, 0.22);
+        border: 1px solid #2d5b75;
         color: #ffffff;
         display: inline-flex;
         align-items: center;
@@ -140,9 +165,9 @@
     }
 
     .ksjp-fi-circle-btn:hover {
-        background: rgba(255, 255, 255, 0.26);
-        border-color: rgba(255, 255, 255, 0.50);
-        box-shadow: 0 0 18px rgba(253, 164, 175, 0.48);
+        background: rgba(45, 91, 117, 0.65);
+        border-color: #f59e0b;
+        box-shadow: 0 0 16px rgba(245, 158, 11, 0.35);
     }
 
     .ksjp-fi-expand-emblem,
@@ -162,15 +187,15 @@
         white-space: nowrap;
         padding: 5px 10px;
         border-radius: 10px;
-        background: rgba(28, 12, 15, 0.94);
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        color: #f8fafc;
+        background: #061222;
+        border: 1px solid #2d5b75;
+        color: #ffffff;
         font-size: 11px;
         font-weight: 600;
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.32);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.38);
         transition: opacity 150ms ease, transform 150ms ease;
         z-index: 80;
     }
@@ -207,21 +232,21 @@
         align-items: center;
         gap: 8px;
         border-radius: 9999px;
-        background: rgba(255, 255, 255, 0.12);
-        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(255, 255, 255, 0.10);
+        border: 1px solid #2d5b75;
         padding: 6px 10px;
         transition: all 180ms ease;
     }
 
     .ksjp-fi-search-box:focus-within {
-        background: rgba(255, 255, 255, 0.20);
-        border-color: rgba(255, 255, 255, 0.45);
+        background: rgba(255, 255, 255, 0.16);
+        border-color: #f59e0b;
     }
 
     .ksjp-fi-search-icon {
         width: 15px;
         height: 15px;
-        color: rgba(255, 255, 255, 0.78);
+        color: #ebf3f9;
         flex-shrink: 0;
     }
 
@@ -235,14 +260,14 @@
     }
 
     .ksjp-fi-search-input::placeholder {
-        color: rgba(255, 255, 255, 0.65);
+        color: rgba(235, 243, 249, 0.65);
     }
 
     .ksjp-fi-kbd {
         padding: 1px 5px;
         border-radius: 5px;
         background: rgba(255, 255, 255, 0.16);
-        color: rgba(255, 255, 255, 0.90);
+        color: #ffffff;
         font-size: 10px;
         font-weight: 700;
         flex-shrink: 0;
@@ -274,7 +299,7 @@
     }
 
     .fi-sidebar .fi-sidebar-group-label {
-        color: rgba(255, 228, 230, 0.78) !important;
+        color: rgba(235, 243, 249, 0.78) !important;
         font-size: 10px !important;
         font-weight: 700 !important;
         text-transform: uppercase !important;
@@ -283,7 +308,7 @@
 
     .fi-sidebar .fi-sidebar-group-collapse-btn,
     .fi-sidebar .fi-sidebar-group-btn svg {
-        color: rgba(255, 228, 230, 0.78) !important;
+        color: rgba(235, 243, 249, 0.78) !important;
     }
 
     .fi-sidebar .fi-sidebar-group-items {
@@ -297,26 +322,26 @@
         border-radius: 9999px !important;
         padding: 8px 14px !important;
         background: rgba(255, 255, 255, 0.08) !important;
-        border: 1px solid rgba(255, 255, 255, 0.14) !important;
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+        border: 1px solid rgba(45, 91, 117, 0.65) !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
         transition: all 220ms cubic-bezier(0.22, 1, 0.36, 1) !important;
     }
 
     .fi-sidebar .fi-sidebar-item-btn:hover {
-        background: rgba(255, 255, 255, 0.20) !important;
-        border-color: rgba(255, 255, 255, 0.36) !important;
+        background: rgba(45, 91, 117, 0.48) !important;
+        border-color: #2d5b75 !important;
         transform: translateX(2px);
-        box-shadow: 0 6px 16px rgba(65, 0, 4, 0.25) !important;
+        box-shadow: 0 6px 16px rgba(6, 18, 34, 0.32) !important;
     }
 
     .fi-sidebar .fi-sidebar-item-label {
-        color: rgba(255, 255, 255, 0.94) !important;
+        color: #ffffff !important;
         font-size: 12.5px !important;
         font-weight: 600 !important;
     }
 
     .fi-sidebar .fi-sidebar-item-icon {
-        color: rgba(255, 255, 255, 0.88) !important;
+        color: #ebf3f9 !important;
         width: 18px !important;
         height: 18px !important;
     }
@@ -332,9 +357,9 @@
             margin-right: 0 !important;
             width: calc(100% - 12px) !important;
             border-radius: 9999px 0 0 9999px !important;
-            background: #ffffff !important;
-            border-color: #ffffff !important;
-            box-shadow: -6px 6px 20px rgba(8, 18, 38, 0.22) !important;
+            background: #fafbfd !important;
+            border-color: #fafbfd !important;
+            box-shadow: -6px 6px 20px rgba(6, 18, 34, 0.28) !important;
             z-index: 2 !important;
         }
 
@@ -350,12 +375,12 @@
 
         .fi-sidebar.fi-sidebar-open .fi-sidebar-item.fi-active .fi-sidebar-item-btn::before {
             top: -16px !important;
-            background: radial-gradient(circle at 0 0, transparent 15.5px, #ffffff 16px) !important;
+            background: radial-gradient(circle at 0 0, transparent 15.5px, #fafbfd 16px) !important;
         }
 
         .fi-sidebar.fi-sidebar-open .fi-sidebar-item.fi-active .fi-sidebar-item-btn::after {
             bottom: -16px !important;
-            background: radial-gradient(circle at 0 100%, transparent 15.5px, #ffffff 16px) !important;
+            background: radial-gradient(circle at 0 100%, transparent 15.5px, #fafbfd 16px) !important;
         }
 
         .fi-sidebar:not(.fi-sidebar-open) .fi-sidebar-item-btn {
@@ -367,9 +392,9 @@
         }
 
         .fi-sidebar:not(.fi-sidebar-open) .fi-sidebar-item.fi-active .fi-sidebar-item-btn {
-            background: #ffffff !important;
-            border-color: #ffffff !important;
-            box-shadow: 0 6px 18px rgba(8, 18, 38, 0.30) !important;
+            background: #fafbfd !important;
+            border-color: #fafbfd !important;
+            box-shadow: 0 6px 18px rgba(6, 18, 34, 0.35) !important;
         }
 
         .fi-sidebar:not(.fi-sidebar-open) .fi-sidebar-group-dropdown-trigger-btn {
@@ -378,23 +403,20 @@
     }
 
     .fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-btn {
-        background: #ffffff !important;
-        border-color: #ffffff !important;
+        background: #fafbfd !important;
+        border-color: #fafbfd !important;
     }
 
-    .fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-label {
-        color: #0f172a !important;
-        font-weight: 700 !important;
-    }
-
+    .fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-label,
     .fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-icon {
-        color: #0f172a !important;
+        color: #061222 !important;
+        font-weight: 700 !important;
     }
 
     /* Footer Glass Section */
     .ksjp-fi-footer-glass {
         padding: 8px 12px 10px 12px;
-        border-top: 1px solid rgba(255, 255, 255, 0.14);
+        border-top: 1px solid #2d5b75;
         display: flex;
         flex-direction: column;
         gap: 7px;
@@ -409,7 +431,7 @@
         font-size: 9.5px;
         font-weight: 700;
         letter-spacing: 0.14em;
-        color: rgba(255, 228, 230, 0.72);
+        color: rgba(235, 243, 249, 0.72);
         margin-bottom: 5px;
         padding-inline: 4px;
     }
@@ -431,7 +453,7 @@
         gap: 8px;
         padding: 4px 6px;
         border-radius: 10px;
-        color: rgba(255, 255, 255, 0.88);
+        color: #ebf3f9;
         font-size: 11.5px;
         text-decoration: none;
         position: relative;
@@ -448,9 +470,8 @@
         border-radius: 9999px;
         flex-shrink: 0;
     }
-    .ksjp-fi-dot.is-amber { background: #fbbf24; box-shadow: 0 0 8px rgba(251, 191, 36, 0.85); }
+    .ksjp-fi-dot.is-amber { background: #f59e0b; box-shadow: 0 0 8px rgba(245, 158, 11, 0.85); }
     .ksjp-fi-dot.is-emerald { background: #34d399; box-shadow: 0 0 8px rgba(52, 211, 153, 0.85); }
-    .ksjp-fi-dot.is-rose { background: #fb7185; box-shadow: 0 0 8px rgba(251, 113, 133, 0.85); }
 
     .ksjp-fi-dot-text {
         flex: 1;
@@ -465,7 +486,8 @@
         padding: 1px 7px;
         border-radius: 9999px;
         background: rgba(255, 255, 255, 0.12);
-        color: rgba(255, 228, 230, 0.92);
+        border: 1px solid #2d5b75;
+        color: #ebf3f9;
         font-size: 10px;
         font-weight: 700;
     }
@@ -477,8 +499,8 @@
         gap: 8px;
         padding: 8px 10px;
         border-radius: 16px;
-        background: rgba(255, 255, 255, 0.10);
-        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: #123249;
+        border: 1px solid #2d5b75;
     }
 
     .ksjp-fi-portal-left {
@@ -492,9 +514,9 @@
         width: 32px;
         height: 32px;
         border-radius: 9999px;
-        border: 2px solid rgba(251, 191, 36, 0.85);
-        background: rgba(15, 23, 42, 0.40);
-        color: #fcd34d;
+        border: 2px solid #f59e0b;
+        background: #061222;
+        color: #f59e0b;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -517,15 +539,15 @@
 
     .ksjp-fi-portal-sub {
         font-size: 9.5px;
-        color: rgba(255, 228, 230, 0.78);
+        color: rgba(235, 243, 249, 0.78);
         line-height: 1.2;
     }
 
     .ksjp-fi-gold-btn {
         padding: 4px 10px;
         border-radius: 9999px;
-        background: #e3bc6e;
-        color: #0f172a;
+        background: #f59e0b;
+        color: #061222;
         font-size: 10px;
         font-weight: 800;
         text-decoration: none;
@@ -534,7 +556,7 @@
     }
 
     .ksjp-fi-gold-btn:hover {
-        background: #f0ca7d;
+        background: #fbbf24;
     }
 
     .ksjp-fi-user-row {
@@ -554,8 +576,8 @@
         width: 34px;
         height: 34px;
         border-radius: 9999px;
-        background: linear-gradient(135deg, #f8b384, #e67e5f);
-        color: #0f172a;
+        background: #f59e0b;
+        color: #061222;
         font-size: 11.5px;
         font-weight: 800;
         display: flex;
@@ -572,7 +594,7 @@
         height: 10px;
         border-radius: 9999px;
         background: #34d399;
-        border: 2px solid #3a0911;
+        border: 2px solid #061222;
     }
 
     .ksjp-fi-user-meta {
@@ -591,7 +613,7 @@
 
     .ksjp-fi-user-role {
         font-size: 10px;
-        color: rgba(255, 228, 230, 0.78);
+        color: rgba(235, 243, 249, 0.78);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -603,7 +625,7 @@
         border-radius: 9999px;
         background: transparent;
         border: 0;
-        color: rgba(255, 228, 230, 0.82);
+        color: #ebf3f9;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -613,7 +635,7 @@
 
     .ksjp-fi-logout-btn:hover {
         background: rgba(255, 255, 255, 0.16);
-        color: #fda4af;
+        color: #f59e0b;
     }
 
     /* Right Attached White Utility Rail */
@@ -644,17 +666,17 @@
         width: 34px;
         height: 34px;
         border-radius: 12px;
-        background: #d91e2a;
+        background: #123249;
         color: #ffffff;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 6px 14px rgba(177, 0, 25, 0.30);
+        box-shadow: 0 6px 14px rgba(18, 50, 73, 0.28);
         transition: background 150ms ease, transform 150ms ease;
     }
 
     .ksjp-fi-rail-blue-btn:hover {
-        background: #b10019;
+        background: #061222;
         transform: scale(1.04);
     }
 
@@ -664,7 +686,7 @@
         border-radius: 9999px;
         background: transparent;
         border: 0;
-        color: #475569;
+        color: #123249;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -674,8 +696,8 @@
     }
 
     .ksjp-fi-rail-icon-btn:hover {
-        background: #f1f5f9;
-        color: #0f172a;
+        background: #ebf3f9;
+        color: #061222;
     }
 
     .ksjp-fi-rail-vertical {
@@ -684,12 +706,13 @@
         letter-spacing: 0.20em;
         font-size: 10px;
         font-weight: 800;
-        color: #94a3b8;
+        color: #123249;
+        opacity: 0.72;
         user-select: none;
         padding-bottom: 4px;
     }
 
-    /* Smooth Page Transition for Filament SPA Mode */
+    /* Smooth Page Transition */
     .fi-page {
         animation: ksjpFiPageEnter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
     }
@@ -705,7 +728,7 @@
         }
     }
 
-    /* iOS Liquid Glass Floating Grey Topbar with Black Typography */
+    /* Coastal Navy Floating Topbar over #061222 (1px solid #2D5B75 + White text) */
     .fi-topbar-ctn {
         padding-top: 12px !important;
         padding-inline-end: 16px !important;
@@ -715,19 +738,13 @@
     .fi-topbar {
         position: relative !important;
         border-radius: 9999px !important;
-        background: linear-gradient(
-            180deg,
-            rgba(222, 226, 234, 0.88) 0%,
-            rgba(196, 201, 212, 0.78) 55%,
-            rgba(182, 188, 200, 0.84) 100%
-        ) !important;
-        backdrop-filter: blur(22px) saturate(180%) !important;
-        -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
-        border: 1px solid rgba(255, 255, 255, 0.65) !important;
+        background: rgba(18, 50, 73, 0.94) !important;
+        backdrop-filter: blur(22px) saturate(165%) !important;
+        -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+        border: 1px solid #2d5b75 !important;
         box-shadow:
-            0 12px 32px -8px rgba(0, 0, 0, 0.35),
-            inset 0 1.5px 1px rgba(255, 255, 255, 0.85),
-            inset 0 -1px 1px rgba(255, 255, 255, 0.35) !important;
+            0 12px 32px -8px rgba(6, 18, 34, 0.55),
+            inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
         min-height: 54px !important;
         height: 54px !important;
         padding-inline: 18px !important;
@@ -738,12 +755,47 @@
     .fi-topbar a,
     .fi-topbar button,
     .fi-topbar svg {
-        color: #111827 !important;
+        color: #ffffff !important;
     }
 
     .fi-topbar .fi-avatar {
-        background-color: #d91e2a !important;
-        color: #ffffff !important;
+        background-color: #f59e0b !important;
+        color: #061222 !important;
+        font-weight: 800 !important;
+    }
+
+    /* Dark-on-Dark Separation Rule: #123249 cards/tables over #061222 get 1px solid #2D5B75 */
+    .fi-section,
+    .fi-wi-stats-overview-stat,
+    .fi-ta-ctn,
+    .fi-modal-window,
+    .fi-dropdown-panel,
+    .fi-simple-main {
+        background-color: #123249 !important;
+        border: 1px solid #2d5b75 !important;
+    }
+
+    /* Strict Contrast Rule: Deep Midnight #061222 bold text/icons inside Warm Amber #F59E0B CTA buttons */
+    .fi-btn.fi-color-primary,
+    .fi-ac-btn-action.fi-color-primary,
+    button[type="submit"].fi-btn.fi-color-primary {
+        background-color: #f59e0b !important;
+        color: #061222 !important;
+        font-weight: 800 !important;
+        border: 1px solid #d97706 !important;
+    }
+
+    .fi-btn.fi-color-primary:hover,
+    .fi-ac-btn-action.fi-color-primary:hover {
+        background-color: #fbbf24 !important;
+        color: #061222 !important;
+    }
+
+    .fi-btn.fi-color-primary *,
+    .fi-btn.fi-color-primary svg,
+    .fi-ac-btn-action.fi-color-primary *,
+    .fi-ac-btn-action.fi-color-primary svg {
+        color: #061222 !important;
     }
 
     /* Compact Embedded Mode (when loaded inside KSJP Web Halaman Admin iframe) */

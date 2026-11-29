@@ -1,19 +1,19 @@
 <x-filament-widgets::widget>
     <div style="border-radius:18px;background:#ffffff;border:1px solid #e5e7eb;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,0.03);display:flex;flex-direction:column;gap:16px;color:#191c1d;">
-        {{-- Header & Controls (Mirip Web Siswa) --}}
+        {{-- Header & Controls (Coastal Midnight + Pale Ice-White) --}}
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
             <div>
-                <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#b10019;">
+                <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#123249;">
                     {{ $snippetMode ? 'Cuplikan Kalender Pendidikan • Panel Organisasi' : 'Portal KSJP > Kalender Pendidikan 2026/2027' }}
                 </div>
-                <h2 style="font-size:18px;font-weight:800;margin:2px 0 4px 0;color:#191c1d;">
+                <h2 style="font-size:18px;font-weight:800;margin:2px 0 4px 0;color:#061222;">
                     {{ $snippetMode ? 'Cuplikan Kalender Pendidikan & Agenda Organisasi T.A. 2026/2027' : 'Kalender Pendidikan & Akademik SMK Telkom Purwokerto T.A. 2026/2027' }}
                 </h2>
                 <div style="display:flex;flex-wrap:wrap;gap:6px;font-size:11px;font-weight:700;">
-                    <span style="background:#ffdad7;color:#410004;padding:3px 10px;border-radius:999px;">
+                    <span style="background:#ebf3f9;color:#123249;border:1px solid #e2e8f0;padding:3px 10px;border-radius:999px;">
                         SK: Kepsek/07/2026
                     </span>
-                    <span style="background:#f3f4f6;color:#4b5563;padding:3px 10px;border-radius:999px;">
+                    <span style="background:#fafbfd;color:#475569;border:1px solid #e2e8f0;padding:3px 10px;border-radius:999px;">
                         {{ $snippetMode ? 'Menampilkan 3 Bulan Aktif Terdekat' : 'Juli 2026 – Juni 2027 (12 Bulan)' }}
                     </span>
                 </div>
@@ -50,13 +50,13 @@
                 @if ($snippetMode)
                     <a
                         href="{{ \App\Filament\Resources\KalenderAkademikResource::getUrl('index') }}"
-                        style="border-radius:10px;background:#d91e2a;color:#ffffff;padding:7px 12px;font-size:12px;font-weight:700;text-decoration:none;"
+                        style="border-radius:10px;background:#123249;color:#ffffff;padding:7px 12px;font-size:12px;font-weight:700;text-decoration:none;"
                     >
                         Buka Kalender Lengkap
                     </a>
                     <a
                         href="{{ \App\Filament\Resources\KalenderAkademikResource::getUrl('create') }}"
-                        style="border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fde68a;padding:7px 12px;font-size:12px;font-weight:700;text-decoration:none;"
+                        style="border-radius:10px;background:#f59e0b;color:#061222;border:1px solid #d97706;padding:7px 12px;font-size:12px;font-weight:800;text-decoration:none;"
                     >
                         + Tambah Agenda Organisasi
                     </a>
@@ -105,7 +105,7 @@
 
                         <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;margin-bottom:4px;">
                             @foreach (['M', 'S', 'S', 'R', 'K', 'J', 'S'] as $dIdx => $dLabel)
-                                <div style="font-size:10px;font-weight:700;color:{{ $dIdx === 0 ? '#ba1a1a' : '#6b7280' }};">
+                                <div style="font-size:10px;font-weight:700;color:{{ $dIdx === 0 ? '#123249' : '#64748b' }};">
                                     {{ $dLabel }}
                                 </div>
                             @endforeach
@@ -119,7 +119,7 @@
                                     @php
                                         $hasEvents = count($cell['events']) > 0;
                                         $isSelected = $selectedIso === $cell['iso'];
-                                        $cellStyle = $cell['style']['cellStyle'] ?? ($cell['isSunday'] ? 'color:#ba1a1a;font-weight:600;' : 'color:#191c1d;');
+                                        $cellStyle = $cell['style']['cellStyle'] ?? ($cell['isSunday'] ? 'color:#123249;font-weight:700;' : 'color:#061222;');
                                         $title = collect($cell['events'])->pluck('judul')->implode(' | ');
                                     @endphp
                                     <button
@@ -142,15 +142,15 @@
             {{-- Right Panel: Selected Date or Agenda List + Pengesahan --}}
             <div style="display:flex;flex-direction:column;gap:12px;">
                 @if ($selectedIso && count($selectedEvents) > 0)
-                    <div style="border-radius:16px;background:#fff1f2;border:1px solid #fecdd3;padding:14px;">
+                    <div style="border-radius:16px;background:#ebf3f9;border:1px solid #2d5b75;padding:14px;">
                         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-                            <div style="font-size:12px;font-weight:800;color:#b10019;">
+                            <div style="font-size:12px;font-weight:800;color:#123249;">
                                 Detail Tanggal {{ \Carbon\Carbon::parse($selectedIso)->translatedFormat('d F Y') }}
                             </div>
                             <button
                                 type="button"
                                 wire:click="$set('selectedIso', null)"
-                                style="background:#ffffff;border:1px solid #fecdd3;border-radius:999px;padding:2px 8px;font-size:10px;font-weight:700;color:#b10019;cursor:pointer;"
+                                style="background:#123249;border:1px solid #2d5b75;border-radius:999px;padding:2px 8px;font-size:10px;font-weight:700;color:#ffffff;cursor:pointer;"
                             >
                                 Tutup
                             </button>
@@ -202,8 +202,8 @@
                     </div>
                 </div>
 
-                <div style="border-radius:16px;background:#f8f9fa;border:1px solid #e5e7eb;padding:12px 14px;">
-                    <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:#b10019;">
+                <div style="border-radius:16px;background:#ebf3f9;border:1px solid #e2e8f0;padding:12px 14px;">
+                    <div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:#123249;">
                         Pengesahan Resmi Kalender Pendidikan
                     </div>
                     <div style="font-size:13px;font-weight:700;color:#191c1d;margin-top:3px;">
