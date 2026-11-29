@@ -1,7 +1,7 @@
-const CACHE_NAME = 'ksjp-stematel-shell-v17';
+const CACHE_NAME = 'ksjp-stematel-shell-v18';
 const APP_SHELL = [
   '/',
-  '/manifest.webmanifest?v=3',
+  '/manifest.webmanifest?v=4',
   '/favicon.svg?v=3',
   '/images/ksjp-logo-v3.png',
   '/images/ksjp-logo.png',

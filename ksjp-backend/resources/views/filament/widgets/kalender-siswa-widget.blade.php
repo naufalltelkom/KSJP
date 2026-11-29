@@ -105,7 +105,7 @@
 
                         <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;margin-bottom:4px;">
                             @foreach (['M', 'S', 'S', 'R', 'K', 'J', 'S'] as $dIdx => $dLabel)
-                                <div style="font-size:10px;font-weight:700;color:{{ $dIdx === 0 ? '#123249' : '#64748b' }};">
+                                <div style="font-size:10px;font-weight:700;color:{{ $dIdx === 0 ? '#ba1a1a' : '#6b7280' }};">
                                     {{ $dLabel }}
                                 </div>
                             @endforeach
@@ -119,7 +119,7 @@
                                     @php
                                         $hasEvents = count($cell['events']) > 0;
                                         $isSelected = $selectedIso === $cell['iso'];
-                                        $cellStyle = $cell['style']['cellStyle'] ?? ($cell['isSunday'] ? 'color:#123249;font-weight:700;' : 'color:#061222;');
+                                        $cellStyle = $cell['style']['cellStyle'] ?? ($cell['isSunday'] ? 'color:#ba1a1a;font-weight:600;' : 'color:#191c1d;');
                                         $title = collect($cell['events'])->pluck('judul')->implode(' | ');
                                     @endphp
                                     <button

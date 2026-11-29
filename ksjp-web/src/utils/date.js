@@ -34,62 +34,62 @@ export const CALENDAR_LEGEND_ITEMS = [
   {
     key: 'libur_umum',
     label: 'Libur Umum / Cuti Bersama',
-    cellClass: 'bg-[#123249] text-white font-semibold',
-    dotClass: 'bg-[#123249]',
+    cellClass: 'bg-[#ba1a1a] text-white font-semibold',
+    dotClass: 'bg-[#ba1a1a]',
   },
   {
     key: 'libur_tahun_pelajaran',
     label: 'Libur Tahun / Akhir Semester',
-    cellClass: 'ring-2 ring-[#123249] text-[#123249] font-semibold bg-white',
-    dotClass: 'ring-2 ring-[#123249] bg-white',
+    cellClass: 'ring-2 ring-[#ba1a1a] text-[#ba1a1a] font-semibold bg-white',
+    dotClass: 'ring-2 ring-[#ba1a1a] bg-white',
   },
   {
     key: 'masuk_sekolah',
     label: 'Hari Pertama Masuk Sekolah',
-    cellClass: 'bg-[#F59E0B] text-[#061222] font-bold',
-    dotClass: 'bg-[#F59E0B]',
+    cellClass: 'bg-[#fbbf24] text-[#191c1d] font-bold',
+    dotClass: 'bg-[#fbbf24]',
   },
   {
     key: 'upacara',
     label: 'Upacara Hari Besar Nasional',
-    cellClass: 'bg-[#EBF3F9] text-[#123249] ring-1 ring-[#2D5B75]/40 font-semibold',
-    dotClass: 'bg-[#EBF3F9] ring-1 ring-[#123249]',
+    cellClass: 'bg-[#ffdad7] text-[#b10019] font-semibold',
+    dotClass: 'bg-[#ffdad7] ring-1 ring-[#b10019]/40',
   },
   {
     key: 'ujian_asesmen',
     label: 'PSTS / PSAS / TKA / PSAJ / UKK',
-    cellClass: 'bg-[#EBF3F9] ring-1 ring-[#2D5B75] text-[#123249] font-semibold',
-    dotClass: 'bg-[#EBF3F9] ring-1 ring-[#2D5B75]',
+    cellClass: 'bg-[#eff6ff] ring-1 ring-blue-400 text-blue-700 font-semibold',
+    dotClass: 'bg-[#eff6ff] ring-1 ring-blue-500',
   },
   {
     key: 'penyerahan_lhb',
     label: 'Penyerahan Raport (LHB)',
-    cellClass: 'bg-[#061222] text-white font-semibold',
-    dotClass: 'bg-[#061222]',
+    cellClass: 'bg-blue-600 text-white font-semibold',
+    dotClass: 'bg-blue-600',
   },
   {
     key: 'ramadhan_idul_fitri',
     label: 'Libur Ramadhan / Idul Fitri',
-    cellClass: 'bg-emerald-100 text-emerald-950 font-semibold',
-    dotClass: 'bg-emerald-500',
+    cellClass: 'bg-emerald-100 text-emerald-900 font-semibold',
+    dotClass: 'bg-emerald-400',
   },
   {
     key: 'pkl',
     label: 'PKL / Prakerin',
-    cellClass: 'bg-slate-200 text-[#061222] font-semibold',
-    dotClass: 'bg-slate-400',
+    cellClass: 'bg-stone-200 text-stone-800 font-semibold',
+    dotClass: 'bg-stone-400',
   },
   {
     key: 'hut_sekolah',
     label: 'HUT SMK Telkom',
-    cellClass: 'bg-[#FEF3C7] text-[#061222] ring-1 ring-[#F59E0B] font-bold',
-    dotClass: 'bg-[#FBBF24]',
+    cellClass: 'bg-rose-100 text-[#b10019] font-bold',
+    dotClass: 'bg-rose-400',
   },
   {
     key: 'agenda_organisasi',
     label: 'Agenda Organisasi (OSIS/MPK/Pramuka)',
-    cellClass: 'bg-[#F59E0B] text-[#061222] font-bold',
-    dotClass: 'bg-[#F59E0B]',
+    cellClass: 'bg-amber-100 text-amber-900 font-semibold',
+    dotClass: 'bg-amber-500',
   },
 ];
 
@@ -97,8 +97,8 @@ export function getCategoryStyle(kategori, sumber) {
   if (sumber === 'organisasi' || kategori === 'agenda_organisasi') {
     return {
       label: 'Agenda Organisasi',
-      badge: 'bg-[#F59E0B] text-[#061222] font-extrabold',
-      cell: 'bg-[#F59E0B] text-[#061222] font-bold',
+      badge: 'bg-amber-50 text-amber-800 ring-1 ring-amber-200',
+      cell: 'bg-amber-100 text-amber-900 font-semibold',
     };
   }
 
@@ -106,70 +106,70 @@ export function getCategoryStyle(kategori, sumber) {
     case 'libur_umum':
       return {
         label: 'Libur Umum',
-        badge: 'bg-[#123249] text-white',
-        cell: 'bg-[#123249] text-white font-semibold',
+        badge: 'bg-red-50 text-[#ba1a1a] ring-1 ring-red-200',
+        cell: 'bg-[#ba1a1a] text-white font-semibold',
       };
     case 'libur_tahun_pelajaran':
     case 'libur_semester':
       return {
         label: 'Libur Semester / Tahun',
-        badge: 'bg-[#EBF3F9] text-[#123249] ring-1 ring-[#123249]/35',
-        cell: 'ring-2 ring-[#123249] text-[#123249] font-semibold bg-white',
+        badge: 'bg-rose-50 text-[#ba1a1a] ring-1 ring-[#ba1a1a]/30',
+        cell: 'ring-2 ring-[#ba1a1a] text-[#ba1a1a] font-semibold bg-white',
       };
     case 'masuk_sekolah':
       return {
         label: 'Hari Pertama Masuk',
-        badge: 'bg-[#F59E0B] text-[#061222] font-extrabold',
-        cell: 'bg-[#F59E0B] text-[#061222] font-bold',
+        badge: 'bg-amber-100 text-amber-950',
+        cell: 'bg-[#fbbf24] text-[#191c1d] font-bold',
       };
     case 'upacara':
       return {
         label: 'Upacara Nasional',
-        badge: 'bg-[#EBF3F9] text-[#123249] ring-1 ring-[#2D5B75]/40',
-        cell: 'bg-[#EBF3F9] text-[#123249] font-semibold',
+        badge: 'bg-[#ffdad7] text-[#b10019]',
+        cell: 'bg-[#ffdad7] text-[#b10019] font-semibold',
       };
     case 'ujian_asesmen':
     case 'ukk':
       return {
         label: kategori === 'ukk' ? 'Perkiraan UKK' : 'Asesmen / Ujian',
-        badge: 'bg-[#EBF3F9] text-[#123249] ring-1 ring-[#2D5B75]',
-        cell: 'bg-[#EBF3F9] ring-1 ring-[#2D5B75] text-[#123249] font-semibold',
+        badge: 'bg-blue-50 text-blue-700 ring-1 ring-blue-200',
+        cell: 'bg-[#eff6ff] ring-1 ring-blue-400 text-blue-700 font-semibold',
       };
     case 'penyerahan_lhb':
       return {
         label: 'Penyerahan LHB',
-        badge: 'bg-[#061222] text-white',
-        cell: 'bg-[#061222] text-white font-semibold',
+        badge: 'bg-blue-600 text-white',
+        cell: 'bg-blue-600 text-white font-semibold',
       };
     case 'ramadhan_idul_fitri':
       return {
         label: 'Ramadhan / Idul Fitri',
-        badge: 'bg-emerald-50 text-emerald-900 ring-1 ring-emerald-200',
-        cell: 'bg-emerald-100 text-emerald-950 font-semibold',
+        badge: 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200',
+        cell: 'bg-emerald-100 text-emerald-900 font-semibold',
       };
     case 'pkl':
       return {
         label: 'PKL Kelas XII',
-        badge: 'bg-slate-100 text-[#061222]',
-        cell: 'bg-slate-200 text-[#061222] font-semibold',
+        badge: 'bg-stone-100 text-stone-800',
+        cell: 'bg-stone-200 text-stone-800 font-semibold',
       };
     case 'hut_sekolah':
       return {
         label: 'HUT SMK Telkom',
-        badge: 'bg-[#FEF3C7] text-[#061222] ring-1 ring-[#F59E0B] font-bold',
-        cell: 'bg-[#FEF3C7] text-[#061222] ring-1 ring-[#F59E0B] font-bold',
+        badge: 'bg-rose-100 text-[#b10019]',
+        cell: 'bg-rose-100 text-[#b10019] font-bold',
       };
     case 'kelulusan':
       return {
         label: 'Kelulusan',
-        badge: 'bg-[#EBF3F9] text-[#123249]',
-        cell: 'bg-[#EBF3F9] text-[#123249] font-semibold',
+        badge: 'bg-purple-50 text-purple-800',
+        cell: 'bg-purple-100 text-purple-900 font-semibold',
       };
     default:
       return {
         label: 'Kegiatan Sekolah',
-        badge: 'bg-[#EBF3F9] text-[#123249]',
-        cell: 'bg-[#EBF3F9] text-[#061222] font-semibold',
+        badge: 'bg-[#edeeef] text-[#5c3f3d]',
+        cell: 'bg-[#fef3c7] text-amber-900 font-semibold',
       };
   }
 }

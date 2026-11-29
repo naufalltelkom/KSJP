@@ -274,7 +274,7 @@ export default function KalenderPage({ kalenderItems = [], externalSearch = '' }
                       <div
                         key={i}
                         className={`text-[10px] font-bold ${
-                          i === 0 ? 'text-[#123249] font-extrabold' : 'text-slate-500'
+                          i === 0 ? 'text-[#ba1a1a]' : 'text-secondary'
                         }`}
                       >
                         {h}
@@ -304,7 +304,7 @@ export default function KalenderPage({ kalenderItems = [], externalSearch = '' }
                             style
                               ? `${style.cell} cursor-pointer hover:scale-105`
                               : cell.isSunday
-                                ? 'text-[#123249] font-bold'
+                                ? 'text-[#ba1a1a] font-medium'
                                 : 'text-[#061222] hover:bg-[#EBF3F9]'
                           }`}
                         >
