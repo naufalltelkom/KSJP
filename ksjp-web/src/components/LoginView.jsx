@@ -327,7 +327,7 @@ export default function LoginView() {
 
                 <div>
                   <h2 className="text-xl sm:text-2xl font-extrabold text-[#061222]">
-                    Masuk Portal Siswa &amp; Akademik
+                    Masuk Aplikasi KSJP
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
                     Gunakan NIS (contoh: <code className="font-semibold text-[#123249]">541251004</code>)
