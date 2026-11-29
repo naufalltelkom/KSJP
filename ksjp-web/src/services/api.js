@@ -123,6 +123,19 @@ export function fetchMe() {
   return apiRequest('/me');
 }
 
+export function uploadProfilePhoto(fotoProfil) {
+  return apiRequest('/profile-photo', {
+    method: 'POST',
+    body: { foto_profil: fotoProfil },
+  });
+}
+
+export function deleteProfilePhoto() {
+  return apiRequest('/profile-photo', {
+    method: 'DELETE',
+  });
+}
+
 export async function logoutRequest() {
   try {
     await apiRequest('/logout', { method: 'POST' });

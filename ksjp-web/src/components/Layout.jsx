@@ -477,7 +477,15 @@ export default function Layout({
                 aria-label={user?.nama_lengkap || 'Profil'}
                 className="glassy-tip-trigger relative w-[38px] h-[38px] rounded-full bg-[#F59E0B] text-[#061222] text-xs font-extrabold flex items-center justify-center cursor-pointer shadow-md"
               >
-                {initials}
+                {user?.foto_profil ? (
+                  <img
+                    src={user.foto_profil}
+                    alt={user.nama_lengkap || 'Foto Profil'}
+                    className="w-full h-full rounded-full object-cover"
+                  />
+                ) : (
+                  initials
+                )}
                 <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#061222]" />
                 <span className="glassy-tooltip">
                   {user?.nama_lengkap} • {user?.kelas?.nama_kelas || getRoleLabel(user?.role)}
@@ -520,7 +528,15 @@ export default function Layout({
                   className="flex items-center gap-2.5 min-w-0 text-left cursor-pointer group"
                 >
                   <div className="relative w-8 h-8 rounded-full bg-[#F59E0B] text-[#061222] text-xs font-extrabold flex items-center justify-center shrink-0 shadow-sm">
-                    {initials}
+                    {user?.foto_profil ? (
+                      <img
+                        src={user.foto_profil}
+                        alt={user.nama_lengkap || 'Foto Profil'}
+                        className="w-full h-full rounded-full object-cover"
+                      />
+                    ) : (
+                      initials
+                    )}
                     <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#061222]" />
                   </div>
                   <div className="min-w-0">
@@ -753,8 +769,16 @@ export default function Layout({
               onClick={() => onSelectTab('profil')}
               className="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-white/45 border border-white/65 hover:bg-white/70 transition cursor-pointer"
             >
-              <div className="w-8 h-8 rounded-full bg-[#123249] text-white text-xs font-bold flex items-center justify-center shadow-xs">
-                {initials}
+              <div className="w-8 h-8 rounded-full bg-[#123249] text-white text-xs font-bold flex items-center justify-center shadow-xs overflow-hidden shrink-0">
+                {user?.foto_profil ? (
+                  <img
+                    src={user.foto_profil}
+                    alt={user.nama_lengkap || 'Foto Profil'}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  initials
+                )}
               </div>
               <div className="hidden sm:block text-left">
                 <div className="text-xs font-extrabold text-[#111827] leading-tight max-w-[150px] truncate">

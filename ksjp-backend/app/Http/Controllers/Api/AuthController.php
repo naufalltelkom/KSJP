@@ -144,6 +144,81 @@ class AuthController extends Controller
     }
 
     /**
+     * Memperbarui foto profil pengguna dan menyimpannya persisten ke database.
+     */
+    public function updateProfilePhoto(Request $request): JsonResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+
+        if ($request->hasFile('photo')) {
+            $request->validate([
+                'photo' => ['required', 'image', 'max:1024'],
+            ]);
+
+            $file = $request->file('photo');
+            $rawBytes = file_get_contents($file->getRealPath());
+            $mime = $file->getMimeType() ?: 'image/jpeg';
+            if ($rawBytes === false) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Gagal membaca berkas gambar.',
+                ], 422);
+            }
+
+            $dataUri = 'data:' . $mime . ';base64,' . base64_encode($rawBytes);
+        } else {
+            $validated = $request->validate([
+                'foto_profil' => ['required', 'string', 'max:900000'],
+            ]);
+
+            $dataUri = trim((string) $validated['foto_profil']);
+            if (! preg_match('/^data:image\/(png|jpeg|jpg|webp|gif);base64,([A-Za-z0-9+\/=]+)$/', $dataUri, $matches)) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Format foto profil harus berupa gambar PNG, JPG, WEBP, atau GIF yang valid.',
+                ], 422);
+            }
+
+            $decoded = base64_decode($matches[2], true);
+            if ($decoded === false || strlen($decoded) > 600 * 1024 || @getimagesizefromstring($decoded) === false) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Data gambar tidak valid atau melebihi batas ukuran 600 KB.',
+                ], 422);
+            }
+        }
+
+        $user->foto_profil = $dataUri;
+        $user->save();
+        $user->load('kelas');
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Foto profil berhasil disimpan.',
+            'data' => $this->formatUser($user),
+        ]);
+    }
+
+    /**
+     * Menghapus foto profil pengguna dan mengembalikan ke inisial nama.
+     */
+    public function deleteProfilePhoto(Request $request): JsonResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+        $user->foto_profil = null;
+        $user->save();
+        $user->load('kelas');
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Foto profil berhasil dihapus.',
+            'data' => $this->formatUser($user),
+        ]);
+    }
+
+    /**
      * Menghapus token Sanctum aktif (logout).
      */
     public function logout(Request $request): JsonResponse
@@ -170,6 +245,7 @@ class AuthController extends Controller
             'role' => $user->role?->value ?? (string) $user->role,
             'jenis_kelamin' => $user->jenis_kelamin,
             'jabatan_organisasi' => $user->jabatan_organisasi,
+            'foto_profil' => $user->foto_profil,
             'id_kelas' => $user->id_kelas,
             'kelas' => $user->kelas ? [
                 'id' => $user->kelas->id,

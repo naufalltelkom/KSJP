@@ -31,6 +31,7 @@ class User extends Authenticatable implements FilamentUser, HasName
         'id_kelas',
         'jenis_kelamin',
         'jabatan_organisasi',
+        'foto_profil',
         'password',
     ];
 

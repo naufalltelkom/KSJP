@@ -1,12 +1,14 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import {
   clearAuthSession,
+  deleteProfilePhoto as deleteProfilePhotoApi,
   fetchMe,
   getStoredToken,
   getStoredUser,
   loginRequest,
   logoutRequest,
   setAuthSession,
+  uploadProfilePhoto as uploadProfilePhotoApi,
 } from '../services/api';
 
 const AuthContext = createContext(null);
@@ -67,6 +69,32 @@ export function AuthProvider({ children }) {
     setUser(null);
   }, []);
 
+  const updateProfilePhoto = useCallback(async (fotoProfilDataUrl) => {
+    const res = await uploadProfilePhotoApi(fotoProfilDataUrl);
+    if (res?.data) {
+      setUser(res.data);
+      try {
+        localStorage.setItem('ksjp_auth_user', JSON.stringify(res.data));
+      } catch {
+        // Abaikan error storage
+      }
+    }
+    return res?.data;
+  }, []);
+
+  const removeProfilePhoto = useCallback(async () => {
+    const res = await deleteProfilePhotoApi();
+    if (res?.data) {
+      setUser(res.data);
+      try {
+        localStorage.setItem('ksjp_auth_user', JSON.stringify(res.data));
+      } catch {
+        // Abaikan error storage
+      }
+    }
+    return res?.data;
+  }, []);
+
   return (
     <AuthContext.Provider
       value={{
@@ -78,6 +106,8 @@ export function AuthProvider({ children }) {
         commitAuth,
         logout,
         syncProfile,
+        updateProfilePhoto,
+        removeProfilePhoto,
       }}
     >
       {children}

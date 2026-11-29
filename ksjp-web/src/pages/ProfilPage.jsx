@@ -1,10 +1,13 @@
+import { useState } from 'react';
+import ProfilePhotoModal from '../components/ProfilePhotoModal';
 import { useAuth } from '../context/AuthContext';
 import { usePwaInstall } from '../context/PwaContext';
 import { getRoleLabel } from '../utils/date';
 
 export default function ProfilPage() {
-  const { user, logout, syncProfile } = useAuth();
+  const { user, logout, syncProfile, updateProfilePhoto, removeProfilePhoto } = useAuth();
   const { triggerInstall, installed, isMobileDevice } = usePwaInstall();
+  const [photoModalOpen, setPhotoModalOpen] = useState(false);
 
   const initials = (user?.nama_lengkap || 'KS')
     .split(' ')
@@ -19,9 +22,30 @@ export default function ProfilPage() {
       <section className="rounded-3xl coastal-glass-dark text-white p-6 sm:p-8">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="flex items-center gap-5">
-            <div className="w-16 h-16 rounded-2xl bg-white/15 text-white text-2xl font-extrabold flex items-center justify-center border border-[#2D5B75]">
-              {initials}
-            </div>
+            <button
+              type="button"
+              onClick={() => setPhotoModalOpen(true)}
+              title="Ubah & atur ukuran foto profil"
+              className="group relative w-20 h-20 rounded-2xl bg-white/15 text-white text-2xl font-extrabold flex items-center justify-center border border-[#2D5B75] overflow-hidden cursor-pointer shrink-0 shadow-md"
+            >
+              {user?.foto_profil ? (
+                <img
+                  src={user.foto_profil}
+                  alt={user?.nama_lengkap || 'Foto Profil'}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                initials
+              )}
+              <span className="absolute inset-0 bg-[#061222]/45 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                <span className="material-symbols-outlined text-[22px] text-[#F59E0B]">
+                  photo_camera
+                </span>
+              </span>
+              <span className="absolute bottom-1 right-1 w-6 h-6 rounded-lg bg-[#F59E0B] text-[#061222] flex items-center justify-center shadow-xs">
+                <span className="material-symbols-outlined text-[14px] font-bold">edit</span>
+              </span>
+            </button>
             <div>
               <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
                 <span className="px-2.5 py-0.5 rounded-full bg-[#F59E0B] text-[#061222] font-extrabold">
@@ -40,14 +64,24 @@ export default function ProfilPage() {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={syncProfile}
-            className="rounded-xl bg-[#123249] hover:bg-[#0D2638] border border-[#2D5B75] text-white px-4 py-2.5 text-xs font-bold flex items-center gap-2 cursor-pointer self-start sm:self-center"
-          >
-            <span className="material-symbols-outlined text-[18px]">sync</span>
-            Refresh Profil
-          </button>
+          <div className="flex flex-wrap items-center gap-2 self-start sm:self-center">
+            <button
+              type="button"
+              onClick={() => setPhotoModalOpen(true)}
+              className="rounded-xl bg-[#F59E0B] hover:bg-[#FBBF24] text-[#061222] px-4 py-2.5 text-xs font-extrabold flex items-center gap-1.5 cursor-pointer shadow-xs"
+            >
+              <span className="material-symbols-outlined text-[18px]">add_a_photo</span>
+              {user?.foto_profil ? 'Ubah / Paskan Foto' : 'Pasang Foto Profil'}
+            </button>
+            <button
+              type="button"
+              onClick={syncProfile}
+              className="rounded-xl bg-[#123249] hover:bg-[#0D2638] border border-[#2D5B75] text-white px-4 py-2.5 text-xs font-bold flex items-center gap-2 cursor-pointer"
+            >
+              <span className="material-symbols-outlined text-[18px]">sync</span>
+              Refresh Profil
+            </button>
+          </div>
         </div>
       </section>
 
@@ -152,6 +186,14 @@ export default function ProfilPage() {
           </section>
         </div>
       </div>
+
+      <ProfilePhotoModal
+        open={photoModalOpen}
+        currentPhoto={user?.foto_profil}
+        onClose={() => setPhotoModalOpen(false)}
+        onSave={updateProfilePhoto}
+        onDelete={removeProfilePhoto}
+      />
     </div>
   );
 }

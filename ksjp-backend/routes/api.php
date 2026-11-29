@@ -15,6 +15,8 @@ Route::match(['get', 'post'], '/cron/bell-reminder', [PushSubscriptionController
 
 Route::middleware('auth:sanctum')->group(function (): void {
     Route::get('/me', [AuthController::class, 'me']);
+    Route::post('/profile-photo', [AuthController::class, 'updateProfilePhoto']);
+    Route::delete('/profile-photo', [AuthController::class, 'deleteProfilePhoto']);
     Route::post('/logout', [AuthController::class, 'logout']);
 
     Route::get('/jadwal', [JadwalController::class, 'index']);

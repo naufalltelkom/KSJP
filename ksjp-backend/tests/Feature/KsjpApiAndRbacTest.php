@@ -708,4 +708,59 @@ class KsjpApiAndRbacTest extends TestCase
             ->assertOk()
             ->assertJsonPath('data.role', 'guru');
     }
+
+    public function test_user_can_upload_crop_persist_and_delete_profile_photo_across_logins(): void
+    {
+        $tinyPngBase64 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+
+        $loginRes = $this->postJson('/api/login', [
+            'identifier' => '541251216',
+            'password' => 'stematel2026',
+            'device_name' => 'photo-test-1',
+        ])->assertOk();
+
+        $token = (string) $loginRes->json('data.token');
+
+        // Reject invalid non-image payload
+        $this->withHeader('Authorization', "Bearer {$token}")
+            ->postJson('/api/profile-photo', [
+                'foto_profil' => 'not-an-image',
+            ])
+            ->assertStatus(422);
+
+        // Save cropped photo
+        $this->withHeader('Authorization', "Bearer {$token}")
+            ->postJson('/api/profile-photo', [
+                'foto_profil' => $tinyPngBase64,
+            ])
+            ->assertOk()
+            ->assertJsonPath('data.foto_profil', $tinyPngBase64);
+
+        // Logout & re-login cleanly -> foto_profil MUST persist from database
+        $this->withHeader('Authorization', "Bearer {$token}")
+            ->postJson('/api/logout')
+            ->assertOk();
+
+        app('auth')->forgetGuards();
+
+        $reloginRes = $this->postJson('/api/login', [
+            'identifier' => '541251216',
+            'password' => 'stematel2026',
+            'device_name' => 'photo-test-2',
+        ])->assertOk();
+
+        $reloginToken = (string) $reloginRes->json('data.token');
+        $this->assertSame($tinyPngBase64, $reloginRes->json('data.user.foto_profil'));
+
+        $this->withHeader('Authorization', "Bearer {$reloginToken}")
+            ->getJson('/api/me')
+            ->assertOk()
+            ->assertJsonPath('data.foto_profil', $tinyPngBase64);
+
+        // Remove photo resets cleanly to null
+        $this->withHeader('Authorization', "Bearer {$reloginToken}")
+            ->deleteJson('/api/profile-photo')
+            ->assertOk()
+            ->assertJsonPath('data.foto_profil', null);
+    }
 }
