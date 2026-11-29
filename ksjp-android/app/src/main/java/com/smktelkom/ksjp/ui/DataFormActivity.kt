@@ -203,11 +203,13 @@ class DataFormActivity : AppCompatActivity() {
                         return@launch
                     }
 
-                    val userRole = sessionManager.getUser()?.role?.lowercase()
-                    val sumber = when (userRole) {
-                        "admin_osis" -> "osis"
-                        "admin_mpk" -> "mpk"
-                        "admin_pramuka" -> "pramuka"
+                    val user = sessionManager.getUser()
+                    val sumber = when (user?.role?.lowercase()) {
+                        "admin_organisasi" -> when (user.jabatanOrganisasi?.lowercase()) {
+                            "mpk" -> "mpk"
+                            "pramuka" -> "pramuka"
+                            else -> "osis"
+                        }
                         else -> existingKalender?.sumber ?: "kurikulum"
                     }
 

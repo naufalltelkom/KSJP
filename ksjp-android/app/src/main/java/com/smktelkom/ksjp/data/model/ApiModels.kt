@@ -56,13 +56,11 @@ data class UserDto(
     fun canManageJadwal(): Boolean = role.equals("guru", ignoreCase = true)
 
     fun canManageKalender(): Boolean =
-        role.lowercase() in setOf("guru", "admin_osis", "admin_mpk", "admin_pramuka")
+        role.lowercase() in setOf("guru", "admin_organisasi")
 
     fun roleLabel(): String = when (role.lowercase()) {
         "guru" -> "Guru / Admin Utama"
-        "admin_osis" -> "Admin OSIS"
-        "admin_mpk" -> "Admin MPK"
-        "admin_pramuka" -> "Admin Pramuka"
+        "admin_organisasi" -> jabatanOrganisasi?.takeIf { it.isNotBlank() }?.let { "Admin $it" } ?: "Admin Organisasi"
         else -> "Siswa"
     }
 }

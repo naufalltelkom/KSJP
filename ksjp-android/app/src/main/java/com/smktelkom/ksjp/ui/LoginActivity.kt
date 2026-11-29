@@ -51,10 +51,10 @@ class LoginActivity : AppCompatActivity() {
         }
 
         binding.btnQuickStudent1.setOnClickListener {
-            fillCredentials("541251216", "541251216")
+            fillCredentials("541251216", "stematel2026")
         }
         binding.btnQuickStudent2.setOnClickListener {
-            fillCredentials("541251042", "541251042")
+            fillCredentials("541251004", "stematel2026")
         }
 
         binding.tvCopyrightAdminTrigger.setOnClickListener {
@@ -63,16 +63,16 @@ class LoginActivity : AppCompatActivity() {
         }
 
         binding.btnQuickGuru.setOnClickListener {
-            fillCredentials("guru.pplg", "GuruStematel#2026")
+            fillCredentials("firda.ayu", "guru123")
         }
         binding.btnQuickOsis.setOnClickListener {
-            fillCredentials("admin.osis", "AdminStematel#2026")
+            fillCredentials("osis.stematel", "org123")
         }
         binding.btnQuickMpk.setOnClickListener {
-            fillCredentials("admin.mpk", "AdminStematel#2026")
+            fillCredentials("mpk.stematel", "org123")
         }
         binding.btnQuickPramuka.setOnClickListener {
-            fillCredentials("admin.pramuka", "AdminStematel#2026")
+            fillCredentials("pramuka.stematel", "org123")
         }
 
         binding.tvServerUrl.setOnClickListener { showServerDialog() }
