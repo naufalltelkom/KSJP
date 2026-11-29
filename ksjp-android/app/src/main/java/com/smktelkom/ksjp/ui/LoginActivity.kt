@@ -9,7 +9,9 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
+import com.google.gson.Gson
 import com.smktelkom.ksjp.data.local.SessionManager
+import com.smktelkom.ksjp.data.model.BasicResponse
 import com.smktelkom.ksjp.data.model.LoginRequest
 import com.smktelkom.ksjp.data.remote.ApiClient
 import com.smktelkom.ksjp.databinding.ActivityLoginBinding
@@ -51,10 +53,10 @@ class LoginActivity : AppCompatActivity() {
         }
 
         binding.btnQuickStudent1.setOnClickListener {
-            fillCredentials("541251216", "stematel2026")
+            quickLogin("541251216", "stematel2026")
         }
         binding.btnQuickStudent2.setOnClickListener {
-            fillCredentials("541251004", "stematel2026")
+            quickLogin("541251217", "stematel2026")
         }
 
         binding.tvCopyrightAdminTrigger.setOnClickListener {
@@ -63,25 +65,26 @@ class LoginActivity : AppCompatActivity() {
         }
 
         binding.btnQuickGuru.setOnClickListener {
-            fillCredentials("firda.ayu", "guru123")
+            quickLogin("firda.ayu", "guru123")
         }
         binding.btnQuickOsis.setOnClickListener {
-            fillCredentials("osis.stematel", "org123")
+            quickLogin("osis.stematel", "org123")
         }
         binding.btnQuickMpk.setOnClickListener {
-            fillCredentials("mpk.stematel", "org123")
+            quickLogin("mpk.stematel", "org123")
         }
         binding.btnQuickPramuka.setOnClickListener {
-            fillCredentials("pramuka.stematel", "org123")
+            quickLogin("pramuka.stematel", "org123")
         }
 
         binding.tvServerUrl.setOnClickListener { showServerDialog() }
     }
 
-    private fun fillCredentials(identifier: String, password: String) {
+    private fun quickLogin(identifier: String, password: String) {
         binding.etIdentifier.setText(identifier)
         binding.etPassword.setText(password)
         binding.tvError.visibility = View.GONE
+        attemptLogin()
     }
 
     private fun attemptLogin() {
@@ -92,6 +95,7 @@ class LoginActivity : AppCompatActivity() {
             return
         }
 
+        binding.tvError.visibility = View.GONE
         setLoading(true)
         lifecycleScope.launch {
             try {
@@ -102,7 +106,14 @@ class LoginActivity : AppCompatActivity() {
                     sessionManager.saveSession(body.data.token, body.data.user)
                     openMain()
                 } else {
-                    showError(body?.message ?: "Kredensial tidak cocok. Periksa NIS/username & kata sandi.")
+                    val serverMsg = try {
+                        response.errorBody()?.string()?.let { raw ->
+                            Gson().fromJson(raw, BasicResponse::class.java)?.message
+                        }
+                    } catch (_: Exception) {
+                        null
+                    }
+                    showError(serverMsg ?: body?.message ?: "Login gagal (${response.code()}). Periksa NIS/username & kata sandi.")
                 }
             } catch (ex: Exception) {
                 showError("Gagal terhubung ke server: ${ex.message ?: "Periksa koneksi internet"}")

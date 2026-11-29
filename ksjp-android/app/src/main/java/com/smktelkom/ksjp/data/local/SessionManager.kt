@@ -50,7 +50,21 @@ class SessionManager(context: Context) {
     fun getBaseUrl(): String {
         val raw = prefs.getString(KEY_BASE_URL, BuildConfig.DEFAULT_WIFI_BASE_URL)
             ?: BuildConfig.DEFAULT_WIFI_BASE_URL
-        val trimmed = raw.trim()
+        var trimmed = raw.trim()
+
+        // Migrasikan URL lokal lama dari versi sebelumnya agar APK langsung memakai server Vercel
+        if (!prefs.getBoolean(KEY_MIGRATED_PROD_V2, false)) {
+            if (trimmed.startsWith("http://192.168.") ||
+                trimmed.startsWith("http://10.0.2.2") ||
+                trimmed.startsWith("http://127.0.0.1") ||
+                trimmed.startsWith("http://localhost")
+            ) {
+                trimmed = BuildConfig.DEFAULT_WIFI_BASE_URL
+                prefs.edit().putString(KEY_BASE_URL, trimmed).apply()
+            }
+            prefs.edit().putBoolean(KEY_MIGRATED_PROD_V2, true).apply()
+        }
+
         return if (trimmed.endsWith("/")) trimmed else "$trimmed/"
     }
 
@@ -72,5 +86,6 @@ class SessionManager(context: Context) {
         private const val KEY_USER_JSON = "auth_user_json"
         private const val KEY_BASE_URL = "api_base_url"
         private const val KEY_LAST_NOTIF_ID = "last_notified_id"
+        private const val KEY_MIGRATED_PROD_V2 = "migrated_prod_url_v2"
     }
 }

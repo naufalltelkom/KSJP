@@ -34,7 +34,6 @@ class RegisterActivity : AppCompatActivity() {
         val nis = binding.etNis.text?.toString()?.trim().orEmpty()
         val usernameInput = binding.etUsername.text?.toString()?.trim().orEmpty()
         val password = binding.etRegPassword.text?.toString()?.trim().orEmpty()
-        val gender = if (binding.rbPerempuan.isChecked) "P" else "L"
 
         if (nama.length < 3) {
             showError("Nama lengkap minimal 3 karakter.")
@@ -60,7 +59,6 @@ class RegisterActivity : AppCompatActivity() {
                         namaLengkap = nama,
                         nis = nis,
                         username = username,
-                        jenisKelamin = gender,
                         password = password,
                         deviceName = "ksjp-android",
                     ),
