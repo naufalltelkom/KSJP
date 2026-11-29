@@ -74,26 +74,31 @@ class DashboardFragment : Fragment() {
                 val api = ApiClient.create(main.sessionManager)
                 val todayIso = DateUtils.todayIso()
 
-                val jadwalDeferred = async { api.getJadwal(tanggal = todayIso, mode = "harian") }
-                val kalenderDeferred = async { api.getKalender() }
-                val notifDeferred = async { api.getNotifikasi(limit = 15) }
+                val jadwalDeferred = async { runCatching { api.getJadwal(tanggal = todayIso, mode = "harian") }.getOrNull() }
+                val kalenderDeferred = async { runCatching { api.getKalender() }.getOrNull() }
+                val notifDeferred = async { runCatching { api.getNotifikasi(limit = 15) }.getOrNull() }
 
                 val jadwalResp = jadwalDeferred.await()
                 val kalenderResp = kalenderDeferred.await()
                 val notifResp = notifDeferred.await()
 
-                val jadwalData = jadwalResp.body()?.data
+                val jadwalData = jadwalResp?.body()?.data
                 val slots = jadwalData?.jadwal.orEmpty()
                 val momentumCount = slots.count { it.isMomentum }
 
                 binding.tvDashTodayDate.text = "${jadwalData?.hari ?: DateUtils.todayIndoName()} • ${jadwalData?.tanggal ?: todayIso}"
-                binding.tvKpiJadwalValue.text = if (jadwalData?.isLibur == true) "Libur" else "${slots.size} Slot"
-                binding.tvKpiJadwalSub.text = if (jadwalData?.isLibur == true) {
-                    jadwalData.agendaHariIni.firstOrNull()?.judul ?: "Hari libur sekolah"
+                if (jadwalResp != null && jadwalResp.isSuccessful) {
+                    binding.tvKpiJadwalValue.text = if (jadwalData?.isLibur == true) "Libur" else "${slots.size} Slot"
+                    binding.tvKpiJadwalSub.text = when {
+                        jadwalData?.isLibur == true -> jadwalData.agendaHariIni.firstOrNull()?.judul ?: "Hari libur sekolah"
+                        slots.isEmpty() -> "Akhir pekan / non-KBM"
+                        else -> "Aktif (${DateUtils.nowHhmm()} WIB)"
+                    }
+                    binding.tvKpiMomentumValue.text = momentumCount.toString()
                 } else {
-                    "Aktif belajar (${DateUtils.nowHhmm()} WIB)"
+                    binding.tvKpiJadwalValue.text = "0 Slot"
+                    binding.tvKpiJadwalSub.text = "Tarik untuk segarkan"
                 }
-                binding.tvKpiMomentumValue.text = momentumCount.toString()
 
                 val bell = jadwalData?.pergantianJam
                 val activeSlot = bell?.slotAktif
@@ -116,11 +121,11 @@ class DashboardFragment : Fragment() {
 
                 renderSchedulePreview(slots, todayIso)
 
-                val agendas = kalenderResp.body()?.data.orEmpty()
+                val agendas = kalenderResp?.body()?.data.orEmpty()
                 binding.tvKpiKalenderValue.text = agendas.size.toString()
                 renderAgendaPreview(agendas.take(3))
 
-                val unread = notifResp.body()?.unreadCount ?: 0
+                val unread = notifResp?.body()?.unreadCount ?: 0
                 binding.tvKpiNotifValue.text = "$unread Baru"
                 main.updateNotificationBadge(unread)
             } catch (_: Exception) {

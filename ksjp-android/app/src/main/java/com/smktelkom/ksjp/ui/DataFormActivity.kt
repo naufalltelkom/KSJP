@@ -49,15 +49,15 @@ class DataFormActivity : AppCompatActivity() {
     private var existingMomentum: MomentumAdminDto? = null
 
     private val categories = listOf(
-        "kegiatan_sekolah",
-        "ujian",
-        "libur_nasional",
-        "libur_semester",
-        "libur_ramadhan",
-        "hari_pertama",
-        "pkl",
+        "agenda_organisasi",
+        "libur_umum",
+        "libur_tahun_pelajaran",
+        "masuk_sekolah",
         "upacara",
-        "pembagian_rapor",
+        "ujian_asesmen",
+        "penyerahan_lhb",
+        "ramadhan_idul_fitri",
+        "pkl",
         "hut_sekolah",
     )
 
@@ -143,7 +143,7 @@ class DataFormActivity : AppCompatActivity() {
                 val today = DateUtils.todayIso()
                 binding.etCalTanggalMulai.setText(today)
                 binding.etCalTanggalSelesai.setText(today)
-                binding.actCalKategori.setText("kegiatan_sekolah", false)
+                binding.actCalKategori.setText("agenda_organisasi", false)
                 binding.etCalPenyelenggara.setText(sessionManager.getUser()?.roleLabel() ?: "Kurikulum")
             }
         }
