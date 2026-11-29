@@ -9,6 +9,7 @@ use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
 
 class AuthController extends Controller
@@ -246,6 +247,16 @@ class AuthController extends Controller
             'jenis_kelamin' => $user->jenis_kelamin,
             'jabatan_organisasi' => $user->jabatan_organisasi,
             'foto_profil' => $user->foto_profil,
+            'filament_sso_url' => ! $user->isSiswa()
+                ? URL::temporarySignedRoute(
+                    'filament.sso',
+                    now()->addMinutes(15),
+                    [
+                        'uid' => $user->id,
+                        'embed' => 1,
+                    ]
+                )
+                : null,
             'id_kelas' => $user->id_kelas,
             'kelas' => $user->kelas ? [
                 'id' => $user->kelas->id,

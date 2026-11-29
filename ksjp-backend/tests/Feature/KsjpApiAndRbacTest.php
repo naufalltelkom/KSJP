@@ -707,6 +707,20 @@ class KsjpApiAndRbacTest extends TestCase
             ->postJson('/api/admin/filament-sso')
             ->assertOk()
             ->assertJsonPath('data.role', 'guru');
+
+        // /api/me pre-bundles filament_sso_url for staff and leaves null for siswa
+        $this->withHeader('Authorization', "Bearer {$guruToken}")
+            ->getJson('/api/me')
+            ->assertOk()
+            ->assertJsonPath('data.role', 'guru')
+            ->assertJsonStructure(['data' => ['filament_sso_url']]);
+
+        app('auth')->forgetGuards();
+
+        $siswaMe = $this->withHeader('Authorization', "Bearer {$siswaToken}")
+            ->getJson('/api/me')
+            ->assertOk();
+        $this->assertNull($siswaMe->json('data.filament_sso_url'));
     }
 
     public function test_user_can_upload_crop_persist_and_delete_profile_photo_across_logins(): void

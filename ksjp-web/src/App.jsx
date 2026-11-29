@@ -245,7 +245,9 @@ function PortalShell() {
     });
   }, []);
 
-  if (startupStage !== 'hidden' || initializing) {
+  const showSplash = startupStage !== 'hidden' || initializing;
+
+  if (showSplash && (!isAuthenticated || initializing)) {
     return (
       <KsjpSplashOverlay
         visible
@@ -261,6 +263,7 @@ function PortalShell() {
     return <LoginView />;
   }
 
+  const isStaff = user?.role === 'guru' || user?.role === 'admin_organisasi';
   const momentumCount = (jadwalData?.harian?.jadwal || []).filter((s) => s.is_momentum).length;
   const pergantianAktif = Boolean(
     jadwalData?.harian?.pergantian_jam?.pengingat_aktif ||
@@ -268,54 +271,70 @@ function PortalShell() {
   );
 
   return (
-    <Layout
-      activeTab={activeTab}
-      onSelectTab={handleSelectTab}
-      unreadCount={notifikasiState.unreadCount}
-      momentumCount={momentumCount}
-      pergantianAktif={pergantianAktif}
-      searchQuery={kalenderSearch}
-      onSearchSubmit={(q) => {
-        setKalenderSearch(q);
-        handleSelectTab('kalender');
-      }}
-      toast={toast}
-      onDismissToast={() => setToast(null)}
-    >
-      <div key={pageTab} className="ksjp-page-transition flex-1 flex flex-col min-w-0 w-full">
-        {pageTab === 'dashboard' && (
-          <DashboardPage
-            jadwalData={jadwalData}
-            kalenderItems={kalenderItems}
-            notifikasiState={notifikasiState}
-            onNavigate={handleSelectTab}
-            onRefreshAll={loadAllData}
-            loading={loadingInitial}
-          />
+    <>
+      {showSplash && (
+        <KsjpSplashOverlay
+          visible
+          status={!initializing && startupStage === 'done' ? 'done' : 'loading'}
+          loadingLabel="Memuat Aplikasi KSJP..."
+          doneLabel="Aplikasi Siap"
+          onComplete={() => setStartupStage('hidden')}
+        />
+      )}
+      <Layout
+        activeTab={activeTab}
+        onSelectTab={handleSelectTab}
+        unreadCount={notifikasiState.unreadCount}
+        momentumCount={momentumCount}
+        pergantianAktif={pergantianAktif}
+        searchQuery={kalenderSearch}
+        onSearchSubmit={(q) => {
+          setKalenderSearch(q);
+          handleSelectTab('kalender');
+        }}
+        toast={toast}
+        onDismissToast={() => setToast(null)}
+      >
+        {pageTab !== 'admin' && (
+          <div key={pageTab} className="ksjp-page-transition flex-1 flex flex-col min-w-0 w-full">
+            {pageTab === 'dashboard' && (
+              <DashboardPage
+                jadwalData={jadwalData}
+                kalenderItems={kalenderItems}
+                notifikasiState={notifikasiState}
+                onNavigate={handleSelectTab}
+                onRefreshAll={loadAllData}
+                loading={loadingInitial}
+              />
+            )}
+
+            {pageTab === 'jadwal' && <JadwalPage initialHarianData={jadwalData?.harian} />}
+
+            {pageTab === 'kalender' && (
+              <KalenderPage kalenderItems={kalenderItems} externalSearch={kalenderSearch} />
+            )}
+
+            {pageTab === 'notifikasi' && (
+              <NotifikasiPage
+                notifikasiState={notifikasiState}
+                onMarkRead={handleMarkRead}
+                onMarkAllRead={handleMarkAllRead}
+                onRefresh={() => loadNotifikasi(false)}
+              />
+            )}
+
+            {pageTab === 'profil' && <ProfilPage />}
+          </div>
         )}
 
-        {pageTab === 'jadwal' && <JadwalPage initialHarianData={jadwalData?.harian} />}
-
-        {pageTab === 'kalender' && (
-          <KalenderPage kalenderItems={kalenderItems} externalSearch={kalenderSearch} />
+        {/* Keep AdminPortalPage mounted in background for staff so Filament SSO pre-warms during splash and tab switches are instant */}
+        {isStaff && (
+          <div className={pageTab === 'admin' ? 'flex-1 flex flex-col min-h-0 w-full' : 'hidden'}>
+            <AdminPortalPage preloadedSsoUrl={user?.filament_sso_url || ''} />
+          </div>
         )}
-
-        {pageTab === 'notifikasi' && (
-          <NotifikasiPage
-            notifikasiState={notifikasiState}
-            onMarkRead={handleMarkRead}
-            onMarkAllRead={handleMarkAllRead}
-            onRefresh={() => loadNotifikasi(false)}
-          />
-        )}
-
-        {pageTab === 'admin' && (user?.role === 'guru' || user?.role === 'admin_organisasi') && (
-          <AdminPortalPage />
-        )}
-
-        {pageTab === 'profil' && <ProfilPage />}
-      </div>
-    </Layout>
+      </Layout>
+    </>
   );
 }
 

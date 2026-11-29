@@ -150,6 +150,7 @@ export default function LoginView() {
   const [splashVisible, setSplashVisible] = useState(false);
   const [splashStatus, setSplashStatus] = useState('loading');
   const pendingAuthRef = useRef(null);
+  const adminShortcutsRef = useRef(null);
 
   const runAuthWithSplash = async (authPromiseFactory, { targetTab = 'dashboard' } = {}) => {
     setError('');
@@ -473,15 +474,31 @@ export default function LoginView() {
           <div className="pt-1 flex flex-col items-center">
             <button
               type="button"
-              onClick={() => setKelompokRevealed((prev) => !prev)}
+              onClick={() => {
+                setKelompokRevealed((prev) => {
+                  const next = !prev;
+                  if (next) {
+                    setTimeout(() => {
+                      adminShortcutsRef.current?.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'nearest',
+                      });
+                    }, 60);
+                  }
+                  return next;
+                });
+              }}
               aria-label="Kelompok 5"
-              className="text-[11px] font-medium text-slate-400 hover:text-[#123249] transition cursor-pointer select-none px-3 py-1 rounded-full"
+              className="text-xs font-semibold text-[#123249]/80 hover:text-[#123249] bg-[#EBF3F9]/85 hover:bg-[#DCEAF5] border border-[#E2E8F0] transition cursor-pointer select-none px-4 py-1.5 rounded-full shadow-2xs"
             >
               &copy; 2026 KSJP SMK Telkom Purwokerto &bull; Kelompok 5
             </button>
 
             {kelompokRevealed && (
-              <div className="mt-3 w-full rounded-2xl coastal-glass-subtile text-[#061222] p-4 space-y-3">
+              <div
+                ref={adminShortcutsRef}
+                className="mt-3 w-full rounded-2xl coastal-glass-subtile text-[#061222] p-4 space-y-3"
+              >
                 <div>
                   <div className="text-[10px] font-bold uppercase tracking-wider text-[#123249]">
                     Akses Pengelola (Guru • OSIS • MPK • Pramuka)

@@ -3,17 +3,24 @@ import { useAuth } from '../context/AuthContext';
 import { createFilamentSso } from '../services/api';
 
 /**
- * Halaman Admin Terintegrasi dengan tema Deep Midnight (#061222) + Deep Coastal Navy (#123249)
- * dan border pemisah #2D5B75. Langsung menampilkan Filament Admin tanpa tombol link eksternal.
+ * Halaman Admin Terintegrasi (Persistent Mount) dengan pre-loaded SSO URL dari /login & /me
+ * agar Filament Admin langsung terbuka tanpa harus menunggu round-trip API ulang setiap pindah tab.
  */
-export default function AdminPortalPage() {
+export default function AdminPortalPage({ preloadedSsoUrl = '' }) {
   const { user } = useAuth();
-  const [ssoUrl, setSsoUrl] = useState('');
-  const [loading, setLoading] = useState(true);
+  const [ssoUrl, setSsoUrl] = useState(preloadedSsoUrl || '');
+  const [loading, setLoading] = useState(!preloadedSsoUrl);
   const [iframeLoaded, setIframeLoaded] = useState(false);
   const [error, setError] = useState('');
 
-  const loadFilamentSession = useCallback(async () => {
+  const loadFilamentSession = useCallback(async ({ forceFresh = false } = {}) => {
+    if (!forceFresh && preloadedSsoUrl) {
+      setSsoUrl(preloadedSsoUrl);
+      setLoading(false);
+      setError('');
+      return;
+    }
+
     setLoading(true);
     setIframeLoaded(false);
     setError('');
@@ -29,11 +36,17 @@ export default function AdminPortalPage() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [preloadedSsoUrl]);
 
   useEffect(() => {
-    loadFilamentSession();
-  }, [loadFilamentSession]);
+    if (preloadedSsoUrl) {
+      setSsoUrl((prev) => (prev === preloadedSsoUrl ? prev : preloadedSsoUrl));
+      setLoading(false);
+      setError('');
+      return;
+    }
+    loadFilamentSession({ forceFresh: true });
+  }, [preloadedSsoUrl, loadFilamentSession]);
 
   const isGuru = user?.role === 'guru';
 
@@ -58,7 +71,7 @@ export default function AdminPortalPage() {
 
           <button
             type="button"
-            onClick={loadFilamentSession}
+            onClick={() => loadFilamentSession({ forceFresh: true })}
             className="px-3 py-1.5 rounded-full bg-[#061222] hover:bg-[#0B1D36] border border-[#2D5B75] text-xs font-bold text-white inline-flex items-center gap-1.5 transition cursor-pointer shrink-0"
           >
             <span className="material-symbols-outlined text-[15px]">refresh</span>
@@ -66,12 +79,19 @@ export default function AdminPortalPage() {
           </button>
         </div>
 
+        {/* Non-blocking thin amber progress bar while initial iframe frame finishes painting */}
+        {(loading || (ssoUrl && !iframeLoaded)) && (
+          <div className="h-1 w-full bg-[#0B1E32] overflow-hidden shrink-0">
+            <div className="h-full w-1/2 bg-gradient-to-r from-[#F59E0B] via-[#FDE68A] to-[#F59E0B] animate-pulse rounded-full" />
+          </div>
+        )}
+
         {error && (
           <div className="m-4 rounded-2xl bg-[#123249] border border-[#F59E0B] px-4 py-3 text-xs font-semibold text-white flex items-center justify-between gap-3">
             <span>{error}</span>
             <button
               type="button"
-              onClick={loadFilamentSession}
+              onClick={() => loadFilamentSession({ forceFresh: true })}
               className="px-3 py-1 rounded-full bg-[#F59E0B] text-[#061222] text-[11px] font-extrabold cursor-pointer shrink-0"
             >
               Coba Lagi
@@ -81,15 +101,12 @@ export default function AdminPortalPage() {
 
         {/* Direct Embedded Filament Admin Viewport */}
         <div className="relative flex-1 min-h-0 bg-[#061222] flex flex-col">
-          {(loading || (ssoUrl && !iframeLoaded)) && (
+          {loading && !ssoUrl && (
             <div className="absolute inset-0 z-10 bg-[#061222] flex flex-col items-center justify-center gap-3 text-white p-6">
               <div className="w-11 h-11 rounded-2xl bg-[#123249] border border-[#2D5B75] text-[#F59E0B] flex items-center justify-center shadow-lg animate-pulse">
                 <span className="material-symbols-outlined text-[24px]">admin_panel_settings</span>
               </div>
-              <div className="text-sm font-bold text-white">Menyiapkan Filament Admin KSJP...</div>
-              <div className="text-xs text-[#EBF3F9]/75 text-center max-w-sm">
-                Menghubungkan sesi pengelola langsung ke panel Filament tanpa perlu login ulang.
-              </div>
+              <div className="text-sm font-bold text-white">Menghubungkan Panel Admin...</div>
             </div>
           )}
 
