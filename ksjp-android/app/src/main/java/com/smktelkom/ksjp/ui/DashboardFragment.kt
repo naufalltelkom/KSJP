@@ -16,6 +16,8 @@ import com.smktelkom.ksjp.data.remote.ApiClient
 import com.smktelkom.ksjp.databinding.FragmentDashboardBinding
 import com.smktelkom.ksjp.util.DateUtils
 import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
 /**
@@ -26,6 +28,7 @@ class DashboardFragment : Fragment() {
 
     private var _binding: FragmentDashboardBinding? = null
     private val binding get() = _binding!!
+    private var activeDatePrefix: String = "${DateUtils.todayIndoName()} • ${DateUtils.todayIso()}"
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -45,7 +48,15 @@ class DashboardFragment : Fragment() {
         binding.tvDashGreeting.text = "Halo, ${user?.namaLengkap ?: "Pengguna"}"
         val kelas = user?.kelas
         binding.tvDashSubtitle.text = "${kelas?.namaKelas ?: "XI PPLG 4"} • ${kelas?.konsentrasi ?: "Rekayasa Perangkat Lunak"}"
-        binding.tvDashTodayDate.text = "${DateUtils.todayIndoName()} • ${DateUtils.todayIso()}"
+        activeDatePrefix = "${DateUtils.todayIndoName()} • ${DateUtils.todayIso()}"
+        binding.tvDashTodayDate.text = "$activeDatePrefix • ${DateUtils.nowClockWib()}"
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            while (isActive) {
+                _binding?.tvDashTodayDate?.text = "$activeDatePrefix • ${DateUtils.nowClockWib()}"
+                delay(1000L)
+            }
+        }
 
         if (user?.canManageKalender() == true) {
             binding.btnDashOpenAdmin.visibility = View.VISIBLE
@@ -86,7 +97,8 @@ class DashboardFragment : Fragment() {
                 val slots = jadwalData?.jadwal.orEmpty()
                 val momentumCount = slots.count { it.isMomentum }
 
-                binding.tvDashTodayDate.text = "${jadwalData?.hari ?: DateUtils.todayIndoName()} • ${jadwalData?.tanggal ?: todayIso}"
+                activeDatePrefix = "${jadwalData?.hari ?: DateUtils.todayIndoName()} • ${jadwalData?.tanggal ?: todayIso}"
+                binding.tvDashTodayDate.text = "$activeDatePrefix • ${DateUtils.nowClockWib()}"
                 if (jadwalResp != null && jadwalResp.isSuccessful) {
                     binding.tvKpiJadwalValue.text = if (jadwalData?.isLibur == true) "Libur" else "${slots.size} Slot"
                     binding.tvKpiJadwalSub.text = when {

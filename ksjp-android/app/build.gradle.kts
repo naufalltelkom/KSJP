@@ -14,8 +14,8 @@ android {
         applicationId = "com.smktelkom.ksjp"
         minSdk = 24
         targetSdk = 36
-        versionCode = 4
-        versionName = "1.2.1"
+        versionCode = 5
+        versionName = "1.2.2"
 
         buildConfigField("String", "DEFAULT_WIFI_BASE_URL", "\"https://ksjp-stematel-api.vercel.app/api/\"")
         buildConfigField("String", "EMULATOR_BASE_URL", "\"http://10.0.2.2:8000/api/\"")
