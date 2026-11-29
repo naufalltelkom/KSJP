@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ksjp-stematel-shell-v18';
+const CACHE_NAME = 'ksjp-stematel-shell-v19';
 const APP_SHELL = [
   '/',
   '/manifest.webmanifest?v=4',

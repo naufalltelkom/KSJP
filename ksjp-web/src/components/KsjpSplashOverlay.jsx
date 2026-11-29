@@ -1,8 +1,17 @@
 import { useEffect, useState } from 'react';
 
+const CLOCK_TICKS = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330];
+
+const SPLASH_LETTERS = [
+  { ch: 'K', x: 56, offset: 'translate(-28px, 16px) rotate(-14deg)', delay: '160ms' },
+  { ch: 'S', x: 78, offset: 'translate(-10px, 24px) rotate(10deg)', delay: '210ms' },
+  { ch: 'J', x: 99, offset: 'translate(10px, 24px) rotate(-10deg)', delay: '260ms' },
+  { ch: 'P', x: 120, offset: 'translate(28px, 16px) rotate(14deg)', delay: '310ms' },
+];
+
 /**
- * Splash & Logo Assembly Animation terinspirasi oleh @dailyflutterui (TikTok),
- * dengan palet Coastal Midnight (#061222 / #123249) + Warm Amber (#F59E0B).
+ * Splash & Logo Assembly Animation matching the official Coastal Midnight KSJP icon
+ * (#061222 / #123249 + Warm Amber #F59E0B + pastel ice-blue #C8DCF0 rim).
  */
 export default function KsjpSplashOverlay({
   visible,
@@ -94,162 +103,253 @@ export default function KsjpSplashOverlay({
         }`}
       />
 
-      {/* Assembling Vector Emblem (Coastal Navy #123249 + Deep Midnight #061222 + Warm Amber #F59E0B) */}
+      {/* Exact Official Coastal Midnight KSJP App Icon Assembly */}
       <div className="relative flex flex-col items-center">
-        <div className="relative w-36 h-36 flex items-center justify-center">
+        <div className="relative w-44 h-44 sm:w-48 sm:h-48 flex items-center justify-center">
           <svg
-            viewBox="0 0 160 160"
-            className="w-36 h-36 overflow-visible drop-shadow-[0_18px_40px_rgba(245,158,11,0.20)]"
+            viewBox="0 0 180 180"
+            className="w-full h-full overflow-visible drop-shadow-[0_22px_48px_rgba(0,0,0,0.55)]"
           >
-            {/* 1. Coastal Navy Two-Tone Rounded Square Base */}
+            <defs>
+              <clipPath id="ksjpOfficialInnerClip">
+                <rect x="16" y="16" width="148" height="148" rx="33" />
+              </clipPath>
+            </defs>
+
+            {/* 1. Outer Ice-Blue Frame + Diagonal Coastal Navy Rounded-Square Base */}
             <g
               style={{
-                transformOrigin: '80px 80px',
-                transform: assembled ? 'translate(0px, 0px) scale(1)' : 'translate(0px, 16px) scale(0.76)',
+                transformOrigin: '90px 90px',
+                transform: assembled ? 'translate(0px, 0px) scale(1)' : 'translate(0px, 16px) scale(0.78)',
                 opacity: assembled ? 1 : 0.25,
                 transition: 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1), opacity 550ms ease',
               }}
             >
-              <defs>
-                <clipPath id="ksjpBadgeClip">
-                  <rect x="14" y="14" width="132" height="132" rx="30" />
-                </clipPath>
-              </defs>
-              <g clipPath="url(#ksjpBadgeClip)">
-                <rect x="14" y="14" width="66" height="132" fill="#183A52" />
-                <rect x="80" y="14" width="66" height="132" fill="#123249" />
+              {/* Soft Pastel Ice-Blue Rim (#C8DCF0) matching official app icon */}
+              <rect x="11" y="11" width="158" height="158" rx="38" fill="#C8DCF0" />
+
+              <g clipPath="url(#ksjpOfficialInnerClip)">
+                {/* Upper-left Coastal Navy base */}
+                <rect x="16" y="16" width="148" height="148" fill="#153751" />
+                {/* Diagonal lower-right deeper midnight half */}
+                <polygon points="154,16 164,16 164,164 16,164 16,144" fill="#0B1F34" />
+                {/* Soft 45-degree cast shadow behind emblem toward bottom-right */}
+                <polygon
+                  points="132,48 164,80 164,164 78,164 46,118 68,62"
+                  fill="#061222"
+                  opacity="0.45"
+                />
               </g>
-              <rect
-                x="14"
-                y="14"
-                width="132"
-                height="132"
-                rx="30"
-                fill="none"
-                stroke="#2D5B75"
-                strokeWidth="2.2"
-              />
             </g>
 
-            {/* 2. Calendar Grid + Warm Amber Checkmark Badge */}
+            {/* 2. White Calendar Body + Single Left Pill Pin + Warm Amber Checkmark Grid */}
             <g
               style={{
-                transformOrigin: '84px 72px',
+                transformOrigin: '94px 76px',
                 transform: assembled
                   ? 'translate(0px, 0px) rotate(0deg)'
-                  : 'translate(-44px, -42px) rotate(-14deg)',
-                opacity: assembled ? 1 : 0.15,
+                  : 'translate(-44px, -42px) rotate(-12deg)',
+                opacity: assembled ? 1 : 0.12,
                 transition: 'transform 760ms cubic-bezier(0.22, 1, 0.36, 1) 70ms, opacity 550ms ease',
               }}
             >
-              <rect x="52" y="42" width="64" height="54" rx="10" fill="#ffffff" />
-              <path
-                d="M52 52a10 10 0 0 1 10-10h44a10 10 0 0 1 10 10v8H52v-8Z"
-                fill="#EBF3F9"
+              {/* Calendar Main Body */}
+              <rect
+                x="61"
+                y="47"
+                width="65"
+                height="57"
+                rx="11"
+                fill="#FFFFFF"
+                stroke="#061222"
+                strokeWidth="3.8"
               />
-              <rect x="64" y="36" width="6" height="12" rx="3" fill="#ffffff" stroke="#061222" strokeWidth="2" />
-              <rect x="98" y="36" width="6" height="12" rx="3" fill="#ffffff" stroke="#061222" strokeWidth="2" />
-              {/* Grid squares */}
-              <rect x="65" y="66" width="8" height="7" rx="1.5" fill="#123249" />
-              <rect x="78" y="66" width="8" height="7" rx="1.5" fill="#123249" />
-              <rect x="91" y="66" width="8" height="7" rx="1.5" fill="#123249" />
-              <rect x="104" y="66" width="6" height="7" rx="1.5" fill="#123249" />
-              <rect x="65" y="77" width="8" height="7" rx="1.5" fill="#123249" />
-              <rect x="78" y="77" width="8" height="7" rx="1.5" fill="#123249" />
-              {/* Warm Amber Checkmark slot */}
-              <rect x="91" y="77" width="9" height="8" rx="2" fill="#F59E0B" />
-              <path d="M93.2 81.2l1.6 1.6 3-3.2" stroke="#061222" strokeWidth="1.7" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+              {/* Single Top-Left Calendar Binding Pin (exact match to official icon) */}
+              <rect
+                x="72"
+                y="38"
+                width="8"
+                height="16"
+                rx="4"
+                fill="#FFFFFF"
+                stroke="#061222"
+                strokeWidth="3.2"
+              />
+
+              {/* 4x3 Rounded Grid Squares (#123249) + Warm Amber Checkmark Slot */}
+              {/* Row 1 */}
+              <rect x="73" y="61" width="8.5" height="8.5" rx="2" fill="#153751" />
+              <rect x="85" y="61" width="8.5" height="8.5" rx="2" fill="#153751" />
+              <rect x="97" y="61" width="8.5" height="8.5" rx="2" fill="#153751" />
+              <rect x="109" y="61" width="8.5" height="8.5" rx="2" fill="#153751" />
+
+              {/* Row 2 */}
+              <rect x="73" y="72.5" width="8.5" height="8.5" rx="2" fill="#153751" />
+              <rect x="85" y="72.5" width="8.5" height="8.5" rx="2" fill="#153751" />
+              {/* Highlighted Warm Amber Slot with Crisp White Checkmark */}
+              <rect x="97" y="72.5" width="9" height="9" rx="2.2" fill="#F59E0B" />
+              <path
+                d="M99.3 77.2l1.6 1.7 3.2-3.4"
+                stroke="#FFFFFF"
+                strokeWidth="1.8"
+                fill="none"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <rect x="109" y="72.5" width="8.5" height="8.5" rx="2" fill="#153751" />
+
+              {/* Row 3 (left columns visible above book) */}
+              <rect x="73" y="84" width="8.5" height="8.5" rx="2" fill="#153751" />
+              <rect x="85" y="84" width="8.5" height="8.5" rx="2" fill="#153751" />
             </g>
 
-            {/* 3. Analog Clock Dial */}
+            {/* 3. Open Sweeping Book at Base of Calendar */}
             <g
               style={{
-                transformOrigin: '48px 80px',
+                transformOrigin: '94px 105px',
+                transform: assembled ? 'translate(0px, 0px) scale(1)' : 'translate(22px, 46px) scale(0.76)',
+                opacity: assembled ? 1 : 0.12,
+                transition: 'transform 780ms cubic-bezier(0.22, 1, 0.36, 1) 170ms, opacity 550ms ease',
+              }}
+            >
+              {/* Back sweeping page curve */}
+              <path
+                d="M91 105 C103 94, 118 90, 134 92 L127 104 C115 102, 102 104, 91 108 Z"
+                fill="#FFFFFF"
+                stroke="#061222"
+                strokeWidth="3.5"
+                strokeLinejoin="round"
+              />
+              {/* Front main open left+right pages */}
+              <path
+                d="M57 107 C68 103, 80 104, 89 111 C99 102, 115 99, 132 102 L127 110 C112 107, 99 109, 89 115 C79 110, 68 109, 57 111 Z"
+                fill="#FFFFFF"
+                stroke="#061222"
+                strokeWidth="3.5"
+                strokeLinejoin="round"
+              />
+              {/* Clean outer book spine cradle line */}
+              <path
+                d="M54 111 C68 111, 79 112, 89 117 C99 112, 114 111, 132 111"
+                fill="none"
+                stroke="#FFFFFF"
+                strokeWidth="3.8"
+                strokeLinecap="round"
+              />
+            </g>
+
+            {/* 4. Analog Clock Dial (Bottom Left overlapping Calendar) with 12 Ticks */}
+            <g
+              style={{
+                transformOrigin: '56px 88px',
                 transform: assembled
                   ? 'translate(0px, 0px) rotate(0deg) scale(1)'
-                  : 'translate(-64px, 14px) rotate(-28deg) scale(0.85)',
-                opacity: assembled ? 1 : 0.15,
+                  : 'translate(-58px, 16px) rotate(-28deg) scale(0.84)',
+                opacity: assembled ? 1 : 0.12,
                 transition: 'transform 820ms cubic-bezier(0.22, 1, 0.36, 1) 120ms, opacity 550ms ease',
               }}
             >
-              <circle cx="48" cy="80" r="20" fill="#ffffff" stroke="#061222" strokeWidth="4" />
-              <circle cx="48" cy="80" r="2.2" fill="#061222" />
-              <path d="M48 67v13l8-5" stroke="#061222" strokeWidth="2.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-            </g>
-
-            {/* 4. Warm Amber Ringing Bell */}
-            <g
-              style={{
-                transformOrigin: '114px 44px',
-                transform: assembled
-                  ? 'translate(0px, 0px) rotate(0deg) scale(1)'
-                  : 'translate(58px, -48px) rotate(24deg) scale(0.82)',
-                opacity: assembled ? 1 : 0.15,
-                transition: 'transform 820ms cubic-bezier(0.22, 1, 0.36, 1) 160ms, opacity 550ms ease',
-              }}
-            >
+              <circle cx="56" cy="88" r="20.5" fill="#FFFFFF" stroke="#061222" strokeWidth="4" />
+              {CLOCK_TICKS.map((deg) => (
+                <line
+                  key={deg}
+                  x1="56"
+                  y1="71.5"
+                  x2="56"
+                  y2="74"
+                  stroke="#061222"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  transform={`rotate(${deg} 56 88)`}
+                />
+              ))}
+              <circle cx="56" cy="88" r="2.3" fill="#061222" />
               <path
-                d="M114 29c-6.5 0-11.5 4.8-12 11.2l-1.5 8.5c-.4 1.6.8 3.1 2.4 3.1h22.2c1.6 0 2.8-1.5 2.4-3.1l-1.5-8.5c-.5-6.4-5.5-11.2-12-11.2Z"
-                fill="#F59E0B"
+                d="M56 76 V88 L64.5 82.8"
                 stroke="#061222"
-                strokeWidth="2.5"
-              />
-              <circle cx="114" cy="54" r="3.5" fill="#ffffff" />
-              <path d="M128 33c2.8 2.2 4.2 5.4 4.2 8.8M100 33c-2.8 2.2-4.2 5.4-4.2 8.8" stroke="#FBBF24" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-            </g>
-
-            {/* 5. Open Book Accent */}
-            <g
-              style={{
-                transformOrigin: '86px 104px',
-                transform: assembled
-                  ? 'translate(0px, 0px) scale(1)'
-                  : 'translate(0px, 54px) scale(0.75)',
-                opacity: assembled ? 1 : 0.15,
-                transition: 'transform 780ms cubic-bezier(0.22, 1, 0.36, 1) 190ms, opacity 550ms ease',
-              }}
-            >
-              <path
-                d="M54 106c12-4 22-3 32 3 10-6 20-7 32-3l-5-11c-10-3-19-2-27 4-8-6-17-7-27-4l-5 11Z"
-                fill="#ffffff"
-                stroke="#061222"
-                strokeWidth="2.2"
+                strokeWidth="2.7"
+                fill="none"
+                strokeLinecap="round"
                 strokeLinejoin="round"
               />
-              <path d="M52 108h68" stroke="#EBF3F9" strokeWidth="3.5" strokeLinecap="round" />
+            </g>
+
+            {/* 5. Tilted Ringing Warm Amber Bell (Top Right) with White Specular & Double Sound Waves */}
+            <g
+              style={{
+                transformOrigin: '122px 46px',
+                transform: assembled
+                  ? 'translate(0px, 0px) rotate(0deg) scale(1)'
+                  : 'translate(54px, -44px) rotate(24deg) scale(0.8)',
+                opacity: assembled ? 1 : 0.12,
+                transition: 'transform 820ms cubic-bezier(0.22, 1, 0.36, 1) 150ms, opacity 550ms ease',
+              }}
+            >
+              <g transform="rotate(24 122 46)">
+                {/* Clapper ball */}
+                <circle cx="122" cy="58.5" r="3.6" fill="#F59E0B" stroke="#061222" strokeWidth="2.4" />
+                {/* Bell knob */}
+                <circle cx="122" cy="31" r="2.6" fill="#F59E0B" stroke="#061222" strokeWidth="2.4" />
+                {/* Bell Dome */}
+                <path
+                  d="M122 32.5c-6.8 0-11.8 4.9-12.4 11.4l-1.5 8.8c-.4 1.7.8 3.2 2.5 3.2h22.8c1.7 0 2.9-1.5 2.5-3.2l-1.5-8.8c-.6-6.5-5.6-11.4-12.4-11.4Z"
+                  fill="#F59E0B"
+                  stroke="#061222"
+                  strokeWidth="3.2"
+                  strokeLinejoin="round"
+                />
+                {/* Glossy White Specular Reflection on Left Dome */}
+                <path
+                  d="M114.2 38.5c-1.8 1.9-2.8 4.4-3.1 7.2"
+                  stroke="#FFFFFF"
+                  strokeWidth="2.2"
+                  fill="none"
+                  strokeLinecap="round"
+                />
+                {/* Double Curved Amber Sound Waves on Both Sides */}
+                <path
+                  d="M104 37.5c-2.6 2.3-4 5.6-4 9.1M100 34.5c-3.6 3.2-5.5 7.5-5.5 12.2M140 37.5c2.6 2.3 4 5.6 4 9.1M144 34.5c3.6 3.2 5.5 7.5 5.5 12.2"
+                  stroke="#F59E0B"
+                  strokeWidth="2.2"
+                  fill="none"
+                  strokeLinecap="round"
+                />
+              </g>
+            </g>
+
+            {/* 6. Bold Geometric "KSJP" Wordmark Assembling INSIDE Bottom of Official Badge */}
+            <g>
+              {SPLASH_LETTERS.map((item) => (
+                <text
+                  key={item.ch}
+                  x={item.x}
+                  y="148"
+                  textAnchor="middle"
+                  fill="#FFFFFF"
+                  fontFamily="Inter, ui-sans-serif, system-ui, sans-serif"
+                  fontWeight="800"
+                  fontSize="26"
+                  style={{
+                    transformOrigin: `${item.x}px 140px`,
+                    transform: assembled ? 'translate(0px, 0px) rotate(0deg)' : item.offset,
+                    opacity: assembled ? 1 : 0,
+                    transition: `transform 760ms cubic-bezier(0.22, 1, 0.36, 1) ${item.delay}, opacity 500ms ease ${item.delay}`,
+                  }}
+                >
+                  {item.ch}
+                </text>
+              ))}
             </g>
           </svg>
         </div>
 
-        {/* Separated K-S-J-P Letters Merging Together */}
-        <div className="mt-4 flex items-center justify-center gap-1.5 text-3xl sm:text-4xl font-black tracking-[0.18em] text-white">
-          {[
-            { ch: 'K', offset: 'translate(-36px, -18px) rotate(-15deg)', delay: '140ms' },
-            { ch: 'S', offset: 'translate(-16px, 22px) rotate(12deg)', delay: '200ms' },
-            { ch: 'J', offset: 'translate(16px, -22px) rotate(-10deg)', delay: '260ms' },
-            { ch: 'P', offset: 'translate(36px, 18px) rotate(15deg)', delay: '320ms' },
-          ].map((item) => (
-            <span
-              key={item.ch}
-              style={{
-                display: 'inline-block',
-                transform: assembled ? 'translate(0px, 0px) rotate(0deg)' : item.offset,
-                opacity: assembled ? 1 : 0,
-                transition: `transform 750ms cubic-bezier(0.22, 1, 0.36, 1) ${item.delay}, opacity 500ms ease ${item.delay}`,
-              }}
-            >
-              {item.ch}
-            </span>
-          ))}
-        </div>
-
         {/* Full Subtitle */}
         <p
-          className="mt-1.5 text-xs sm:text-sm font-semibold tracking-wide text-[#EBF3F9]/90 text-center"
+          className="mt-4 text-xs sm:text-sm font-semibold tracking-wide text-[#EBF3F9]/90 text-center"
           style={{
             transform: assembled ? 'translateY(0)' : 'translateY(14px)',
             opacity: assembled ? 1 : 0,
-            transition: 'transform 650ms cubic-bezier(0.22, 1, 0.36, 1) 420ms, opacity 500ms ease 420ms',
+            transition: 'transform 650ms cubic-bezier(0.22, 1, 0.36, 1) 400ms, opacity 500ms ease 400ms',
           }}
         >
           Kalender Siswa &amp; Jadwal Pelajaran
@@ -259,32 +359,30 @@ export default function KsjpSplashOverlay({
         <div
           className="mt-8 w-64 sm:w-72 space-y-2.5"
           style={{
+            transform: assembled ? 'translateY(0)' : 'translateY(16px)',
             opacity: assembled ? 1 : 0,
-            transform: assembled ? 'translateY(0)' : 'translateY(12px)',
-            transition: 'all 500ms ease 480ms',
+            transition: 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1) 460ms, opacity 550ms ease 460ms',
           }}
         >
           <div className="flex items-center justify-between text-xs font-bold">
-            <span className="text-[#EBF3F9] flex items-center gap-1.5">
-              {isCompleted ? (
-                <>
-                  <span className="w-4 h-4 rounded-full bg-[#F59E0B] text-[#061222] font-black inline-flex items-center justify-center text-[11px]">
-                    ✓
-                  </span>
-                  <span className="text-[#F59E0B]">{doneLabel}</span>
-                </>
-              ) : (
-                <span>{loadingLabel}</span>
-              )}
+            <span className="text-[#F59E0B] flex items-center gap-1.5">
+              <span
+                className={`material-symbols-outlined text-[15px] ${
+                  isCompleted ? '' : 'animate-spin'
+                }`}
+              >
+                {isCompleted ? 'check_circle' : 'progress_activity'}
+              </span>
+              {isCompleted ? doneLabel : loadingLabel}
             </span>
-            <span className="font-mono text-sm font-extrabold text-[#F59E0B] tabular-nums">
+            <span className="font-mono font-extrabold text-[#F59E0B] tabular-nums">
               {progress}%
             </span>
           </div>
 
-          <div className="w-full h-2.5 rounded-full bg-[#123249] overflow-hidden p-0.5 border border-[#2D5B75]">
+          <div className="w-full h-2.5 rounded-full bg-[#123249] border border-[#2D5B75] overflow-hidden p-0.5">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#F59E0B] via-[#FBBF24] to-[#FEF3C7] transition-[width] duration-150 ease-out"
+              className="h-full rounded-full bg-gradient-to-r from-[#D97706] via-[#F59E0B] to-[#FDE68A] transition-[width] duration-150 ease-out"
               style={{ width: `${progress}%` }}
             />
           </div>

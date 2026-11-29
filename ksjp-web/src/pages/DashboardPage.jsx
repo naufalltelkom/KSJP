@@ -65,7 +65,7 @@ export default function DashboardPage({
   return (
     <div className="space-y-4">
       {/* Compact Student Greeting Card (Deep Coastal Navy #123249 -> #061222 so Jadwal Hari Ini shows above the fold on mobile) */}
-      <section className="rounded-3xl bg-gradient-to-br from-[#061222] via-[#123249] to-[#1A4260] border border-[#2D5B75] text-white p-4 sm:p-5 shadow-lg">
+      <section className="rounded-3xl coastal-glass-dark text-white p-4 sm:p-5">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 sm:gap-4">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
@@ -133,7 +133,7 @@ export default function DashboardPage({
 
       {/* Compact 4 KPI Stat Cards (2-col on mobile so Jadwal Hari Ini stays above the fold!) */}
       <section className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
-        <div className="rounded-2xl bg-white p-3.5 sm:p-5 shadow-xs border border-[#E2E8F0]">
+        <div className="rounded-2xl coastal-glass-tile p-3.5 sm:p-5">
           <div className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500">
             Jadwal Hari Ini
           </div>
@@ -150,7 +150,7 @@ export default function DashboardPage({
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white p-3.5 sm:p-5 shadow-xs border border-[#E2E8F0]">
+        <div className="rounded-2xl coastal-glass-tile p-3.5 sm:p-5">
           <div className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500">
             Jadwal Momentum
           </div>
@@ -173,7 +173,7 @@ export default function DashboardPage({
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white p-3.5 sm:p-5 shadow-xs border border-[#E2E8F0]">
+        <div className="rounded-2xl coastal-glass-tile p-3.5 sm:p-5">
           <div className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500">
             Notifikasi
           </div>
@@ -196,7 +196,7 @@ export default function DashboardPage({
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white p-3.5 sm:p-5 shadow-xs border border-[#E2E8F0]">
+        <div className="rounded-2xl coastal-glass-tile p-3.5 sm:p-5">
           <div className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500">
             Kalender 26/27
           </div>
@@ -220,7 +220,7 @@ export default function DashboardPage({
         <div className="xl:col-span-8 space-y-5">
           {/* Live Real-Time Session Card */}
           {(activeEntry || nextEntry) && (
-            <div className="rounded-3xl bg-white p-5 sm:p-6 shadow-md border-l-[6px] border-l-[#F59E0B] border border-[#E2E8F0] space-y-4">
+            <div className="rounded-3xl coastal-glass-tile p-5 sm:p-6 border-l-[6px] border-l-[#F59E0B] space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 {activeEntry ? (
                   <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F59E0B] text-[#061222] text-xs font-extrabold">
@@ -295,7 +295,7 @@ export default function DashboardPage({
               )}
 
               {pergantian?.pesan_pengingat && (
-                <div className="rounded-2xl bg-[#EBF3F9] border border-[#E2E8F0] px-4 py-2.5 text-xs font-semibold text-[#061222] flex items-center gap-2">
+                <div className="rounded-2xl coastal-glass-subtile px-4 py-2.5 text-xs font-semibold text-[#061222] flex items-center gap-2">
                   <span className="w-6 h-6 rounded-lg bg-[#F59E0B] text-[#061222] inline-flex items-center justify-center shrink-0">
                     <span className="material-symbols-outlined text-[16px]">alarm</span>
                   </span>
@@ -306,7 +306,7 @@ export default function DashboardPage({
           )}
 
           {/* Today's Schedule Preview */}
-          <div className="rounded-3xl bg-white p-5 sm:p-6 shadow-xs border border-[#E2E8F0] space-y-4">
+          <div className="rounded-3xl coastal-glass-tile p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between gap-3">
               <div>
                 <h2 className="text-lg font-bold text-[#061222]">
@@ -337,7 +337,7 @@ export default function DashboardPage({
             </div>
 
             {slotsWithLive.length === 0 ? (
-              <div className="rounded-2xl bg-[#EBF3F9] border border-[#E2E8F0] p-6 text-center text-sm text-slate-600">
+              <div className="rounded-2xl coastal-glass-subtile p-6 text-center text-sm text-slate-600">
                 Tidak ada jadwal pelajaran reguler maupun momentum pada hari ini.
               </div>
             ) : (
@@ -345,14 +345,12 @@ export default function DashboardPage({
                 {slotsWithLive.map(({ slot, live }, idx) => (
                   <div
                     key={`${slot.id ?? 'm'}-${slot.momentum_id ?? idx}`}
-                    className={`rounded-2xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition ${
+                    className={`rounded-2xl coastal-glass-subtile p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                       live.isLive
-                        ? 'bg-[#EBF3F9] border-[#F59E0B] ring-1 ring-[#F59E0B]/40'
+                        ? '!border-[#F59E0B] ring-1 ring-[#F59E0B]/40'
                         : slot.is_momentum
-                          ? 'bg-[#EBF3F9] border-[#123249]/35'
-                          : live.isBreak
-                            ? 'bg-[#FAFBFD] border-[#E2E8F0]'
-                            : 'bg-[#EBF3F9]/60 border-[#E2E8F0]'
+                          ? '!border-[#123249]/35'
+                          : ''
                     }`}
                   >
                     <div className="flex items-start gap-3.5">
@@ -424,7 +422,7 @@ export default function DashboardPage({
           </div>
 
           {/* Upcoming Calendar Strip */}
-          <div className="rounded-3xl bg-white p-5 sm:p-6 shadow-xs border border-[#E2E8F0] space-y-4">
+          <div className="rounded-3xl coastal-glass-tile p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-bold text-[#061222]">
                 Kalender &amp; Agenda Terdekat
@@ -444,7 +442,7 @@ export default function DashboardPage({
                 return (
                   <div
                     key={item.id}
-                    className="rounded-2xl bg-[#EBF3F9] p-4 border border-[#E2E8F0] flex flex-col justify-between gap-3"
+                    className="rounded-2xl coastal-glass-subtile p-4 flex flex-col justify-between gap-3"
                   >
                     <div>
                       <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${style.badge}`}>
@@ -472,7 +470,7 @@ export default function DashboardPage({
         {/* Right 4 Columns */}
         <div className="xl:col-span-4 space-y-5">
           {user?.kelas && (
-            <div className="rounded-3xl bg-white p-5 sm:p-6 shadow-xs border border-[#E2E8F0] space-y-4">
+            <div className="rounded-3xl coastal-glass-tile p-5 sm:p-6 space-y-4">
               <div className="flex items-center gap-3">
                 <div className="w-11 h-11 rounded-2xl bg-[#123249] text-white flex items-center justify-center shrink-0">
                   <span className="material-symbols-outlined text-[24px]">supervisor_account</span>
@@ -486,7 +484,7 @@ export default function DashboardPage({
                   </div>
                 </div>
               </div>
-              <div className="rounded-2xl bg-[#EBF3F9] border border-[#E2E8F0] p-3.5 text-xs space-y-1.5">
+              <div className="rounded-2xl coastal-glass-subtile p-3.5 text-xs space-y-1.5">
                 <div className="flex justify-between">
                   <span className="text-slate-600">Konsentrasi</span>
                   <span className="font-semibold text-[#061222]">{user.kelas.konsentrasi}</span>
@@ -500,7 +498,7 @@ export default function DashboardPage({
           )}
 
           {/* Latest Real-time Notifications */}
-          <div className="rounded-3xl bg-white p-5 sm:p-6 shadow-xs border border-[#E2E8F0] space-y-4">
+          <div className="rounded-3xl coastal-glass-tile p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <h2 className="text-base font-bold text-[#061222]">Warta &amp; Notifikasi</h2>
@@ -527,10 +525,8 @@ export default function DashboardPage({
                   <div
                     key={notif.id}
                     onClick={() => onNavigate('notifikasi')}
-                    className={`rounded-2xl p-3.5 border cursor-pointer transition ${
-                      notif.is_read
-                        ? 'bg-[#FAFBFD] border-[#E2E8F0]'
-                        : 'bg-[#EBF3F9] border-[#123249]/35'
+                    className={`rounded-2xl coastal-glass-subtile p-3.5 cursor-pointer ${
+                      notif.is_read ? '' : '!border-[#123249]/35 ring-1 ring-[#123249]/10'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">

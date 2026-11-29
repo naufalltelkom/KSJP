@@ -75,7 +75,7 @@ export default function NotifikasiPage({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <section className="rounded-3xl bg-white p-6 shadow-xs border border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <section className="rounded-3xl coastal-glass-tile p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="text-[11px] font-bold uppercase tracking-wider text-[#123249]">
             PORTAL KSJP &gt; NOTIFIKASI REAL-TIME
@@ -113,7 +113,7 @@ export default function NotifikasiPage({
 
       {/* Live Pergantian Jam Card (Coastal Navy + #2D5B75 border + Warm Amber bell badge) */}
       {pergantian && (pergantian.slot_aktif || pergantian.slot_berikutnya) && (
-        <section className="rounded-3xl bg-[#123249] border border-[#2D5B75] text-white p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <section className="rounded-3xl coastal-glass-dark text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
             <div className="w-11 h-11 rounded-2xl bg-[#F59E0B] text-[#061222] flex items-center justify-center shrink-0">
               <span className="material-symbols-outlined text-[24px] font-bold">alarm_on</span>
@@ -141,7 +141,7 @@ export default function NotifikasiPage({
       )}
 
       {/* OS Pop-up Notification Activation Card */}
-      <section className="rounded-3xl bg-[#123249] border border-[#2D5B75] text-white p-5 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <section className="rounded-3xl coastal-glass-dark text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start gap-3.5">
           <div className="w-10 h-10 rounded-2xl bg-[#F59E0B] text-[#061222] flex items-center justify-center shrink-0">
             <span className="material-symbols-outlined text-[22px] font-bold">
@@ -287,7 +287,7 @@ export default function NotifikasiPage({
       {/* Notification List */}
       <div className="space-y-3">
         {filtered.length === 0 ? (
-          <div className="rounded-3xl bg-white p-10 text-center border border-[#E2E8F0] space-y-2">
+          <div className="rounded-3xl coastal-glass-tile p-10 text-center space-y-2">
             <span className="material-symbols-outlined text-[40px] text-[#123249]">
               mark_email_read
             </span>
@@ -302,10 +302,10 @@ export default function NotifikasiPage({
             return (
               <div
                 key={notif.id}
-                className={`rounded-2xl bg-white p-5 border shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition ${
+                className={`rounded-2xl coastal-glass-tile p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                   notif.is_read
-                    ? 'border-[#E2E8F0] opacity-85'
-                    : 'border-[#123249]/40 ring-1 ring-[#123249]/15 bg-[#FAFBFD]'
+                    ? 'opacity-90'
+                    : 'ring-1 ring-[#123249]/25'
                 }`}
               >
                 <div className="flex items-start gap-4">

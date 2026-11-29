@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Layout from './components/Layout';
+import { mountCoastalLiquidBubbles } from './utils/liquidBubble';
 import KsjpSplashOverlay from './components/KsjpSplashOverlay';
 import LoginView from './components/LoginView';
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -313,6 +314,8 @@ function PortalShell() {
 }
 
 export default function App() {
+  useEffect(() => mountCoastalLiquidBubbles(), []);
+
   return (
     <AuthProvider>
       <PortalShell />

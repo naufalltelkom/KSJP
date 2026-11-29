@@ -203,7 +203,7 @@ export default function LoginView() {
 
             {/* Right Info Preview on Desktop */}
             <div className="hidden lg:block lg:col-span-5">
-              <div className="rounded-2xl bg-[#123249] border border-[#2D5B75] p-4 space-y-2.5 shadow-lg">
+              <div className="rounded-2xl coastal-glass-dark p-4 space-y-2.5">
                 <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-[#EBF3F9]/80">
                   <span>Kelas Percontohan Aktif</span>
                   <span className="px-2.5 py-0.5 rounded-full bg-[#F59E0B] text-[#061222] font-extrabold">
@@ -229,7 +229,7 @@ export default function LoginView() {
         <div className="max-w-7xl mx-auto px-4 sm:px-8 -mt-10 pb-12">
           <div className="grid lg:grid-cols-12 gap-6 items-start">
             {/* Left Auth Card (Masuk) */}
-            <div className="lg:col-span-7 bg-white rounded-3xl shadow-xl shadow-[#061222]/5 p-6 sm:p-8 border border-[#E2E8F0]">
+            <div className="lg:col-span-7 coastal-glass-tile rounded-3xl p-6 sm:p-8">
               <div className="space-y-3 mb-6">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EBF3F9] border border-[#E2E8F0] text-[#123249] text-xs font-semibold">
                   <span className="material-symbols-outlined text-[14px] text-[#123249]">verified_user</span>
@@ -337,7 +337,7 @@ export default function LoginView() {
 
             {/* Right Column: Akun Siswa Cepat (#EBF3F9 containers + #123249 buttons) + Kelompok 5 */}
             <div className="lg:col-span-5 space-y-4">
-              <div className="bg-white rounded-3xl shadow-md shadow-[#061222]/5 p-6 border border-[#E2E8F0] space-y-4">
+              <div className="coastal-glass-tile rounded-3xl p-6 space-y-4">
                 <div className="flex items-center gap-2.5">
                   <div className="w-9 h-9 rounded-xl bg-[#123249] text-white flex items-center justify-center shrink-0">
                     <span className="material-symbols-outlined text-[20px]">key</span>
@@ -358,7 +358,7 @@ export default function LoginView() {
                       key={acc.identifier}
                       type="button"
                       onClick={() => applyDemo(acc)}
-                      className="w-full text-left rounded-2xl bg-[#EBF3F9] hover:bg-[#DCEAF5] border border-[#E2E8F0] p-3.5 transition flex items-center justify-between gap-3 cursor-pointer"
+                      className="w-full text-left rounded-2xl coastal-glass-subtile p-3.5 flex items-center justify-between gap-3 cursor-pointer"
                     >
                       <div className="min-w-0">
                         <div className="text-sm font-bold text-[#061222]">{acc.label}</div>
@@ -374,7 +374,7 @@ export default function LoginView() {
                   ))}
                 </div>
 
-                <div className="rounded-2xl bg-[#EBF3F9] border border-[#E2E8F0] p-3.5 text-xs text-slate-600 leading-relaxed">
+                <div className="rounded-2xl coastal-glass-subtile p-3.5 text-xs text-slate-600 leading-relaxed">
                   <strong className="text-[#061222]">Info Siswa:</strong> Login 1x menggunakan NIS
                   masing-masing untuk memantau jadwal pelajaran real-time, Kalender Pendidikan
                   2026/2027, dan notifikasi kelas XI PPLG 4.
@@ -395,7 +395,7 @@ export default function LoginView() {
                   </button>
 
                   {kelompokRevealed && (
-                    <div className="mt-3 w-full rounded-2xl bg-[#EBF3F9] text-[#061222] p-4 space-y-3 border border-[#E2E8F0] shadow-md">
+                    <div className="mt-3 w-full rounded-2xl coastal-glass-subtile text-[#061222] p-4 space-y-3">
                       <div>
                         <div className="text-[10px] font-bold uppercase tracking-wider text-[#123249]">
                           Akses Pengelola (Guru • OSIS • MPK • Pramuka)
@@ -411,7 +411,7 @@ export default function LoginView() {
                             key={st.identifier}
                             type="button"
                             onClick={() => loginAsStaff(st)}
-                            className="w-full text-left rounded-xl bg-white hover:bg-[#FAFBFD] border border-[#E2E8F0] p-2.5 transition flex items-center justify-between gap-2 cursor-pointer"
+                            className="w-full text-left rounded-xl coastal-glass-tile p-2.5 flex items-center justify-between gap-2 cursor-pointer"
                           >
                             <div className="min-w-0">
                               <div className="text-xs font-bold text-[#061222] truncate">

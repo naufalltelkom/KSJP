@@ -27,7 +27,7 @@ function WeeklySkeletonGrid() {
       {['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'].map((day) => (
         <div
           key={day}
-          className="rounded-3xl bg-white p-5 shadow-xs border border-[#E2E8F0] space-y-3 animate-pulse"
+          className="rounded-3xl coastal-glass-tile p-5 space-y-3 animate-pulse"
         >
           <div className="flex items-center justify-between pb-2 border-b border-[#E2E8F0]">
             <div className="space-y-1.5">
@@ -58,7 +58,7 @@ function DailySkeletonList() {
       {[1, 2, 3, 4].map((row) => (
         <div
           key={row}
-          className="rounded-2xl bg-white p-5 border border-[#E2E8F0] flex items-center gap-4 animate-pulse"
+          className="rounded-2xl coastal-glass-tile p-5 flex items-center gap-4 animate-pulse"
         >
           <div className="w-16 h-14 rounded-xl bg-[#EBF3F9] shrink-0" />
           <div className="flex-1 space-y-2">
@@ -162,7 +162,7 @@ export default function JadwalPage({ initialHarianData }) {
   return (
     <div className="space-y-5">
       {/* Header Banner */}
-      <section className="rounded-3xl bg-white p-5 sm:p-6 shadow-xs border border-[#E2E8F0] flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <section className="rounded-3xl coastal-glass-tile p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#123249]">
             <span>PORTAL KSJP &gt; JADWAL PELAJARAN</span>
@@ -215,7 +215,7 @@ export default function JadwalPage({ initialHarianData }) {
 
       {/* Live Active Session Hero */}
       {mode === 'harian' && liveSlotEntry && (
-        <section className="rounded-3xl bg-white p-5 sm:p-6 shadow-md border-l-[6px] border-l-[#F59E0B] border border-[#E2E8F0] space-y-4">
+        <section className="rounded-3xl coastal-glass-tile p-5 sm:p-6 border-l-[6px] border-l-[#F59E0B] space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F59E0B] text-[#061222] text-xs font-extrabold">
               <span className="w-2 h-2 rounded-full bg-[#061222] animate-ping" />
@@ -273,8 +273,8 @@ export default function JadwalPage({ initialHarianData }) {
         </section>
       )}
 
-      {/* Filter Bar (#EBF3F9) */}
-      <section className="rounded-2xl bg-[#EBF3F9] p-4 border border-[#E2E8F0] space-y-3">
+      {/* Filter Bar (#EBF3F9 Coastal Glass Subtile) */}
+      <section className="rounded-2xl coastal-glass-subtile p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <button
@@ -372,14 +372,14 @@ export default function JadwalPage({ initialHarianData }) {
       ) : mode === 'harian' ? (
         <div className="space-y-4">
           {harian?.is_libur && (
-            <div className="rounded-2xl bg-[#EBF3F9] border border-[#E2E8F0] px-4 py-3 text-sm font-semibold text-[#061222] flex items-center gap-2">
+            <div className="rounded-2xl coastal-glass-subtile px-4 py-3 text-sm font-semibold text-[#061222] flex items-center gap-2">
               <span className="material-symbols-outlined text-[#123249]">event_busy</span>
               Tanggal {formatTanggalIndo(harian.tanggal)} tercatat sebagai hari libur pada kalender akademik.
             </div>
           )}
 
           {filteredHarianSlots.length === 0 ? (
-            <div className="rounded-3xl bg-white p-10 text-center text-sm text-slate-600 border border-[#E2E8F0]">
+            <div className="rounded-3xl coastal-glass-tile p-10 text-center text-sm text-slate-600">
               Tidak ada slot jadwal yang sesuai filter untuk {harian?.hari || 'hari ini'},{' '}
               {formatTanggalIndo(harian?.tanggal || tanggal)}.
             </div>
@@ -389,14 +389,14 @@ export default function JadwalPage({ initialHarianData }) {
                 <div
                   key={`${slot.id ?? 'm'}-${slot.momentum_id ?? idx}`}
                   onClick={() => setSelectedSlot(slot)}
-                  className={`rounded-2xl shadow-xs border overflow-hidden flex cursor-pointer hover:shadow-md transition ${
+                  className={`rounded-2xl coastal-glass-tile overflow-hidden flex cursor-pointer border-l-[6px] ${
                     live.isLive
-                      ? 'bg-[#EBF3F9] border-[#F59E0B] border-l-[6px] border-l-[#F59E0B]'
+                      ? 'border-[#F59E0B] border-l-[#F59E0B]'
                       : slot.is_momentum
-                        ? 'bg-white border-[#E2E8F0] border-l-[6px] border-l-[#123249]'
+                        ? 'border-l-[#123249]'
                         : live.isBreak
-                          ? 'bg-[#FAFBFD] border-[#E2E8F0] border-l-[6px] border-l-[#E2E8F0]'
-                          : 'bg-white border-[#E2E8F0] border-l-[6px] border-l-[#123249]/35'
+                          ? 'border-l-[#E2E8F0]'
+                          : 'border-l-[#123249]/40'
                   }`}
                 >
                   <div className="flex-1 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -499,7 +499,7 @@ export default function JadwalPage({ initialHarianData }) {
           )}
         </div>
       ) : mingguan.length === 0 ? (
-        <div className="rounded-3xl bg-white p-10 text-center text-sm text-slate-600 border border-[#E2E8F0]">
+        <div className="rounded-3xl coastal-glass-tile p-10 text-center text-sm text-slate-600">
           Belum ada data jadwal mingguan untuk minggu ini.
         </div>
       ) : (
@@ -509,7 +509,7 @@ export default function JadwalPage({ initialHarianData }) {
             return (
               <div
                 key={day.tanggal}
-                className="rounded-3xl bg-white p-5 shadow-xs border border-[#E2E8F0] space-y-3"
+                className="rounded-3xl coastal-glass-tile p-5 space-y-3"
               >
                 <div className="flex items-center justify-between pb-2 border-b border-[#E2E8F0]">
                   <div>
@@ -537,12 +537,12 @@ export default function JadwalPage({ initialHarianData }) {
                         <div
                           key={`${day.tanggal}-${idx}`}
                           onClick={() => setSelectedSlot(slot)}
-                          className={`rounded-xl p-3 border cursor-pointer transition ${
+                          className={`rounded-xl coastal-glass-subtile p-3 cursor-pointer ${
                             live.isLive
-                              ? 'bg-[#EBF3F9] border-[#F59E0B]'
+                              ? 'border-[#F59E0B] ring-1 ring-[#F59E0B]/35'
                               : slot.is_momentum
-                                ? 'bg-[#EBF3F9] border-[#123249]/40'
-                                : 'bg-[#FAFBFD] border-[#E2E8F0] hover:bg-[#EBF3F9]'
+                                ? 'border-[#123249]/40'
+                                : ''
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
@@ -601,20 +601,20 @@ export default function JadwalPage({ initialHarianData }) {
 
             <div className="p-6 space-y-4 text-sm">
               <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-2xl bg-[#EBF3F9] border border-[#E2E8F0] p-3">
+                <div className="rounded-2xl coastal-glass-subtile p-3">
                   <div className="text-[11px] text-slate-600">Waktu</div>
                   <div className="font-bold text-[#061222] mt-0.5">
                     {formatJamPendek(selectedSlot.jam_mulai)} –{' '}
                     {formatJamPendek(selectedSlot.jam_selesai)} WIB
                   </div>
                 </div>
-                <div className="rounded-2xl bg-[#EBF3F9] border border-[#E2E8F0] p-3">
+                <div className="rounded-2xl coastal-glass-subtile p-3">
                   <div className="text-[11px] text-slate-600">Ruangan</div>
                   <div className="font-bold text-[#123249] mt-0.5">{selectedSlot.ruangan}</div>
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-[#EBF3F9] border border-[#E2E8F0] p-3">
+              <div className="rounded-2xl coastal-glass-subtile p-3">
                 <div className="text-[11px] text-slate-600">Guru Pengampu</div>
                 <div className="font-bold text-[#061222] mt-0.5">{selectedSlot.nama_guru}</div>
               </div>

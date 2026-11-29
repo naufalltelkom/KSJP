@@ -114,7 +114,7 @@ export default function KalenderPage({ kalenderItems = [], externalSearch = '' }
   return (
     <div className="space-y-6">
       {/* Header & Controls */}
-      <section className="rounded-3xl bg-white p-6 shadow-xs border border-surface-high/60 space-y-5">
+      <section className="rounded-3xl coastal-glass-tile p-6 space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <div className="text-[11px] font-bold uppercase tracking-wider text-primary">
@@ -165,7 +165,7 @@ export default function KalenderPage({ kalenderItems = [], externalSearch = '' }
         </div>
 
         {/* 10-Category Legend Bar */}
-        <div className="rounded-2xl bg-surface-low p-3.5 sm:p-4 border border-surface-high/60">
+        <div className="rounded-2xl coastal-glass-subtile p-3.5 sm:p-4">
           <div className="text-[11px] font-bold uppercase tracking-wider text-secondary mb-2.5">
             Keterangan Simbol &amp; Indikator Warna
           </div>
@@ -185,7 +185,7 @@ export default function KalenderPage({ kalenderItems = [], externalSearch = '' }
         {/* 12-Month Calendar Grid (8 Cols) */}
         <div className="xl:col-span-8 space-y-3 min-w-0">
           {/* Mobile Month Switcher Bar (Android / iOS viewport friendly) */}
-          <div className="sm:hidden rounded-2xl bg-white p-3 shadow-xs border border-surface-high/60 space-y-2.5">
+          <div className="sm:hidden rounded-2xl coastal-glass-tile p-3 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
                 <button
@@ -257,7 +257,7 @@ export default function KalenderPage({ kalenderItems = [], externalSearch = '' }
             return (
               <div
                 key={`${m.tahun}-${m.bulan}`}
-                className={`${hideOnMobile ? 'hidden sm:flex' : 'flex'} rounded-3xl bg-white p-4 shadow-xs border border-surface-high/60 flex-col justify-between min-w-0`}
+                className={`${hideOnMobile ? 'hidden sm:flex' : 'flex'} rounded-3xl coastal-glass-tile p-4 flex-col justify-between min-w-0`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
@@ -322,7 +322,7 @@ export default function KalenderPage({ kalenderItems = [], externalSearch = '' }
 
         {/* Right Panel: Filter Chips + Agenda List + Pengesahan Resmi */}
         <div className="xl:col-span-4 space-y-5">
-          <div className="rounded-3xl bg-white p-5 shadow-xs border border-surface-high/60 space-y-4">
+          <div className="rounded-3xl coastal-glass-tile p-5 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-bold text-on-surface">
                 Daftar Agenda ({filteredEvents.length})
@@ -367,7 +367,7 @@ export default function KalenderPage({ kalenderItems = [], externalSearch = '' }
                       onClick={() =>
                         setSelectedModal({ date: ev.tanggal_mulai, events: [ev] })
                       }
-                      className="w-full text-left rounded-2xl bg-surface-low hover:bg-surface-container p-3.5 border border-surface-high/60 transition cursor-pointer"
+                      className="w-full text-left rounded-2xl coastal-glass-subtile p-3.5 cursor-pointer"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${style.badge}`}>
@@ -389,7 +389,7 @@ export default function KalenderPage({ kalenderItems = [], externalSearch = '' }
           </div>
 
           {/* Pengesahan Resmi Card */}
-          <div className="rounded-3xl bg-white p-5 shadow-xs border border-surface-high/60 space-y-2">
+          <div className="rounded-3xl coastal-glass-tile p-5 space-y-2">
             <div className="text-[11px] font-bold uppercase tracking-wider text-primary">
               Pengesahan Resmi Kalender Pendidikan
             </div>
@@ -429,7 +429,7 @@ export default function KalenderPage({ kalenderItems = [], externalSearch = '' }
                 return (
                   <div
                     key={ev.id}
-                    className="rounded-2xl bg-surface-low p-4 border border-surface-high/60 space-y-2"
+                    className="rounded-2xl coastal-glass-subtile p-4 space-y-2"
                   >
                     <div className="flex flex-wrap items-center gap-2">
                       <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${style.badge}`}>
