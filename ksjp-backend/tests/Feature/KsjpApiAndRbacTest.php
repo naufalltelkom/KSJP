@@ -651,7 +651,7 @@ class KsjpApiAndRbacTest extends TestCase
 
         app('auth')->forgetGuards();
 
-        $this->withHeader('Authorization', "Bearer {$osisToken}")
+        $createdAgendaRes = $this->withHeader('Authorization', "Bearer {$osisToken}")
             ->postJson('/api/admin/kalender', [
                 'judul' => 'Rapat Koordinasi MPK OSIS',
                 'tanggal_mulai' => '2026-12-15',
@@ -660,6 +660,52 @@ class KsjpApiAndRbacTest extends TestCase
             ])
             ->assertCreated()
             ->assertJsonPath('data.sumber', 'organisasi');
+
+        $agendaId = (int) $createdAgendaRes->json('data.id');
+
+        $this->withHeader('Authorization', "Bearer {$osisToken}")
+            ->putJson("/api/admin/kalender/{$agendaId}", [
+                'judul' => 'Rapat Koordinasi MPK OSIS Final',
+                'tanggal_mulai' => '2026-12-16',
+                'kategori' => 'agenda_organisasi',
+                'penyelenggara' => 'OSIS & MPK',
+            ])
+            ->assertOk()
+            ->assertJsonPath('data.judul', 'Rapat Koordinasi MPK OSIS Final');
+
+        app('auth')->forgetGuards();
+
+        $createdMomRes = $this->withHeader('Authorization', "Bearer {$guruToken}")
+            ->postJson('/api/admin/momentum', [
+                'tanggal' => '2026-12-18',
+                'jam_ke' => 2,
+                'jam_mulai' => '08:00',
+                'jam_selesai' => '09:30',
+                'mata_pelajaran_baru' => 'Basis Data Praktik',
+                'nama_guru_baru' => 'Fendi Riawan',
+                'ruangan_baru' => 'Lab RPL 2',
+            ])
+            ->assertCreated();
+
+        $momId = (int) $createdMomRes->json('data.id');
+
+        $this->withHeader('Authorization', "Bearer {$guruToken}")
+            ->putJson("/api/admin/momentum/{$momId}", [
+                'tanggal' => '2026-12-18',
+                'jam_ke' => 2,
+                'jam_mulai' => '08:00',
+                'jam_selesai' => '09:30',
+                'mata_pelajaran_baru' => 'Basis Data Lanjutan',
+                'nama_guru_baru' => 'Fendi Riawan',
+                'ruangan_baru' => 'Lab RPL 1',
+            ])
+            ->assertOk()
+            ->assertJsonPath('data.mata_pelajaran', 'Basis Data Lanjutan')
+            ->assertJsonPath('data.ruangan_baru', 'Lab RPL 1');
+
+        $this->withHeader('Authorization', "Bearer {$guruToken}")
+            ->deleteJson("/api/admin/momentum/{$momId}")
+            ->assertOk();
     }
 
     public function test_filament_sso_allows_guru_and_organisasi_with_iframe_headers_and_blocks_siswa(): void

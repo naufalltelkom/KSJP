@@ -1,12 +1,18 @@
 <resources>
     <style name="Theme.KSJP" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/telkom_red</item>
-        <item name="colorOnPrimary">@color/surface_white</item>
-        <item name="colorPrimaryContainer">@color/telkom_red_soft</item>
-        <item name="colorOnPrimaryContainer">@color/telkom_red_on_soft</item>
-        <item name="android:statusBarColor">@color/telkom_red_dark</item>
-        <item name="android:navigationBarColor">@color/telkom_red</item>
+        <item name="colorPrimary">@color/ksjp_navy</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/ksjp_glass_ice</item>
+        <item name="colorOnPrimaryContainer">@color/ksjp_navy</item>
+        <item name="colorSecondary">@color/ksjp_amber</item>
+        <item name="colorOnSecondary">@color/ksjp_navy_deep</item>
+        <item name="android:statusBarColor">@color/ksjp_navy_deep</item>
+        <item name="android:navigationBarColor">@color/ksjp_navy</item>
         <item name="android:windowLightNavigationBar">false</item>
-        <item name="android:windowBackground">@color/surface_canvas</item>
+        <item name="android:windowBackground">@color/ksjp_bg</item>
+    </style>
+
+    <style name="KsjpNavActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/ksjp_glass_ice</item>
     </style>
 </resources>

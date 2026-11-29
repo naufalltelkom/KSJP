@@ -1,149 +1,159 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardJadwalRoot"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="12dp"
-    app:cardBackgroundColor="@color/surface_white"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="2dp"
-    app:strokeWidth="0dp">
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_glass_tile"
+    android:orientation="vertical">
+
+    <!-- Optional Day Section Header (shown in Mingguan mode) -->
+    <TextView
+        android:id="@+id/tvSlotDayHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_pill_navy"
+        android:paddingStart="14dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="6dp"
+        android:textColor="@color/white"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        tools:text="SENIN • 2026-11-30"
+        tools:visibility="visible" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:padding="14dp">
 
-        <!-- Left 6dp Accent Stripe (#D91E2A on Momentum/Active) -->
+        <!-- Left Color Bar Indicator (Hijau / Kuning / Merah / Abu) -->
         <View
-            android:id="@+id/viewStripe"
-            android:layout_width="6dp"
+            android:id="@+id/viewStatusBar"
+            android:layout_width="5dp"
             android:layout_height="match_parent"
-            android:background="@color/surface_high" />
+            android:layout_marginEnd="12dp"
+            android:background="@color/status_done_bar" />
 
+        <!-- Time Block -->
+        <LinearLayout
+            android:layout_width="64dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:background="@drawable/bg_glass_subtile"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp">
+
+            <TextView
+                android:id="@+id/tvSlotStart"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/ksjp_navy"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                tools:text="06:30" />
+
+            <TextView
+                android:id="@+id/tvSlotEnd"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/ksjp_text_muted"
+                android:textSize="11sp"
+                tools:text="07:45" />
+        </LinearLayout>
+
+        <!-- Subject, Status Badge, Teacher, Room & Detail Button -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical"
-            android:padding="14dp">
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvSlotMapel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/ksjp_navy"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                tools:text="Basis Data" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
                 <TextView
-                    android:id="@+id/tvSlotTime"
+                    android:id="@+id/tvSlotMetaBadge"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:background="@color/surface_container"
-                    android:paddingStart="10dp"
-                    android:paddingTop="4dp"
-                    android:paddingEnd="10dp"
-                    android:paddingBottom="4dp"
-                    android:text="07:00 – 09:15"
-                    android:textColor="@color/ink_primary"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvLiveStatusBadge"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:background="@color/emerald_bg"
+                    android:layout_marginEnd="6dp"
+                    android:background="@drawable/bg_pill_soft"
                     android:paddingStart="8dp"
-                    android:paddingTop="4dp"
+                    android:paddingTop="3dp"
                     android:paddingEnd="8dp"
-                    android:paddingBottom="4dp"
-                    android:text="SEDANG BERLANGSUNG"
-                    android:textColor="@color/emerald_text"
+                    android:paddingBottom="3dp"
+                    android:textColor="@color/ksjp_navy"
                     android:textSize="10sp"
                     android:textStyle="bold"
-                    android:visibility="gone" />
+                    tools:text="Reguler • Jam ke-4" />
 
                 <TextView
-                    android:id="@+id/tvMomentumBadge"
+                    android:id="@+id/tvSlotStatusPill"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:background="@drawable/bg_pill_red"
-                    android:paddingStart="10dp"
-                    android:paddingTop="4dp"
-                    android:paddingEnd="10dp"
-                    android:paddingBottom="4dp"
-                    android:text="MOMENTUM"
-                    android:textColor="@color/surface_white"
+                    android:background="@drawable/bg_pill_soft"
+                    android:paddingStart="8dp"
+                    android:paddingTop="3dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="3dp"
+                    android:textColor="@color/status_done_ink"
                     android:textSize="10sp"
                     android:textStyle="bold"
-                    android:visibility="gone" />
-
-                <TextView
-                    android:id="@+id/tvJamKe"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="end"
-                    android:text="Jam ke-1"
-                    android:textColor="@color/ink_secondary"
-                    android:textSize="11sp" />
+                    tools:text="Selesai" />
             </LinearLayout>
 
             <TextView
-                android:id="@+id/tvMapel"
+                android:id="@+id/tvSlotGuru"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="Pemrograman Web"
-                android:textColor="@color/ink_primary"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:layout_marginTop="6dp"
+                android:textColor="@color/ksjp_text_muted"
+                android:textSize="12sp"
+                tools:text="Guru: Fendi Riawan" />
 
             <TextView
-                android:id="@+id/tvGuru"
+                android:id="@+id/tvSlotRuang"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
-                android:text="Firda Ayu Nirmala, S.Kom"
-                android:textColor="@color/ink_secondary"
-                android:textSize="13sp" />
+                android:layout_marginTop="2dp"
+                android:textColor="@color/ksjp_navy"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                tools:text="Ruang: A.2.6" />
 
             <TextView
-                android:id="@+id/tvRoomPill"
+                android:id="@+id/btnSlotDetail"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:background="@drawable/bg_pill_red"
+                android:background="@drawable/bg_glass_subtile"
                 android:paddingStart="12dp"
-                android:paddingTop="4dp"
+                android:paddingTop="5dp"
                 android:paddingEnd="12dp"
-                android:paddingBottom="4dp"
-                android:text="Lab RPL 1"
-                android:textColor="@color/surface_white"
+                android:paddingBottom="5dp"
+                android:text="Detail &gt;"
+                android:textColor="@color/ksjp_navy"
                 android:textSize="11sp"
                 android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvOriginalBaseline"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:textColor="@color/ink_secondary"
-                android:textSize="11sp"
-                android:visibility="gone" />
-
-            <TextView
-                android:id="@+id/tvKeterangan"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:background="@color/amber_bg"
-                android:padding="8dp"
-                android:textColor="@color/amber_text"
-                android:textSize="12sp"
-                android:visibility="gone" />
         </LinearLayout>
     </LinearLayout>
-</com.google.android.material.card.MaterialCardView>
+</LinearLayout>

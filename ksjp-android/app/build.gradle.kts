@@ -17,7 +17,7 @@ android {
         versionCode = 1
         versionName = "1.0.0"
 
-        buildConfigField("String", "DEFAULT_WIFI_BASE_URL", "\"http://192.168.1.27:8000/api/\"")
+        buildConfigField("String", "DEFAULT_WIFI_BASE_URL", "\"https://ksjp-stematel-api.vercel.app/api/\"")
         buildConfigField("String", "EMULATOR_BASE_URL", "\"http://10.0.2.2:8000/api/\"")
         buildConfigField("String", "USB_ADB_BASE_URL", "\"http://127.0.0.1:8000/api/\"")
 

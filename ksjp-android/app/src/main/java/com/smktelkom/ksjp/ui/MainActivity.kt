@@ -1,50 +1,48 @@
 package com.smktelkom.ksjp.ui
 
-import android.Manifest
 import android.content.Intent
-import android.content.pm.PackageManager
-import android.os.Build
 import android.os.Bundle
-import androidx.activity.result.contract.ActivityResultContracts
+import android.view.View
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.smktelkom.ksjp.R
 import com.smktelkom.ksjp.data.local.SessionManager
+import com.smktelkom.ksjp.data.model.UserDto
 import com.smktelkom.ksjp.data.remote.ApiClient
 import com.smktelkom.ksjp.databinding.ActivityMainBinding
-import com.smktelkom.ksjp.util.KsjpNotifier
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
+import com.smktelkom.ksjp.util.PhotoHelper
 import kotlinx.coroutines.launch
 
+/**
+ * Main Shell Activity hosting Dashboard, Jadwal, Kalender, Notifikasi, Admin Data, and Profil
+ * with Coastal Midnight Top Floating Pill + Smooth 66dp Bottom Navigation Pill.
+ */
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     lateinit var sessionManager: SessionManager
         private set
 
-    private var pollingJob: Job? = null
-
-    private val notifPermissionLauncher =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) { _ -> }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         sessionManager = SessionManager(this)
-
         if (!sessionManager.isLoggedIn()) {
-            redirectToLogin()
+            startActivity(Intent(this, LoginActivity::class.java))
+            finish()
             return
         }
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        KsjpNotifier.ensureChannel(this)
-        requestNotificationPermissionIfNeeded()
+        bindHeaderFromUser(sessionManager.getUser())
+
+        binding.btnHeaderMenu.setOnClickListener { openTab(R.id.nav_dashboard) }
+        binding.btnHeaderBell.setOnClickListener { openTab(R.id.nav_notifikasi) }
+        binding.btnHeaderProfile.setOnClickListener { openTab(R.id.nav_profil) }
+        binding.btnHeaderAdmin.setOnClickListener { openAdminPortal() }
 
         binding.bottomNav.setOnItemSelectedListener { item ->
             val fragment: Fragment = when (item.itemId) {
@@ -55,9 +53,7 @@ class MainActivity : AppCompatActivity() {
                 R.id.nav_profil -> ProfilFragment()
                 else -> DashboardFragment()
             }
-            supportFragmentManager.beginTransaction()
-                .replace(R.id.fragmentContainer, fragment)
-                .commit()
+            swapFragment(fragment)
             true
         }
 
@@ -65,105 +61,121 @@ class MainActivity : AppCompatActivity() {
             binding.bottomNav.selectedItemId = R.id.nav_dashboard
         }
 
-        verifyMeSession()
+        syncSessionFromServer()
     }
 
-    override fun onStart() {
-        super.onStart()
-        startNotificationPolling()
+    override fun onResume() {
+        super.onResume()
+        bindHeaderFromUser(sessionManager.getUser())
+        refreshUnreadBadge()
     }
 
-    override fun onStop() {
-        pollingJob?.cancel()
-        super.onStop()
+    fun openTab(menuItemId: Int) {
+        if (binding.bottomNav.selectedItemId != menuItemId) {
+            binding.bottomNav.selectedItemId = menuItemId
+        } else {
+            val fragment = when (menuItemId) {
+                R.id.nav_dashboard -> DashboardFragment()
+                R.id.nav_jadwal -> JadwalFragment()
+                R.id.nav_kalender -> KalenderFragment()
+                R.id.nav_notifikasi -> NotifikasiFragment()
+                R.id.nav_profil -> ProfilFragment()
+                else -> DashboardFragment()
+            }
+            swapFragment(fragment)
+        }
     }
 
-    fun selectTab(itemId: Int) {
-        binding.bottomNav.selectedItemId = itemId
+    fun openAdminPortal() {
+        val user = sessionManager.getUser()
+        if (user?.canManageKalender() != true) {
+            Toast.makeText(this, "Hanya akun Guru atau Admin Organisasi yang dapat mengakses Portal Admin.", Toast.LENGTH_SHORT).show()
+            return
+        }
+        swapFragment(AdminFragment())
     }
 
-    fun updateUnreadBadge(count: Int) {
+    private fun swapFragment(fragment: Fragment) {
+        supportFragmentManager.beginTransaction()
+            .setCustomAnimations(android.R.anim.fade_in, android.R.anim.fade_out)
+            .replace(R.id.fragmentContainer, fragment)
+            .commit()
+    }
+
+    fun bindHeaderFromUser(user: UserDto?) {
+        if (user == null) return
+        val kelasLabel = user.kelas?.namaKelas ?: "XI PPLG 4"
+        binding.tvHeaderSubtitle.text = "$kelasLabel • ${user.roleLabel()}"
+        binding.btnHeaderAdmin.visibility = if (user.canManageKalender()) View.VISIBLE else View.GONE
+
+        PhotoHelper.bindAvatar(
+            user = user,
+            imageView = binding.ivHeaderAvatarPhoto,
+            initialsView = binding.tvHeaderAvatarInitials,
+        )
+    }
+
+    fun updateNotificationBadge(unreadCount: Int) {
+        if (unreadCount > 0) {
+            binding.tvHeaderBellBadge.visibility = View.VISIBLE
+            binding.tvHeaderBellBadge.text = if (unreadCount > 9) "9+" else unreadCount.toString()
+        } else {
+            binding.tvHeaderBellBadge.visibility = View.GONE
+        }
+
         val badge = binding.bottomNav.getOrCreateBadge(R.id.nav_notifikasi)
-        if (count > 0) {
+        if (unreadCount > 0) {
             badge.isVisible = true
-            badge.number = count
+            badge.number = unreadCount
         } else {
             badge.isVisible = false
         }
     }
 
-    fun redirectToLogin() {
-        sessionManager.clearSession()
-        startActivity(Intent(this, LoginActivity::class.java))
-        finish()
-    }
-
-    private fun verifyMeSession() {
+    fun performLogout() {
         lifecycleScope.launch {
             try {
-                val res = ApiClient.create(sessionManager).me()
-                if (res.code() == 401) {
-                    redirectToLogin()
-                    return@launch
-                }
-                res.body()?.data?.let { sessionManager.updateUser(it) }
+                ApiClient.create(sessionManager).logout()
             } catch (_: Exception) {
-                // Tetap pertahankan sesi lokal jika offline sementara
-            }
-        }
-    }
-
-    private fun startNotificationPolling() {
-        pollingJob?.cancel()
-        pollingJob = lifecycleScope.launch {
-            while (isActive) {
-                try {
-                    val res = ApiClient.create(sessionManager).getNotifikasi(limit = 20)
-                    if (res.isSuccessful) {
-                        val body = res.body()
-                        val unreadCount = body?.unreadCount ?: 0
-                        updateUnreadBadge(unreadCount)
-
-                        val newest = body?.data?.firstOrNull { !it.isRead }
-                        val lastNotifiedId = sessionManager.getLastNotifiedId()
-                        if (newest != null && newest.id > lastNotifiedId) {
-                            sessionManager.setLastNotifiedId(newest.id)
-                            if (lastNotifiedId > 0) {
-                                KsjpNotifier.showNotification(
-                                    this@MainActivity,
-                                    newest.id,
-                                    newest.judul,
-                                    newest.pesan,
-                                )
-                            }
-                        }
-
-                        val alert = body?.pengingatPergantianJam
-                        if (alert?.pengingatAktif == true && !alert.pesanPengingat.isNullOrBlank()) {
-                            KsjpNotifier.showNotification(
-                                this@MainActivity,
-                                99001,
-                                "Pengingat Pergantian Jam",
-                                alert.pesanPengingat,
-                            )
-                        }
-                    }
-                } catch (_: Exception) {
-                    // Abaikan error sementara saat polling background
+            } finally {
+                sessionManager.clearSession()
+                val intent = Intent(this@MainActivity, LoginActivity::class.java).apply {
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                 }
-                delay(30_000L)
+                startActivity(intent)
+                finish()
             }
         }
     }
 
-    private fun requestNotificationPermissionIfNeeded() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            val granted = ContextCompat.checkSelfPermission(
-                this,
-                Manifest.permission.POST_NOTIFICATIONS,
-            ) == PackageManager.PERMISSION_GRANTED
-            if (!granted) {
-                notifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+    private fun syncSessionFromServer() {
+        lifecycleScope.launch {
+            try {
+                val api = ApiClient.create(sessionManager)
+                val response = api.me()
+                val body = response.body()
+                if (response.isSuccessful && body?.success == true && body.data != null) {
+                    sessionManager.updateUser(body.data)
+                    bindHeaderFromUser(body.data)
+                } else if (response.code() == 401) {
+                    sessionManager.clearSession()
+                    startActivity(Intent(this@MainActivity, LoginActivity::class.java))
+                    finish()
+                }
+                refreshUnreadBadge()
+            } catch (_: Exception) {
+            }
+        }
+    }
+
+    private fun refreshUnreadBadge() {
+        lifecycleScope.launch {
+            try {
+                val resp = ApiClient.create(sessionManager).getNotifikasi(limit = 10)
+                if (resp.isSuccessful) {
+                    updateNotificationBadge(resp.body()?.unreadCount ?: 0)
+                }
+            } catch (_: Exception) {
             }
         }
     }

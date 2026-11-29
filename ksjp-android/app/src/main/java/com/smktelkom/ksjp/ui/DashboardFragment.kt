@@ -4,26 +4,28 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.smktelkom.ksjp.R
-import com.smktelkom.ksjp.data.local.SessionManager
-import com.smktelkom.ksjp.data.model.JadwalHarianData
+import com.smktelkom.ksjp.data.model.JadwalSlotDto
+import com.smktelkom.ksjp.data.model.KalenderItemDto
 import com.smktelkom.ksjp.data.remote.ApiClient
 import com.smktelkom.ksjp.databinding.FragmentDashboardBinding
 import com.smktelkom.ksjp.util.DateUtils
 import kotlinx.coroutines.async
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
+/**
+ * Dashboard Screen (Screen 4) featuring Coastal Midnight KPI tiles, live bell card,
+ * status-colored schedule preview, and academic calendar preview.
+ */
 class DashboardFragment : Fragment() {
 
     private var _binding: FragmentDashboardBinding? = null
     private val binding get() = _binding!!
-
-    private lateinit var sessionManager: SessionManager
-    private var lastHarianData: JadwalHarianData? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -36,148 +38,205 @@ class DashboardFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        sessionManager = SessionManager(requireContext())
 
-        bindUserHeader()
+        val main = requireActivity() as MainActivity
+        val user = main.sessionManager.getUser()
 
-        binding.cardShortcutJadwal.setOnClickListener {
-            (activity as? MainActivity)?.selectTab(R.id.nav_jadwal)
-        }
-        binding.cardLiveSession.setOnClickListener {
-            (activity as? MainActivity)?.selectTab(R.id.nav_jadwal)
-        }
-        binding.cardShortcutKalender.setOnClickListener {
-            (activity as? MainActivity)?.selectTab(R.id.nav_kalender)
-        }
-        binding.cardShortcutNotif.setOnClickListener {
-            (activity as? MainActivity)?.selectTab(R.id.nav_notifikasi)
-        }
-        binding.cardLatestNotif.setOnClickListener {
-            (activity as? MainActivity)?.selectTab(R.id.nav_notifikasi)
+        binding.tvDashGreeting.text = "Halo, ${user?.namaLengkap ?: "Pengguna"}"
+        val kelas = user?.kelas
+        binding.tvDashSubtitle.text = "${kelas?.namaKelas ?: "XI PPLG 4"} • ${kelas?.konsentrasi ?: "Rekayasa Perangkat Lunak"}"
+        binding.tvDashTodayDate.text = "${DateUtils.todayIndoName()} • ${DateUtils.todayIso()}"
+
+        if (user?.canManageKalender() == true) {
+            binding.btnDashOpenAdmin.visibility = View.VISIBLE
+            binding.btnDashOpenAdmin.setOnClickListener { main.openAdminPortal() }
         }
 
-        binding.swipeRefresh.setOnRefreshListener { loadDashboard() }
-        viewLifecycleOwner.lifecycleScope.launch {
-            while (isActive) {
-                delay(10_000L)
-                lastHarianData?.let { renderLiveHighlight(it) }
-            }
+        binding.cardKpiJadwal.setOnClickListener { main.openTab(R.id.nav_jadwal) }
+        binding.btnDashSeeAllJadwal.setOnClickListener { main.openTab(R.id.nav_jadwal) }
+        binding.cardKpiKalender.setOnClickListener { main.openTab(R.id.nav_kalender) }
+        binding.btnDashSeeAllKalender.setOnClickListener { main.openTab(R.id.nav_kalender) }
+        binding.cardKpiNotif.setOnClickListener { main.openTab(R.id.nav_notifikasi) }
+        binding.cardKpiMomentum.setOnClickListener {
+            if (user?.canManageKalender() == true) main.openAdminPortal() else main.openTab(R.id.nav_jadwal)
         }
-        loadDashboard()
+
+        binding.swipeRefreshDashboard.setOnRefreshListener { loadDashboardData() }
+        loadDashboardData()
     }
 
-    private fun bindUserHeader() {
-        val user = sessionManager.getUser() ?: return
-        binding.tvGreetingName.text = user.namaLengkap
-        binding.tvClassPill.text = user.kelas?.namaKelas ?: DateUtils.roleLabel(user.role)
-        binding.tvSchoolYearPill.text = user.kelas?.tahunAjaran ?: "T.A. 2026/2027"
-        binding.tvWaliKelas.text = user.kelas?.waliKelas ?: "-"
-        binding.tvKonsentrasi.text = user.kelas?.konsentrasi ?: DateUtils.roleLabel(user.role)
-    }
+    private fun loadDashboardData() {
+        val main = activity as? MainActivity ?: return
+        binding.swipeRefreshDashboard.isRefreshing = true
 
-    private fun loadDashboard() {
-        binding.swipeRefresh.isRefreshing = true
         viewLifecycleOwner.lifecycleScope.launch {
             try {
-                val api = ApiClient.create(sessionManager)
-                val jadwalDef = async { api.getJadwal(mode = "harian") }
-                val kalenderDef = async { api.getKalender() }
-                val notifDef = async { api.getNotifikasi(limit = 10) }
+                val api = ApiClient.create(main.sessionManager)
+                val todayIso = DateUtils.todayIso()
 
-                val jadwalRes = jadwalDef.await()
-                val kalenderRes = kalenderDef.await()
-                val notifRes = notifDef.await()
+                val jadwalDeferred = async { api.getJadwal(tanggal = todayIso, mode = "harian") }
+                val kalenderDeferred = async { api.getKalender() }
+                val notifDeferred = async { api.getNotifikasi(limit = 15) }
 
-                if (jadwalRes.code() == 401) {
-                    (activity as? MainActivity)?.redirectToLogin()
-                    return@launch
-                }
+                val jadwalResp = jadwalDeferred.await()
+                val kalenderResp = kalenderDeferred.await()
+                val notifResp = notifDeferred.await()
 
-                val harian = jadwalRes.body()?.data
-                lastHarianData = harian
-                val slots = harian?.jadwal.orEmpty()
-                val momentumTotal = slots.count { it.isMomentum }
-                binding.tvMomentumCount.text = "$momentumTotal Perubahan"
+                val jadwalData = jadwalResp.body()?.data
+                val slots = jadwalData?.jadwal.orEmpty()
+                val momentumCount = slots.count { it.isMomentum }
 
-                if (harian != null) {
-                    renderLiveHighlight(harian)
-                }
-
-                val pergantian = harian?.pergantianJam
-
-                if (pergantian?.pengingatAktif == true && !pergantian.pesanPengingat.isNullOrBlank()) {
-                    binding.tvPergantianAlert.visibility = View.VISIBLE
-                    binding.tvPergantianAlert.text = pergantian.pesanPengingat
+                binding.tvDashTodayDate.text = "${jadwalData?.hari ?: DateUtils.todayIndoName()} • ${jadwalData?.tanggal ?: todayIso}"
+                binding.tvKpiJadwalValue.text = if (jadwalData?.isLibur == true) "Libur" else "${slots.size} Slot"
+                binding.tvKpiJadwalSub.text = if (jadwalData?.isLibur == true) {
+                    jadwalData.agendaHariIni.firstOrNull()?.judul ?: "Hari libur sekolah"
                 } else {
-                    binding.tvPergantianAlert.visibility = View.GONE
+                    "Aktif belajar (${DateUtils.nowHhmm()} WIB)"
                 }
+                binding.tvKpiMomentumValue.text = momentumCount.toString()
 
-                val todayIso = harian?.tanggal ?: DateUtils.todayIso()
-                val agendaList = kalenderRes.body()?.data.orEmpty()
-                val nextAgenda = agendaList.firstOrNull { it.tanggalSelesai >= todayIso } ?: agendaList.firstOrNull()
-                if (nextAgenda != null) {
-                    binding.tvAgendaPreview.text = nextAgenda.judul
-                    binding.tvAgendaDate.text =
-                        "${DateUtils.formatRange(nextAgenda.tanggalMulai, nextAgenda.tanggalSelesai)} • ${nextAgenda.penyelenggara ?: "SMK Telkom"}"
-                }
-
-                val notifBody = notifRes.body()
-                val unread = notifBody?.unreadCount ?: 0
-                binding.tvUnreadCount.text = "$unread Baru"
-                (activity as? MainActivity)?.updateUnreadBadge(unread)
-
-                val latestNotif = notifBody?.data?.firstOrNull()
-                if (latestNotif != null) {
-                    binding.tvLatestNotifTitle.text = latestNotif.judul
-                    binding.tvLatestNotifBody.text = latestNotif.pesan
+                val bell = jadwalData?.pergantianJam
+                val activeSlot = bell?.slotAktif
+                if (activeSlot != null) {
+                    binding.cardDashLiveAlert.visibility = View.VISIBLE
+                    binding.tvDashLiveBadge.text = if (bell.pengingatAktif) {
+                        bell.peringatanJudul ?: "BEL REAL-TIME AKTIF"
+                    } else {
+                        "SEDANG BERLANGSUNG"
+                    }
+                    val left = bell.sisaMenitJamAktif?.let { " • $it menit tersisa" }.orEmpty()
+                    binding.tvDashLiveMessage.text = "${activeSlot.mataPelajaran} (${activeSlot.ruangan})$left"
+                } else if (bell?.pesanPengingat != null && bell.pengingatAktif) {
+                    binding.cardDashLiveAlert.visibility = View.VISIBLE
+                    binding.tvDashLiveBadge.text = bell.peringatanJudul ?: "PENGINGAT BEL"
+                    binding.tvDashLiveMessage.text = bell.pesanPengingat
                 } else {
-                    binding.tvLatestNotifTitle.text = "Belum ada notifikasi"
-                    binding.tvLatestNotifBody.text = "-"
+                    binding.cardDashLiveAlert.visibility = View.GONE
                 }
+
+                renderSchedulePreview(slots, todayIso)
+
+                val agendas = kalenderResp.body()?.data.orEmpty()
+                binding.tvKpiKalenderValue.text = agendas.size.toString()
+                renderAgendaPreview(agendas.take(3))
+
+                val unread = notifResp.body()?.unreadCount ?: 0
+                binding.tvKpiNotifValue.text = "$unread Baru"
+                main.updateNotificationBadge(unread)
             } catch (_: Exception) {
-                binding.tvLiveSubject.text = "Gagal terhubung ke server API"
-                binding.tvLiveMeta.text = sessionManager.getBaseUrl()
             } finally {
-                _binding?.swipeRefresh?.isRefreshing = false
+                _binding?.swipeRefreshDashboard?.isRefreshing = false
             }
         }
     }
 
-    private fun renderLiveHighlight(harian: JadwalHarianData) {
-        val slots = harian.jadwal
-        val targetDate = harian.tanggal
-        val withLive = slots.map { slot ->
-            slot to DateUtils.computeLiveStatus(slot.jamMulai, slot.jamSelesai, slot.mataPelajaran, targetDate)
-        }
-        val activeEntry = withLive.firstOrNull { it.second.isLive }
-        val nextEntry = withLive.firstOrNull { it.second.status == "akan_datang" && !it.second.isBreak }
-            ?: withLive.firstOrNull { it.second.status == "akan_datang" }
-        val chosen = activeEntry ?: nextEntry ?: withLive.firstOrNull()
+    private fun renderSchedulePreview(slots: List<JadwalSlotDto>, targetIso: String) {
+        val container = binding.containerDashSchedule
+        container.removeAllViews()
 
-        if (chosen != null) {
-            val (highlight, live) = chosen
-            binding.tvLiveBadge.text = when {
-                live.isLive -> "SEDANG BERLANGSUNG"
-                live.status == "akan_datang" -> "SESI BERIKUTNYA"
-                else -> harian.hari.uppercase()
+        if (slots.isEmpty()) {
+            val emptyTv = TextView(requireContext()).apply {
+                text = "Tidak ada jadwal pelajaran reguler hari ini."
+                setTextColor(ContextCompat.getColor(requireContext(), R.color.ksjp_text_muted))
+                textSize = 12f
             }
-            binding.tvLiveTime.text = if (live.isLive && live.sisaMenit != null) {
-                "${DateUtils.shortTime(highlight.jamMulai)}–${DateUtils.shortTime(highlight.jamSelesai)} • Sisa ${live.sisaMenit} mnt"
-            } else {
-                "${DateUtils.shortTime(highlight.jamMulai)} – ${DateUtils.shortTime(highlight.jamSelesai)} WIB"
+            container.addView(emptyTv)
+            return
+        }
+
+        val nowMin = DateUtils.nowMinutesWib()
+        val cmp = DateUtils.compareDateToToday(targetIso)
+
+        slots.take(4).forEach { slot ->
+            val status = DateUtils.resolveSlotStatus(slot.jamMulai, slot.jamSelesai, slot.isIstirahat, cmp, nowMin)
+            val row = LinearLayout(requireContext()).apply {
+                orientation = LinearLayout.HORIZONTAL
+                setBackgroundResource(R.drawable.bg_glass_subtile)
+                setPadding(24, 20, 24, 20)
+                val lp = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                ).apply { bottomMargin = 14 }
+                layoutParams = lp
             }
-            binding.tvLiveSubject.text = highlight.mataPelajaran
-            binding.tvLiveMeta.text = if (highlight.namaGuru == "-") "Waktu Istirahat" else highlight.namaGuru
-            binding.tvLiveRoomPill.text = highlight.ruangan
-            binding.tvLiveMomentumTag.visibility = if (highlight.isMomentum) View.VISIBLE else View.GONE
-            binding.tvLiveMomentumTag.text = DateUtils.momentumLabel(highlight.statusPerubahan)
-        } else {
-            binding.tvLiveBadge.text = harian.hari.uppercase()
-            binding.tvLiveTime.text = DateUtils.formatIndoDate(targetDate)
-            binding.tvLiveSubject.text = "Tidak ada jadwal pelajaran hari ini"
-            binding.tvLiveMeta.text = if (harian.isLibur) "Hari libur akademik" else "-"
-            binding.tvLiveRoomPill.text = "Santai"
-            binding.tvLiveMomentumTag.visibility = View.GONE
+
+            val stripColor = when (status.code) {
+                "done" -> ContextCompat.getColor(requireContext(), R.color.status_done_bar)
+                "live" -> ContextCompat.getColor(requireContext(), R.color.ksjp_amber)
+                "break" -> ContextCompat.getColor(requireContext(), R.color.status_break_bar)
+                else -> ContextCompat.getColor(requireContext(), R.color.status_upcoming_bar)
+            }
+
+            val strip = View(requireContext()).apply {
+                setBackgroundColor(stripColor)
+                layoutParams = LinearLayout.LayoutParams(10, LinearLayout.LayoutParams.MATCH_PARENT).apply {
+                    marginEnd = 18
+                }
+            }
+            row.addView(strip)
+
+            val contentCol = LinearLayout(requireContext()).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            }
+
+            val titleTv = TextView(requireContext()).apply {
+                text = slot.mataPelajaran
+                setTextColor(ContextCompat.getColor(requireContext(), R.color.ksjp_navy))
+                textSize = 13f
+                setTypeface(typeface, android.graphics.Typeface.BOLD)
+            }
+            val metaTv = TextView(requireContext()).apply {
+                text = "${slot.jamMulai ?: "-"} - ${slot.jamSelesai ?: "-"} • ${slot.ruangan} • ${status.label}"
+                setTextColor(ContextCompat.getColor(requireContext(), R.color.ksjp_text_muted))
+                textSize = 11f
+            }
+            contentCol.addView(titleTv)
+            contentCol.addView(metaTv)
+            row.addView(contentCol)
+            row.setOnClickListener { (activity as? MainActivity)?.openTab(R.id.nav_jadwal) }
+            container.addView(row)
+        }
+    }
+
+    private fun renderAgendaPreview(agendas: List<KalenderItemDto>) {
+        val container = binding.containerDashAgenda
+        container.removeAllViews()
+        if (agendas.isEmpty()) {
+            val emptyTv = TextView(requireContext()).apply {
+                text = "Belum ada agenda kalender mendatang."
+                setTextColor(ContextCompat.getColor(requireContext(), R.color.ksjp_text_muted))
+                textSize = 12f
+            }
+            container.addView(emptyTv)
+            return
+        }
+
+        agendas.forEach { item ->
+            val card = LinearLayout(requireContext()).apply {
+                orientation = LinearLayout.VERTICAL
+                setBackgroundResource(R.drawable.bg_glass_subtile)
+                setPadding(24, 18, 24, 18)
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                ).apply { bottomMargin = 12 }
+            }
+            val title = TextView(requireContext()).apply {
+                text = item.judul
+                setTextColor(ContextCompat.getColor(requireContext(), R.color.ksjp_navy))
+                textSize = 13f
+                setTypeface(typeface, android.graphics.Typeface.BOLD)
+            }
+            val sub = TextView(requireContext()).apply {
+                text = "${item.tanggalMulai} • ${item.kategori.uppercase()} (${item.sumber.uppercase()})"
+                setTextColor(ContextCompat.getColor(requireContext(), R.color.ksjp_text_muted))
+                textSize = 11f
+            }
+            card.addView(title)
+            card.addView(sub)
+            card.setOnClickListener { (activity as? MainActivity)?.openTab(R.id.nav_kalender) }
+            container.addView(card)
         }
     }
 

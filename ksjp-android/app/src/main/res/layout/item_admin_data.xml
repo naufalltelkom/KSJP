@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_glass_tile"
+    android:orientation="vertical"
+    android:padding="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvAdminItemBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_pill_soft"
+            android:paddingStart="9dp"
+            android:paddingTop="3dp"
+            android:paddingEnd="9dp"
+            android:paddingBottom="3dp"
+            android:textColor="@color/ksjp_navy"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            tools:text="KEGIATAN SEKOLAH" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/tvAdminItemDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/ksjp_text_muted"
+            android:textSize="11sp"
+            tools:text="2026-12-01" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvAdminItemTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:textColor="@color/ksjp_navy"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        tools:text="Rapat Koordinasi LDKS OSIS" />
+
+    <TextView
+        android:id="@+id/tvAdminItemMeta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:textColor="@color/ksjp_text_muted"
+        android:textSize="12sp"
+        tools:text="Sumber: OSIS • Penyelenggara: Pengurus OSIS" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="end|center_vertical"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAdminDetail"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:layout_marginEnd="6dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="Detail"
+            android:textAllCaps="false"
+            android:textColor="@color/ksjp_navy"
+            android:textSize="11sp"
+            app:cornerRadius="10dp"
+            app:strokeColor="@color/ksjp_border" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAdminEdit"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:layout_marginEnd="6dp"
+            android:backgroundTint="@color/ksjp_glass_ice"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="Ubah"
+            android:textAllCaps="false"
+            android:textColor="@color/ksjp_navy"
+            android:textSize="11sp"
+            app:cornerRadius="10dp"
+            app:icon="@drawable/ic_edit"
+            app:iconSize="14dp"
+            app:iconTint="@color/ksjp_navy" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAdminDelete"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:backgroundTint="@color/status_upcoming_bg"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:text="Hapus"
+            android:textAllCaps="false"
+            android:textColor="@color/status_upcoming_ink"
+            android:textSize="11sp"
+            app:cornerRadius="10dp"
+            app:icon="@drawable/ic_delete"
+            app:iconSize="14dp"
+            app:iconTint="@color/status_upcoming_ink" />
+    </LinearLayout>
+</LinearLayout>

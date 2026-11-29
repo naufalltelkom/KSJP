@@ -14,18 +14,48 @@
         android:theme="@style/Theme.KSJP"
         android:usesCleartextTraffic="true">
 
+        <!-- Screen 1: Animated Splash Screen -->
         <activity
-            android:name=".ui.LoginActivity"
+            android:name=".ui.SplashActivity"
             android:exported="true"
-            android:windowSoftInputMode="adjustResize">
+            android:theme="@style/Theme.KSJP">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
+        <!-- Screen 2: Login Screen -->
+        <activity
+            android:name=".ui.LoginActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Screen 3: Register Screen -->
+        <activity
+            android:name=".ui.RegisterActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Screen 4 & 5: Main Shell (Dashboard, Jadwal, Kalender, Notifikasi, Admin Daftar Data, Profil) -->
         <activity
             android:name=".ui.MainActivity"
+            android:exported="false" />
+
+        <!-- Screen 6 & 7: Form Tambah Data / Form Ubah Data -->
+        <activity
+            android:name=".ui.DataFormActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Screen 8: Detail Data / Konfirmasi Hapus -->
+        <activity
+            android:name=".ui.DataDetailActivity"
+            android:exported="false" />
+
+        <!-- Screen 9: Screen Tambahan (Crop / Zoom / Pan / Rotate Foto Profil) -->
+        <activity
+            android:name=".ui.PhotoEditorActivity"
             android:exported="false" />
     </application>
 

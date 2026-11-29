@@ -1,6 +1,5 @@
 package com.smktelkom.ksjp.ui
 
-import android.graphics.Paint
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,157 +10,92 @@ import com.smktelkom.ksjp.data.model.JadwalSlotDto
 import com.smktelkom.ksjp.databinding.ItemJadwalSlotBinding
 import com.smktelkom.ksjp.util.DateUtils
 
+data class JadwalRowItem(
+    val dayHeader: String? = null,
+    val dateIso: String,
+    val slot: JadwalSlotDto,
+)
+
 class JadwalAdapter(
-    private val onClickSlot: (JadwalSlotDto) -> Unit,
+    private val onSlotClick: (JadwalRowItem) -> Unit,
 ) : RecyclerView.Adapter<JadwalAdapter.SlotViewHolder>() {
 
-    private val items = mutableListOf<JadwalSlotDto>()
-    private var targetDateIso: String = DateUtils.todayIso()
+    private var rows: List<JadwalRowItem> = emptyList()
 
-    fun submitList(slots: List<JadwalSlotDto>, dateIso: String) {
-        items.clear()
-        items.addAll(slots)
-        targetDateIso = dateIso
+    fun submitRows(newRows: List<JadwalRowItem>) {
+        rows = newRows
         notifyDataSetChanged()
     }
 
-    fun refreshTimeBadges() {
-        if (items.isNotEmpty()) {
-            notifyDataSetChanged()
-        }
-    }
-
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SlotViewHolder {
-        val binding = ItemJadwalSlotBinding.inflate(
-            LayoutInflater.from(parent.context),
-            parent,
-            false,
-        )
+        val binding = ItemJadwalSlotBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         return SlotViewHolder(binding)
     }
 
     override fun onBindViewHolder(holder: SlotViewHolder, position: Int) {
-        holder.bind(items[position])
+        holder.bind(rows[position])
     }
 
-    override fun getItemCount(): Int = items.size
+    override fun getItemCount(): Int = rows.size
 
-    inner class SlotViewHolder(
-        private val binding: ItemJadwalSlotBinding,
-    ) : RecyclerView.ViewHolder(binding.root) {
+    inner class SlotViewHolder(private val binding: ItemJadwalSlotBinding) :
+        RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(slot: JadwalSlotDto) {
+        fun bind(item: JadwalRowItem) {
+            val slot = item.slot
             val ctx = binding.root.context
-            val live = DateUtils.computeLiveStatus(
-                slot.jamMulai,
-                slot.jamSelesai,
-                slot.mataPelajaran,
-                targetDateIso,
-            )
 
-            binding.tvSlotTime.text =
-                "${DateUtils.shortTime(slot.jamMulai)} – ${DateUtils.shortTime(slot.jamSelesai)}"
-            binding.tvJamKe.text = if (live.isLive && live.sisaMenit != null) {
-                "Sisa ${live.sisaMenit} mnt"
+            if (item.dayHeader != null) {
+                binding.tvSlotDayHeader.visibility = View.VISIBLE
+                binding.tvSlotDayHeader.text = item.dayHeader
             } else {
-                "Jam ke-${slot.jamKe}"
-            }
-            binding.tvMapel.text = slot.mataPelajaran
-            binding.tvGuru.text = if (slot.namaGuru == "-") "Waktu Istirahat" else slot.namaGuru
-            binding.tvRoomPill.text = slot.ruangan
-
-            binding.tvLiveStatusBadge.visibility = View.VISIBLE
-            when {
-                live.isLive -> {
-                    binding.tvLiveStatusBadge.text = "SEDANG BERLANGSUNG"
-                    binding.tvLiveStatusBadge.setBackgroundColor(
-                        ContextCompat.getColor(ctx, R.color.emerald_text),
-                    )
-                    binding.tvLiveStatusBadge.setTextColor(
-                        ContextCompat.getColor(ctx, R.color.surface_white),
-                    )
-                }
-                live.status == "selesai" -> {
-                    binding.tvLiveStatusBadge.text = "SELESAI"
-                    binding.tvLiveStatusBadge.setBackgroundColor(
-                        ContextCompat.getColor(ctx, R.color.surface_high),
-                    )
-                    binding.tvLiveStatusBadge.setTextColor(
-                        ContextCompat.getColor(ctx, R.color.ink_secondary),
-                    )
-                }
-                else -> {
-                    binding.tvLiveStatusBadge.text = "AKAN DATANG"
-                    binding.tvLiveStatusBadge.setBackgroundColor(
-                        ContextCompat.getColor(ctx, R.color.blue_bg),
-                    )
-                    binding.tvLiveStatusBadge.setTextColor(
-                        ContextCompat.getColor(ctx, R.color.blue_text),
-                    )
-                }
+                binding.tvSlotDayHeader.visibility = View.GONE
             }
 
-            if (live.isLive) {
-                binding.viewStripe.setBackgroundColor(
-                    ContextCompat.getColor(ctx, R.color.emerald_text),
-                )
-                binding.tvSlotTime.setBackgroundColor(
-                    ContextCompat.getColor(ctx, R.color.emerald_bg),
-                )
-                binding.tvSlotTime.setTextColor(
-                    ContextCompat.getColor(ctx, R.color.emerald_text),
-                )
-            } else if (slot.isMomentum) {
-                binding.viewStripe.setBackgroundColor(
-                    ContextCompat.getColor(ctx, R.color.telkom_red),
-                )
-                binding.tvSlotTime.setBackgroundColor(
-                    ContextCompat.getColor(ctx, R.color.telkom_red_soft),
-                )
-                binding.tvSlotTime.setTextColor(
-                    ContextCompat.getColor(ctx, R.color.telkom_red_on_soft),
-                )
-            } else {
-                binding.viewStripe.setBackgroundColor(
-                    ContextCompat.getColor(ctx, R.color.surface_high),
-                )
-                binding.tvSlotTime.setBackgroundColor(
-                    ContextCompat.getColor(ctx, R.color.surface_container),
-                )
-                binding.tvSlotTime.setTextColor(
-                    ContextCompat.getColor(ctx, R.color.ink_primary),
-                )
+            binding.tvSlotStart.text = slot.jamMulai ?: "-"
+            binding.tvSlotEnd.text = slot.jamSelesai ?: "-"
+            binding.tvSlotMapel.text = slot.mataPelajaran
+
+            binding.tvSlotMetaBadge.text = when {
+                slot.isIstirahat -> "Istirahat"
+                slot.isMomentum -> "MOMENTUM • Jam ke-${slot.jamKe}"
+                else -> "Reguler • Jam ke-${slot.jamKe}"
             }
 
             if (slot.isMomentum) {
-                binding.tvMomentumBadge.visibility = View.VISIBLE
-                binding.tvMomentumBadge.text =
-                    "MOMENTUM • ${DateUtils.momentumLabel(slot.statusPerubahan).uppercase()}"
-
-                val asli = slot.jadwalRegulerAsli
-                if (asli != null) {
-                    binding.tvOriginalBaseline.visibility = View.VISIBLE
-                    binding.tvOriginalBaseline.paintFlags =
-                        binding.tvOriginalBaseline.paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
-                    binding.tvOriginalBaseline.text =
-                        "Sebelumnya: ${asli.mataPelajaran} • ${asli.ruangan} (${asli.namaGuru})"
-                } else {
-                    binding.tvOriginalBaseline.visibility = View.GONE
-                }
-
-                if (!slot.keterangan.isNullOrBlank()) {
-                    binding.tvKeterangan.visibility = View.VISIBLE
-                    binding.tvKeterangan.text = slot.keterangan
-                } else {
-                    binding.tvKeterangan.visibility = View.GONE
-                }
+                binding.tvSlotMetaBadge.setBackgroundResource(R.drawable.bg_pill_amber)
+                binding.tvSlotMetaBadge.setTextColor(ContextCompat.getColor(ctx, R.color.ksjp_navy_deep))
             } else {
-                binding.tvMomentumBadge.visibility = View.GONE
-                binding.tvOriginalBaseline.visibility = View.GONE
-                binding.tvKeterangan.visibility = View.GONE
+                binding.tvSlotMetaBadge.setBackgroundResource(R.drawable.bg_pill_soft)
+                binding.tvSlotMetaBadge.setTextColor(ContextCompat.getColor(ctx, R.color.ksjp_navy))
             }
 
-            binding.root.setOnClickListener { onClickSlot(slot) }
+            val cmp = DateUtils.compareDateToToday(item.dateIso)
+            val status = DateUtils.resolveSlotStatus(
+                jamMulai = slot.jamMulai,
+                jamSelesai = slot.jamSelesai,
+                isIstirahat = slot.isIstirahat,
+                compareToToday = cmp,
+                nowMinutes = DateUtils.nowMinutesWib(),
+            )
+
+            binding.tvSlotStatusPill.text = status.label
+            val (barColor, pillBg, pillText) = when (status.code) {
+                "done" -> Triple(R.color.status_done_bar, R.color.status_done_bg, R.color.status_done_ink)
+                "live" -> Triple(R.color.ksjp_amber, R.color.status_live_bg, R.color.status_live_ink)
+                "break" -> Triple(R.color.status_break_bar, R.color.status_break_bg, R.color.status_break_ink)
+                else -> Triple(R.color.status_upcoming_bar, R.color.status_upcoming_bg, R.color.status_upcoming_ink)
+            }
+
+            binding.viewStatusBar.setBackgroundColor(ContextCompat.getColor(ctx, barColor))
+            binding.tvSlotStatusPill.setBackgroundColor(ContextCompat.getColor(ctx, pillBg))
+            binding.tvSlotStatusPill.setTextColor(ContextCompat.getColor(ctx, pillText))
+
+            binding.tvSlotGuru.text = if (slot.isIstirahat) "Istirahat Terjadwal" else "Guru: ${slot.namaGuru}"
+            binding.tvSlotRuang.text = "Ruang: ${slot.ruangan}"
+
+            binding.btnSlotDetail.setOnClickListener { onSlotClick(item) }
+            binding.root.setOnClickListener { onSlotClick(item) }
         }
     }
 }

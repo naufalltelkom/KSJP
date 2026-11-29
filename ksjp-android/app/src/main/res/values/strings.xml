@@ -2,9 +2,18 @@
     <string name="app_name">KSJP Stematel</string>
     <string name="school_name">SMK Telkom Purwokerto</string>
     <string name="school_year">T.A. 2026/2027</string>
-    <string name="nav_dashboard">Beranda</string>
+    <string name="nav_dashboard">Home</string>
     <string name="nav_jadwal">Jadwal</string>
     <string name="nav_kalender">Kalender</string>
-    <string name="nav_notifikasi">Notifikasi</string>
+    <string name="nav_notifikasi">Notif</string>
+    <string name="nav_admin">Admin</string>
     <string name="nav_profil">Profil</string>
+
+    <string name="splash_brand_letters">K S J P</string>
+    <string name="splash_tagline">Kalender Siswa &amp; Jadwal Pelajaran</string>
+    <string name="splash_ready">Aplikasi Siap</string>
+
+    <string name="login_session_badge">Simpan Sesi Login (1x Masuk Persisten)</string>
+    <string name="login_title">Masuk Aplikasi KSJP</string>
+    <string name="register_title">Daftar Akun Siswa KSJP</string>
 </resources>

@@ -118,18 +118,7 @@ class AdminPortalController extends Controller
             return response()->json(['success' => false, 'message' => 'Tidak diizinkan.'], 403);
         }
 
-        $validated = $request->validate([
-            'judul' => ['required', 'string', 'max:180'],
-            'tanggal_mulai' => ['required', 'date'],
-            'tanggal_selesai' => ['nullable', 'date', 'after_or_equal:tanggal_mulai'],
-            'kategori' => ['required', 'string', 'max:60'],
-            'sumber' => ['nullable', 'in:resmi_sekolah,organisasi'],
-            'penyelenggara' => ['nullable', 'string', 'max:100'],
-            'target_kelas' => ['nullable', 'string', 'max:100'],
-            'is_libur' => ['nullable', 'boolean'],
-            'deskripsi' => ['nullable', 'string', 'max:1000'],
-        ]);
-
+        $validated = $this->validateKalender($request);
         $sumber = $user->isAdminOrganisasi()
             ? 'organisasi'
             : ($validated['sumber'] ?? 'resmi_sekolah');
@@ -152,6 +141,39 @@ class AdminPortalController extends Controller
             'message' => 'Agenda kalender berhasil disimpan.',
             'data' => $agenda,
         ], 201);
+    }
+
+    public function updateKalender(Request $request, int $id): JsonResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+        $agenda = KalenderAkademik::findOrFail($id);
+        if ($user->cannot('update', $agenda)) {
+            return response()->json(['success' => false, 'message' => 'Tidak diizinkan mengubah agenda ini.'], 403);
+        }
+
+        $validated = $this->validateKalender($request);
+        $sumber = $user->isAdminOrganisasi()
+            ? 'organisasi'
+            : ($validated['sumber'] ?? $agenda->sumber ?? 'resmi_sekolah');
+
+        $agenda->update([
+            'judul' => $validated['judul'],
+            'tanggal_mulai' => $validated['tanggal_mulai'],
+            'tanggal_selesai' => $validated['tanggal_selesai'] ?? $validated['tanggal_mulai'],
+            'kategori' => $user->isAdminOrganisasi() ? 'agenda_organisasi' : $validated['kategori'],
+            'sumber' => $sumber,
+            'penyelenggara' => ($validated['penyelenggara'] ?? null) ?: $agenda->penyelenggara,
+            'target_kelas' => ($validated['target_kelas'] ?? null) ?: $agenda->target_kelas,
+            'is_libur' => (bool) ($validated['is_libur'] ?? false),
+            'deskripsi' => $validated['deskripsi'] ?? null,
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Agenda kalender berhasil diperbarui.',
+            'data' => $agenda->fresh(),
+        ]);
     }
 
     public function deleteKalender(Request $request, int $id): JsonResponse
@@ -179,22 +201,7 @@ class AdminPortalController extends Controller
             return response()->json(['success' => false, 'message' => 'Hanya guru yang dapat mengelola Jadwal Momentum.'], 403);
         }
 
-        $validated = $request->validate([
-            'id_kelas' => ['nullable', 'integer', 'exists:kelas,id'],
-            'tanggal' => ['required', 'date'],
-            'jam_ke' => ['nullable', 'integer', 'min:1', 'max:20'],
-            'jam_mulai' => ['required', 'date_format:H:i'],
-            'jam_selesai' => ['required', 'date_format:H:i', 'after:jam_mulai'],
-            'mata_pelajaran_baru' => ['nullable', 'string', 'max:150'],
-            'mata_pelajaran' => ['nullable', 'string', 'max:150'],
-            'nama_guru_baru' => ['nullable', 'string', 'max:120'],
-            'nama_guru_pengganti' => ['nullable', 'string', 'max:120'],
-            'ruangan_baru' => ['required', 'string', 'max:80'],
-            'alasan_perubahan' => ['nullable', 'string', 'max:255'],
-        ]);
-
-        $mapel = $validated['mata_pelajaran'] ?? $validated['mata_pelajaran_baru'] ?? null;
-        $guruPengganti = $validated['nama_guru_pengganti'] ?? $validated['nama_guru_baru'] ?? null;
+        [$validated, $mapel, $guruPengganti] = $this->validateMomentum($request);
         if (! $mapel || ! $guruPengganti) {
             return response()->json([
                 'success' => false,
@@ -213,7 +220,7 @@ class AdminPortalController extends Controller
             'mata_pelajaran' => $mapel,
             'nama_guru_pengganti' => $guruPengganti,
             'ruangan_baru' => $validated['ruangan_baru'],
-            'status_perubahan' => 'ganti_mapel',
+            'status_perubahan' => $validated['status_perubahan'] ?? 'ganti_mapel',
             'keterangan' => $validated['alasan_perubahan'] ?? 'Pembaruan jadwal oleh guru',
             'dibuat_oleh' => $user->id,
         ]);
@@ -223,6 +230,42 @@ class AdminPortalController extends Controller
             'message' => 'Jadwal Momentum berhasil diterbitkan.',
             'data' => $momentum,
         ], 201);
+    }
+
+    public function updateMomentum(Request $request, int $id): JsonResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+        $momentum = JadwalMomentum::findOrFail($id);
+        if ($user->cannot('update', $momentum)) {
+            return response()->json(['success' => false, 'message' => 'Tidak diizinkan mengubah Jadwal Momentum ini.'], 403);
+        }
+
+        [$validated, $mapel, $guruPengganti] = $this->validateMomentum($request);
+        if (! $mapel || ! $guruPengganti) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Mata pelajaran dan nama guru wajib diisi.',
+            ], 422);
+        }
+
+        $momentum->update([
+            'tanggal' => $validated['tanggal'],
+            'jam_ke' => $validated['jam_ke'] ?? $momentum->jam_ke,
+            'jam_mulai' => $validated['jam_mulai'] . ':00',
+            'jam_selesai' => $validated['jam_selesai'] . ':00',
+            'mata_pelajaran' => $mapel,
+            'nama_guru_pengganti' => $guruPengganti,
+            'ruangan_baru' => $validated['ruangan_baru'],
+            'status_perubahan' => $validated['status_perubahan'] ?? $momentum->status_perubahan,
+            'keterangan' => $validated['alasan_perubahan'] ?? $momentum->keterangan,
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Jadwal Momentum berhasil diperbarui.',
+            'data' => $momentum->fresh(),
+        ]);
     }
 
     public function deleteMomentum(Request $request, int $id): JsonResponse
@@ -240,5 +283,49 @@ class AdminPortalController extends Controller
             'success' => true,
             'message' => 'Jadwal Momentum dihapus.',
         ]);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function validateKalender(Request $request): array
+    {
+        return $request->validate([
+            'judul' => ['required', 'string', 'max:180'],
+            'tanggal_mulai' => ['required', 'date'],
+            'tanggal_selesai' => ['nullable', 'date', 'after_or_equal:tanggal_mulai'],
+            'kategori' => ['required', 'string', 'max:60'],
+            'sumber' => ['nullable', 'in:resmi_sekolah,organisasi'],
+            'penyelenggara' => ['nullable', 'string', 'max:100'],
+            'target_kelas' => ['nullable', 'string', 'max:100'],
+            'is_libur' => ['nullable', 'boolean'],
+            'deskripsi' => ['nullable', 'string', 'max:1000'],
+        ]);
+    }
+
+    /**
+     * @return array{0: array<string, mixed>, 1: ?string, 2: ?string}
+     */
+    private function validateMomentum(Request $request): array
+    {
+        $validated = $request->validate([
+            'id_kelas' => ['nullable', 'integer', 'exists:kelas,id'],
+            'tanggal' => ['required', 'date'],
+            'jam_ke' => ['nullable', 'integer', 'min:1', 'max:20'],
+            'jam_mulai' => ['required', 'date_format:H:i'],
+            'jam_selesai' => ['required', 'date_format:H:i', 'after:jam_mulai'],
+            'mata_pelajaran_baru' => ['nullable', 'string', 'max:150'],
+            'mata_pelajaran' => ['nullable', 'string', 'max:150'],
+            'nama_guru_baru' => ['nullable', 'string', 'max:120'],
+            'nama_guru_pengganti' => ['nullable', 'string', 'max:120'],
+            'ruangan_baru' => ['required', 'string', 'max:80'],
+            'status_perubahan' => ['nullable', 'string', 'max:40'],
+            'alasan_perubahan' => ['nullable', 'string', 'max:255'],
+        ]);
+
+        $mapel = $validated['mata_pelajaran'] ?? $validated['mata_pelajaran_baru'] ?? null;
+        $guruPengganti = $validated['nama_guru_pengganti'] ?? $validated['nama_guru_baru'] ?? null;
+
+        return [$validated, $mapel, $guruPengganti];
     }
 }

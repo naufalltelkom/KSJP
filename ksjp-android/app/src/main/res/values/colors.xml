@@ -1,12 +1,19 @@
 <resources>
-    <!-- Coastal Midnight + Warm Amber Palette -->
+    <!-- Coastal Midnight + Warm Amber Palette (100% Synced with KSJP Web & Mobile PWA) -->
     <color name="telkom_red">#123249</color>
     <color name="telkom_red_dark">#061222</color>
     <color name="telkom_red_soft">#EBF3F9</color>
     <color name="telkom_red_on_soft">#061222</color>
 
+    <color name="coastal_midnight">#061222</color>
+    <color name="coastal_navy">#123249</color>
+    <color name="coastal_navy_light">#1A4260</color>
+    <color name="coastal_border_dark">#2D5B75</color>
+    <color name="coastal_ice_rim">#C8DCF0</color>
+
     <color name="surface_canvas">#FAFBFD</color>
     <color name="surface_white">#FFFFFF</color>
+    <color name="surface_glass">#F2FFFFFF</color>
     <color name="surface_low">#EBF3F9</color>
     <color name="surface_container">#EBF3F9</color>
     <color name="surface_high">#E2E8F0</color>
@@ -22,5 +29,48 @@
     <color name="amber_text">#061222</color>
     <color name="blue_bg">#EBF3F9</color>
     <color name="blue_text">#123249</color>
-    <color name="red_holiday">#123249</color>
+    <color name="red_holiday">#BA1A1A</color>
+
+    <!-- Status Pelajaran (Berlaku Semua Hari: Hijau=Selesai, Kuning=Live, Merah=Mendatang) -->
+    <color name="status_done_bg">#ECFDF5</color>
+    <color name="status_done_border">#6EE7B7</color>
+    <color name="status_done_ink">#065F46</color>
+    <color name="status_done_bar">#10B981</color>
+
+    <color name="status_live_bg">#FEF3C7</color>
+    <color name="status_live_border">#F59E0B</color>
+    <color name="status_live_ink">#061222</color>
+
+    <color name="status_upcoming_bg">#FFE4E6</color>
+    <color name="status_upcoming_border">#FDA4AF</color>
+    <color name="status_upcoming_ink">#BA1A1A</color>
+    <color name="status_upcoming_bar">#BA1A1A</color>
+
+    <color name="status_break_bg">#F1F5F9</color>
+    <color name="status_break_ink">#475569</color>
+    <color name="status_break_bar">#64748B</color>
+
+    <!-- Warna Kategori Notifikasi Berbeda-beda -->
+    <color name="notif_momentum_bg">#FFF1F2</color>
+    <color name="notif_momentum_ink">#BA1A1A</color>
+    <color name="notif_kalender_bg">#EFF6FF</color>
+    <color name="notif_kalender_ink">#1D4ED8</color>
+    <color name="notif_pergantian_bg">#ECFDF5</color>
+    <color name="notif_pergantian_ink">#047857</color>
+    <color name="notif_pengumuman_bg">#FFFBEB</color>
+    <color name="notif_pengumuman_ink">#92400E</color>
+
+    <!-- Semantic Aliases for Clean XML Readability -->
+    <color name="white">#FFFFFF</color>
+    <color name="ksjp_navy">#123249</color>
+    <color name="ksjp_navy_deep">#061222</color>
+    <color name="ksjp_amber">#F59E0B</color>
+    <color name="ksjp_amber_soft">#FDE68A</color>
+    <color name="ksjp_glass_ice">#EBF3F9</color>
+    <color name="ksjp_bg">#FAFBFD</color>
+    <color name="ksjp_surface_soft">#F8FAFC</color>
+    <color name="ksjp_text">#0F172A</color>
+    <color name="ksjp_text_muted">#475569</color>
+    <color name="ksjp_border">#DCE7F1</color>
+    <color name="status_upcoming_text">#BA1A1A</color>
 </resources>

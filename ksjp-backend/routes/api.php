@@ -34,8 +34,10 @@ Route::middleware('auth:sanctum')->group(function (): void {
         Route::post('/filament-sso', [AdminPortalController::class, 'filamentSso']);
         Route::get('/overview', [AdminPortalController::class, 'overview']);
         Route::post('/kalender', [AdminPortalController::class, 'storeKalender']);
+        Route::match(['put', 'patch'], '/kalender/{id}', [AdminPortalController::class, 'updateKalender']);
         Route::delete('/kalender/{id}', [AdminPortalController::class, 'deleteKalender']);
         Route::post('/momentum', [AdminPortalController::class, 'storeMomentum']);
+        Route::match(['put', 'patch'], '/momentum/{id}', [AdminPortalController::class, 'updateMomentum']);
         Route::delete('/momentum/{id}', [AdminPortalController::class, 'deleteMomentum']);
     });
 });
