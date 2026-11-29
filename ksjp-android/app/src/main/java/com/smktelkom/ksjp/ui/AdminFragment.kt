@@ -14,6 +14,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.smktelkom.ksjp.R
+import com.smktelkom.ksjp.data.model.JadwalRegulerAdminDto
 import com.smktelkom.ksjp.data.model.KalenderItemDto
 import com.smktelkom.ksjp.data.model.MomentumAdminDto
 import com.smktelkom.ksjp.data.remote.ApiClient
@@ -22,7 +23,8 @@ import kotlinx.coroutines.launch
 
 /**
  * Tampilan Daftar Data (Admin CRUD - Screen 5D):
- * Shows Agenda Kalender (all admins) & Jadwal Momentum (Guru) with Search, Create, Edit, Detail & Delete.
+ * - Guru: Kelola Agenda Kalender, Jadwal Pelajaran Reguler & Jadwal Momentum
+ * - Admin Organisasi: Kelola Agenda Kalender
  */
 class AdminFragment : Fragment() {
 
@@ -31,6 +33,7 @@ class AdminFragment : Fragment() {
 
     private lateinit var adapter: AdminDataAdapter
     private var kalenderList: List<KalenderItemDto> = emptyList()
+    private var regulerList: List<JadwalRegulerAdminDto> = emptyList()
     private var momentumList: List<MomentumAdminDto> = emptyList()
     private var activeTab: String = DataFormActivity.ENTITY_KALENDER
     private var isGuru: Boolean = false
@@ -51,9 +54,10 @@ class AdminFragment : Fragment() {
         val user = main.sessionManager.getUser()
         isGuru = user?.canManageJadwal() == true
 
+        binding.btnTabReguler.visibility = if (isGuru) View.VISIBLE else View.GONE
         binding.btnTabMomentum.visibility = if (isGuru) View.VISIBLE else View.GONE
         binding.tvAdminSubtitle.text = if (isGuru) {
-            "Peran: Guru • Kelola Agenda Kalender & Jadwal Momentum"
+            "Peran: Guru • Kelola Kalender, Jadwal Pelajaran & Momentum"
         } else {
             "Peran: ${user?.roleLabel() ?: "Admin Organisasi"} • Kelola Agenda Kalender"
         }
@@ -68,6 +72,11 @@ class AdminFragment : Fragment() {
 
         binding.btnTabKalender.setOnClickListener {
             activeTab = DataFormActivity.ENTITY_KALENDER
+            updateTabsUi()
+            applyFilter()
+        }
+        binding.btnTabReguler.setOnClickListener {
+            activeTab = DataFormActivity.ENTITY_JADWAL_REGULER
             updateTabsUi()
             applyFilter()
         }
@@ -110,17 +119,14 @@ class AdminFragment : Fragment() {
         val darkInactive = 0xFF1E4666.toInt()
         val white = ContextCompat.getColor(ctx, R.color.white)
 
-        if (activeTab == DataFormActivity.ENTITY_MOMENTUM) {
-            binding.btnTabMomentum.setBackgroundColor(amber)
-            binding.btnTabMomentum.setTextColor(navyDeep)
-            binding.btnTabKalender.setBackgroundColor(darkInactive)
-            binding.btnTabKalender.setTextColor(white)
-        } else {
-            binding.btnTabKalender.setBackgroundColor(amber)
-            binding.btnTabKalender.setTextColor(navyDeep)
-            binding.btnTabMomentum.setBackgroundColor(darkInactive)
-            binding.btnTabMomentum.setTextColor(white)
+        fun styleBtn(btn: com.google.android.material.button.MaterialButton, active: Boolean) {
+            btn.setBackgroundColor(if (active) amber else darkInactive)
+            btn.setTextColor(if (active) navyDeep else white)
         }
+
+        styleBtn(binding.btnTabKalender, activeTab == DataFormActivity.ENTITY_KALENDER)
+        styleBtn(binding.btnTabReguler, activeTab == DataFormActivity.ENTITY_JADWAL_REGULER)
+        styleBtn(binding.btnTabMomentum, activeTab == DataFormActivity.ENTITY_MOMENTUM)
     }
 
     private fun loadAdminOverview() {
@@ -133,6 +139,7 @@ class AdminFragment : Fragment() {
                 val data = resp.body()?.data
                 if (resp.isSuccessful && data != null) {
                     kalenderList = data.kalender
+                    regulerList = data.jadwalReguler
                     momentumList = data.jadwalMomentum
                     applyFilter()
                 } else {
@@ -148,22 +155,35 @@ class AdminFragment : Fragment() {
 
     private fun applyFilter() {
         val q = binding.etAdminSearch.text?.toString()?.trim()?.lowercase().orEmpty()
-        val rows: List<AdminDataRow> = if (activeTab == DataFormActivity.ENTITY_MOMENTUM) {
-            momentumList.filter {
+        val rows: List<AdminDataRow> = when (activeTab) {
+            DataFormActivity.ENTITY_JADWAL_REGULER -> regulerList.filter {
+                q.isBlank() ||
+                    it.mataPelajaran.lowercase().contains(q) ||
+                    it.hari.lowercase().contains(q) ||
+                    it.namaGuru.lowercase().contains(q) ||
+                    it.ruangan.lowercase().contains(q)
+            }.map { AdminDataRow.RegulerRow(it) }
+
+            DataFormActivity.ENTITY_MOMENTUM -> momentumList.filter {
                 q.isBlank() ||
                     it.mataPelajaran.lowercase().contains(q) ||
                     it.namaGuruPengganti.lowercase().contains(q) ||
                     it.ruanganBaru.lowercase().contains(q)
             }.map { AdminDataRow.MomentumRow(it) }
-        } else {
-            kalenderList.filter {
+
+            else -> kalenderList.filter {
                 q.isBlank() ||
                     it.judul.lowercase().contains(q) ||
                     it.kategori.lowercase().contains(q) ||
                     it.sumber.lowercase().contains(q)
             }.map { AdminDataRow.KalenderRow(it) }
         }
-        binding.tvAdminListCount.text = "Menampilkan ${rows.size} data"
+        val tabName = when (activeTab) {
+            DataFormActivity.ENTITY_JADWAL_REGULER -> "Jadwal Pelajaran"
+            DataFormActivity.ENTITY_MOMENTUM -> "Jadwal Momentum"
+            else -> "Agenda Kalender"
+        }
+        binding.tvAdminListCount.text = "$tabName • Menampilkan ${rows.size} data"
         adapter.submitRows(rows)
     }
 
@@ -173,6 +193,10 @@ class AdminFragment : Fragment() {
             is AdminDataRow.KalenderRow -> {
                 intent.putExtra(DataFormActivity.EXTRA_ENTITY_TYPE, DataFormActivity.ENTITY_KALENDER)
                 intent.putExtra(DataFormActivity.EXTRA_KALENDER_ITEM, row.item)
+            }
+            is AdminDataRow.RegulerRow -> {
+                intent.putExtra(DataFormActivity.EXTRA_ENTITY_TYPE, DataFormActivity.ENTITY_JADWAL_REGULER)
+                intent.putExtra(DataFormActivity.EXTRA_REGULER_ITEM, row.item)
             }
             is AdminDataRow.MomentumRow -> {
                 intent.putExtra(DataFormActivity.EXTRA_ENTITY_TYPE, DataFormActivity.ENTITY_MOMENTUM)
@@ -191,6 +215,10 @@ class AdminFragment : Fragment() {
                 intent.putExtra(DataFormActivity.EXTRA_ENTITY_TYPE, DataFormActivity.ENTITY_KALENDER)
                 intent.putExtra(DataFormActivity.EXTRA_KALENDER_ITEM, row.item)
             }
+            is AdminDataRow.RegulerRow -> {
+                intent.putExtra(DataFormActivity.EXTRA_ENTITY_TYPE, DataFormActivity.ENTITY_JADWAL_REGULER)
+                intent.putExtra(DataFormActivity.EXTRA_REGULER_ITEM, row.item)
+            }
             is AdminDataRow.MomentumRow -> {
                 intent.putExtra(DataFormActivity.EXTRA_ENTITY_TYPE, DataFormActivity.ENTITY_MOMENTUM)
                 intent.putExtra(DataFormActivity.EXTRA_MOMENTUM_ITEM, row.item)
@@ -202,6 +230,7 @@ class AdminFragment : Fragment() {
     private fun confirmDelete(row: AdminDataRow) {
         val title = when (row) {
             is AdminDataRow.KalenderRow -> row.item.judul
+            is AdminDataRow.RegulerRow -> "${row.item.mataPelajaran} (${row.item.hari})"
             is AdminDataRow.MomentumRow -> row.item.mataPelajaran
         }
         AlertDialog.Builder(requireContext())
@@ -219,6 +248,7 @@ class AdminFragment : Fragment() {
                 val api = ApiClient.create(main.sessionManager)
                 val resp = when (row) {
                     is AdminDataRow.KalenderRow -> api.deleteAdminKalender(row.item.id)
+                    is AdminDataRow.RegulerRow -> api.deleteAdminJadwalReguler(row.item.id)
                     is AdminDataRow.MomentumRow -> api.deleteAdminMomentum(row.item.id)
                 }
                 if (resp.isSuccessful) {

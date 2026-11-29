@@ -39,5 +39,8 @@ Route::middleware('auth:sanctum')->group(function (): void {
         Route::post('/momentum', [AdminPortalController::class, 'storeMomentum']);
         Route::match(['put', 'patch'], '/momentum/{id}', [AdminPortalController::class, 'updateMomentum']);
         Route::delete('/momentum/{id}', [AdminPortalController::class, 'deleteMomentum']);
+        Route::post('/jadwal-reguler', [AdminPortalController::class, 'storeJadwalReguler']);
+        Route::match(['put', 'patch'], '/jadwal-reguler/{id}', [AdminPortalController::class, 'updateJadwalReguler']);
+        Route::delete('/jadwal-reguler/{id}', [AdminPortalController::class, 'deleteJadwalReguler']);
     });
 });

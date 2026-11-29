@@ -706,6 +706,55 @@ class KsjpApiAndRbacTest extends TestCase
         $this->withHeader('Authorization', "Bearer {$guruToken}")
             ->deleteJson("/api/admin/momentum/{$momId}")
             ->assertOk();
+
+        // Guru juga bisa Create, Update, Delete Jadwal Pelajaran Reguler (admin_organisasi ditolak 403)
+        app('auth')->forgetGuards();
+
+        $this->withHeader('Authorization', "Bearer {$osisToken}")
+            ->postJson('/api/admin/jadwal-reguler', [
+                'hari' => 'Selasa',
+                'jam_ke' => 15,
+                'jam_mulai' => '16:00',
+                'jam_selesai' => '17:00',
+                'mata_pelajaran' => 'Uji Mapel',
+                'nama_guru' => 'Pengurus OSIS',
+                'ruangan' => 'A.1.1',
+            ])
+            ->assertForbidden();
+
+        app('auth')->forgetGuards();
+
+        $createdRegRes = $this->withHeader('Authorization', "Bearer {$guruToken}")
+            ->postJson('/api/admin/jadwal-reguler', [
+                'hari' => 'Selasa',
+                'jam_ke' => 15,
+                'jam_mulai' => '16:00',
+                'jam_selesai' => '17:00',
+                'mata_pelajaran' => 'Pemrograman Mobile',
+                'nama_guru' => 'Firda Ayu Nirmala, S.Kom',
+                'ruangan' => 'Lab D.2.1',
+            ])
+            ->assertCreated();
+
+        $regId = (int) $createdRegRes->json('data.id');
+
+        $this->withHeader('Authorization', "Bearer {$guruToken}")
+            ->putJson("/api/admin/jadwal-reguler/{$regId}", [
+                'hari' => 'Selasa',
+                'jam_ke' => 15,
+                'jam_mulai' => '16:00',
+                'jam_selesai' => '17:00',
+                'mata_pelajaran' => 'Pemrograman Mobile Lanjut',
+                'nama_guru' => 'Firda Ayu Nirmala, S.Kom',
+                'ruangan' => 'Lab D.2.2',
+            ])
+            ->assertOk()
+            ->assertJsonPath('data.mata_pelajaran', 'Pemrograman Mobile Lanjut')
+            ->assertJsonPath('data.ruangan', 'Lab D.2.2');
+
+        $this->withHeader('Authorization', "Bearer {$guruToken}")
+            ->deleteJson("/api/admin/jadwal-reguler/{$regId}")
+            ->assertOk();
     }
 
     public function test_filament_sso_allows_guru_and_organisasi_with_iframe_headers_and_blocks_siswa(): void

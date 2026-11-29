@@ -285,6 +285,121 @@ class AdminPortalController extends Controller
         ]);
     }
 
+    public function storeJadwalReguler(Request $request): JsonResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+        if (! $user->isGuru()) {
+            return response()->json(['success' => false, 'message' => 'Hanya guru yang dapat mengelola Jadwal Pelajaran Reguler.'], 403);
+        }
+
+        $validated = $this->validateJadwalReguler($request);
+        $kelasId = $validated['id_kelas'] ?? (Kelas::where('nama_kelas', 'XI PPLG 4')->value('id') ?? Kelas::value('id'));
+
+        $duplicate = JadwalPelajaran::where('id_kelas', $kelasId)
+            ->where('hari', $validated['hari'])
+            ->where('jam_ke', $validated['jam_ke'])
+            ->exists();
+        if ($duplicate) {
+            return response()->json([
+                'success' => false,
+                'message' => "Jadwal hari {$validated['hari']} jam ke-{$validated['jam_ke']} sudah terdaftar. Silakan ubah slot yang ada atau pilih jam ke lain.",
+            ], 422);
+        }
+
+        $slot = JadwalPelajaran::create([
+            'id_kelas' => $kelasId,
+            'id_guru' => $user->id,
+            'hari' => $validated['hari'],
+            'jam_ke' => $validated['jam_ke'],
+            'jam_mulai' => $validated['jam_mulai'] . ':00',
+            'jam_selesai' => $validated['jam_selesai'] . ':00',
+            'mata_pelajaran' => $validated['mata_pelajaran'],
+            'nama_guru' => $validated['nama_guru'],
+            'ruangan' => $validated['ruangan'],
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Jadwal Pelajaran Reguler berhasil ditambahkan.',
+            'data' => $slot,
+        ], 201);
+    }
+
+    public function updateJadwalReguler(Request $request, int $id): JsonResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+        if (! $user->isGuru()) {
+            return response()->json(['success' => false, 'message' => 'Hanya guru yang dapat mengubah Jadwal Pelajaran Reguler.'], 403);
+        }
+
+        $slot = JadwalPelajaran::findOrFail($id);
+        $validated = $this->validateJadwalReguler($request);
+
+        $duplicate = JadwalPelajaran::where('id_kelas', $slot->id_kelas)
+            ->where('hari', $validated['hari'])
+            ->where('jam_ke', $validated['jam_ke'])
+            ->where('id', '!=', $slot->id)
+            ->exists();
+        if ($duplicate) {
+            return response()->json([
+                'success' => false,
+                'message' => "Jadwal hari {$validated['hari']} jam ke-{$validated['jam_ke']} sudah dipakai slot lain.",
+            ], 422);
+        }
+
+        $slot->update([
+            'hari' => $validated['hari'],
+            'jam_ke' => $validated['jam_ke'],
+            'jam_mulai' => $validated['jam_mulai'] . ':00',
+            'jam_selesai' => $validated['jam_selesai'] . ':00',
+            'mata_pelajaran' => $validated['mata_pelajaran'],
+            'nama_guru' => $validated['nama_guru'],
+            'ruangan' => $validated['ruangan'],
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Jadwal Pelajaran Reguler berhasil diperbarui.',
+            'data' => $slot->fresh(),
+        ]);
+    }
+
+    public function deleteJadwalReguler(Request $request, int $id): JsonResponse
+    {
+        /** @var User $user */
+        $user = $request->user();
+        if (! $user->isGuru()) {
+            return response()->json(['success' => false, 'message' => 'Hanya guru yang dapat menghapus Jadwal Pelajaran Reguler.'], 403);
+        }
+
+        $slot = JadwalPelajaran::findOrFail($id);
+        $slot->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Jadwal Pelajaran Reguler dihapus.',
+        ]);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function validateJadwalReguler(Request $request): array
+    {
+        return $request->validate([
+            'id_kelas' => ['nullable', 'integer', 'exists:kelas,id'],
+            'hari' => ['required', 'in:Senin,Selasa,Rabu,Kamis,Jumat'],
+            'jam_ke' => ['required', 'integer', 'min:1', 'max:20'],
+            'jam_mulai' => ['required', 'date_format:H:i'],
+            'jam_selesai' => ['required', 'date_format:H:i', 'after:jam_mulai'],
+            'mata_pelajaran' => ['required', 'string', 'max:150'],
+            'nama_guru' => ['required', 'string', 'max:120'],
+            'ruangan' => ['required', 'string', 'max:80'],
+        ]);
+    }
+
     /**
      * @return array<string, mixed>
      */

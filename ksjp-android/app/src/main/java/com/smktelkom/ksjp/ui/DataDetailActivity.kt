@@ -11,6 +11,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import com.smktelkom.ksjp.R
 import com.smktelkom.ksjp.data.local.SessionManager
+import com.smktelkom.ksjp.data.model.JadwalRegulerAdminDto
 import com.smktelkom.ksjp.data.model.KalenderItemDto
 import com.smktelkom.ksjp.data.model.MomentumAdminDto
 import com.smktelkom.ksjp.data.remote.ApiClient
@@ -18,7 +19,7 @@ import com.smktelkom.ksjp.databinding.ActivityDataDetailBinding
 import kotlinx.coroutines.launch
 
 /**
- * Detail Data & Konfirmasi Hapus Screen (Screen 8).
+ * Detail Data & Konfirmasi Hapus Screen (Screen 8) for Kalender, Jadwal Pelajaran Reguler & Momentum.
  */
 class DataDetailActivity : AppCompatActivity() {
 
@@ -27,6 +28,7 @@ class DataDetailActivity : AppCompatActivity() {
 
     private var entityType: String = DataFormActivity.ENTITY_KALENDER
     private var kalenderItem: KalenderItemDto? = null
+    private var regulerItem: JadwalRegulerAdminDto? = null
     private var momentumItem: MomentumAdminDto? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -39,6 +41,8 @@ class DataDetailActivity : AppCompatActivity() {
         @Suppress("DEPRECATION")
         kalenderItem = intent.getSerializableExtra(DataFormActivity.EXTRA_KALENDER_ITEM) as? KalenderItemDto
         @Suppress("DEPRECATION")
+        regulerItem = intent.getSerializableExtra(DataFormActivity.EXTRA_REGULER_ITEM) as? JadwalRegulerAdminDto
+        @Suppress("DEPRECATION")
         momentumItem = intent.getSerializableExtra(DataFormActivity.EXTRA_MOMENTUM_ITEM) as? MomentumAdminDto
 
         binding.btnDetailBack.setOnClickListener { finish() }
@@ -49,6 +53,7 @@ class DataDetailActivity : AppCompatActivity() {
                 putExtra(DataFormActivity.EXTRA_MODE, DataFormActivity.MODE_EDIT)
                 putExtra(DataFormActivity.EXTRA_ENTITY_TYPE, entityType)
                 kalenderItem?.let { putExtra(DataFormActivity.EXTRA_KALENDER_ITEM, it) }
+                regulerItem?.let { putExtra(DataFormActivity.EXTRA_REGULER_ITEM, it) }
                 momentumItem?.let { putExtra(DataFormActivity.EXTRA_MOMENTUM_ITEM, it) }
             }
             startActivity(formIntent)
@@ -62,30 +67,45 @@ class DataDetailActivity : AppCompatActivity() {
         val container = binding.containerDetailRows
         container.removeAllViews()
 
-        if (entityType == DataFormActivity.ENTITY_MOMENTUM && momentumItem != null) {
-            val m = momentumItem!!
-            binding.tvDetailBadge.text = "DETAIL JADWAL MOMENTUM"
-            binding.tvDetailTitle.text = m.mataPelajaran
-            addRow(container, "ID Data", "#${m.id}")
-            addRow(container, "Tanggal Berlaku", m.tanggal)
-            addRow(container, "Jam Ke & Waktu", "Jam ke-${m.jamKe} (${m.jamMulai.take(5)} - ${m.jamSelesai.take(5)} WIB)")
-            addRow(container, "Guru Pengganti", m.namaGuruPengganti)
-            addRow(container, "Ruangan Baru", m.ruanganBaru)
-            addRow(container, "Jenis Perubahan", (m.statusPerubahan ?: "ganti_mapel").replace('_', ' ').uppercase())
-            addRow(container, "Alasan / Keterangan", m.keterangan ?: "-")
-        } else if (kalenderItem != null) {
-            val k = kalenderItem!!
-            binding.tvDetailBadge.text = "DETAIL AGENDA KALENDER"
-            binding.tvDetailTitle.text = k.judul
-            addRow(container, "ID Data", "#${k.id}")
-            addRow(container, "Tanggal Mulai", k.tanggalMulai)
-            addRow(container, "Tanggal Selesai", k.tanggalSelesai)
-            addRow(container, "Kategori", k.kategori.replace('_', ' ').uppercase())
-            addRow(container, "Sumber Data", k.sumber.uppercase())
-            addRow(container, "Penyelenggara", k.penyelenggara ?: "-")
-            addRow(container, "Target Kelas", k.targetKelas ?: "Semua Kelas")
-            addRow(container, "Status Libur", if (k.isLibur) "Libur Sekolah" else "Aktif / KBM")
-            addRow(container, "Deskripsi", k.deskripsi ?: "-")
+        when {
+            entityType == DataFormActivity.ENTITY_JADWAL_REGULER && regulerItem != null -> {
+                val r = regulerItem!!
+                binding.tvDetailBadge.text = "DETAIL JADWAL PELAJARAN"
+                binding.tvDetailTitle.text = r.mataPelajaran
+                addRow(container, "ID Slot", "#${r.id}")
+                addRow(container, "Hari", r.hari)
+                addRow(container, "Jam Ke & Waktu", "Jam ke-${r.jamKe} (${r.jamMulai.take(5)} - ${r.jamSelesai.take(5)} WIB)")
+                addRow(container, "Guru Pengampu", r.namaGuru)
+                addRow(container, "Ruangan", r.ruangan)
+            }
+
+            entityType == DataFormActivity.ENTITY_MOMENTUM && momentumItem != null -> {
+                val m = momentumItem!!
+                binding.tvDetailBadge.text = "DETAIL JADWAL MOMENTUM"
+                binding.tvDetailTitle.text = m.mataPelajaran
+                addRow(container, "ID Data", "#${m.id}")
+                addRow(container, "Tanggal Berlaku", m.tanggal)
+                addRow(container, "Jam Ke & Waktu", "Jam ke-${m.jamKe} (${m.jamMulai.take(5)} - ${m.jamSelesai.take(5)} WIB)")
+                addRow(container, "Guru Pengganti", m.namaGuruPengganti)
+                addRow(container, "Ruangan Baru", m.ruanganBaru)
+                addRow(container, "Jenis Perubahan", (m.statusPerubahan ?: "ganti_mapel").replace('_', ' ').uppercase())
+                addRow(container, "Alasan / Keterangan", m.keterangan ?: "-")
+            }
+
+            kalenderItem != null -> {
+                val k = kalenderItem!!
+                binding.tvDetailBadge.text = "DETAIL AGENDA KALENDER"
+                binding.tvDetailTitle.text = k.judul
+                addRow(container, "ID Data", "#${k.id}")
+                addRow(container, "Tanggal Mulai", k.tanggalMulai)
+                addRow(container, "Tanggal Selesai", k.tanggalSelesai)
+                addRow(container, "Kategori", k.kategori.replace('_', ' ').uppercase())
+                addRow(container, "Sumber Data", k.sumber.uppercase())
+                addRow(container, "Penyelenggara", k.penyelenggara ?: "-")
+                addRow(container, "Target Kelas", k.targetKelas ?: "Semua Kelas")
+                addRow(container, "Status Libur", if (k.isLibur) "Libur Sekolah" else "Aktif / KBM")
+                addRow(container, "Deskripsi", k.deskripsi ?: "-")
+            }
         }
     }
 
@@ -118,7 +138,7 @@ class DataDetailActivity : AppCompatActivity() {
     }
 
     private fun showDeleteConfirmation() {
-        val title = kalenderItem?.judul ?: momentumItem?.mataPelajaran ?: "Data ini"
+        val title = kalenderItem?.judul ?: regulerItem?.mataPelajaran ?: momentumItem?.mataPelajaran ?: "Data ini"
         AlertDialog.Builder(this)
             .setTitle("Konfirmasi Hapus Data")
             .setMessage("Apakah Anda yakin ingin menghapus \"$title\" secara permanen? Tindakan ini akan langsung memperbarui data siswa.")
@@ -132,14 +152,18 @@ class DataDetailActivity : AppCompatActivity() {
         lifecycleScope.launch {
             try {
                 val api = ApiClient.create(sessionManager)
-                val resp = if (entityType == DataFormActivity.ENTITY_MOMENTUM && momentumItem != null) {
-                    api.deleteAdminMomentum(momentumItem!!.id)
-                } else if (kalenderItem != null) {
-                    api.deleteAdminKalender(kalenderItem!!.id)
-                } else {
-                    Toast.makeText(this@DataDetailActivity, "Data tidak valid.", Toast.LENGTH_SHORT).show()
-                    binding.btnDetailDelete.isEnabled = true
-                    return@launch
+                val resp = when {
+                    entityType == DataFormActivity.ENTITY_JADWAL_REGULER && regulerItem != null ->
+                        api.deleteAdminJadwalReguler(regulerItem!!.id)
+                    entityType == DataFormActivity.ENTITY_MOMENTUM && momentumItem != null ->
+                        api.deleteAdminMomentum(momentumItem!!.id)
+                    kalenderItem != null ->
+                        api.deleteAdminKalender(kalenderItem!!.id)
+                    else -> {
+                        Toast.makeText(this@DataDetailActivity, "Data tidak valid.", Toast.LENGTH_SHORT).show()
+                        binding.btnDetailDelete.isEnabled = true
+                        return@launch
+                    }
                 }
 
                 if (resp.isSuccessful && resp.body()?.success == true) {

@@ -3,12 +3,14 @@ package com.smktelkom.ksjp.ui
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.smktelkom.ksjp.data.model.JadwalRegulerAdminDto
 import com.smktelkom.ksjp.data.model.KalenderItemDto
 import com.smktelkom.ksjp.data.model.MomentumAdminDto
 import com.smktelkom.ksjp.databinding.ItemAdminDataBinding
 
 sealed class AdminDataRow {
     data class KalenderRow(val item: KalenderItemDto) : AdminDataRow()
+    data class RegulerRow(val item: JadwalRegulerAdminDto) : AdminDataRow()
     data class MomentumRow(val item: MomentumAdminDto) : AdminDataRow()
 }
 
@@ -52,6 +54,14 @@ class AdminDataAdapter(
                     binding.tvAdminItemTitle.text = k.judul
                     val owner = k.penyelenggara?.takeIf { it.isNotBlank() } ?: k.sumber.uppercase()
                     binding.tvAdminItemMeta.text = "Sumber: ${k.sumber.uppercase()} • $owner"
+                }
+
+                is AdminDataRow.RegulerRow -> {
+                    val r = row.item
+                    binding.tvAdminItemBadge.text = "${r.hari.uppercase()} • JAM KE-${r.jamKe}"
+                    binding.tvAdminItemDate.text = "${r.jamMulai.take(5)} - ${r.jamSelesai.take(5)}"
+                    binding.tvAdminItemTitle.text = r.mataPelajaran
+                    binding.tvAdminItemMeta.text = "Guru: ${r.namaGuru} • Ruang ${r.ruangan}"
                 }
 
                 is AdminDataRow.MomentumRow -> {

@@ -186,7 +186,30 @@ data class AdminOverviewData(
     val kelas: KelasDto? = null,
     val stats: AdminStatsDto? = null,
     val kalender: List<KalenderItemDto> = emptyList(),
+    @SerializedName("jadwal_reguler") val jadwalReguler: List<JadwalRegulerAdminDto> = emptyList(),
     @SerializedName("jadwal_momentum") val jadwalMomentum: List<MomentumAdminDto> = emptyList(),
+)
+
+data class JadwalRegulerAdminDto(
+    val id: Int,
+    @SerializedName("id_kelas") val idKelas: Int? = null,
+    val hari: String,
+    @SerializedName("jam_ke") val jamKe: Int = 1,
+    @SerializedName("jam_mulai") val jamMulai: String,
+    @SerializedName("jam_selesai") val jamSelesai: String,
+    @SerializedName("mata_pelajaran") val mataPelajaran: String,
+    @SerializedName("nama_guru") val namaGuru: String,
+    val ruangan: String,
+) : Serializable
+
+data class JadwalRegulerFormRequest(
+    val hari: String,
+    @SerializedName("jam_ke") val jamKe: Int = 1,
+    @SerializedName("jam_mulai") val jamMulai: String,
+    @SerializedName("jam_selesai") val jamSelesai: String,
+    @SerializedName("mata_pelajaran") val mataPelajaran: String,
+    @SerializedName("nama_guru") val namaGuru: String,
+    val ruangan: String,
 )
 
 data class AdminStatsDto(

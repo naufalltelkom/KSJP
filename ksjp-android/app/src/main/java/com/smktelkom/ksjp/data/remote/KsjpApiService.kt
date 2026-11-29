@@ -4,6 +4,8 @@ import com.smktelkom.ksjp.data.model.AdminOverviewData
 import com.smktelkom.ksjp.data.model.ApiResponse
 import com.smktelkom.ksjp.data.model.BasicResponse
 import com.smktelkom.ksjp.data.model.JadwalHarianResponse
+import com.smktelkom.ksjp.data.model.JadwalRegulerAdminDto
+import com.smktelkom.ksjp.data.model.JadwalRegulerFormRequest
 import com.smktelkom.ksjp.data.model.KalenderFormRequest
 import com.smktelkom.ksjp.data.model.KalenderItemDto
 import com.smktelkom.ksjp.data.model.KalenderResponse
@@ -106,4 +108,16 @@ interface KsjpApiService {
 
     @DELETE("admin/momentum/{id}")
     suspend fun deleteAdminMomentum(@Path("id") id: Int): Response<BasicResponse>
+
+    @POST("admin/jadwal-reguler")
+    suspend fun createAdminJadwalReguler(@Body request: JadwalRegulerFormRequest): Response<ApiResponse<JadwalRegulerAdminDto>>
+
+    @PUT("admin/jadwal-reguler/{id}")
+    suspend fun updateAdminJadwalReguler(
+        @Path("id") id: Int,
+        @Body request: JadwalRegulerFormRequest,
+    ): Response<ApiResponse<JadwalRegulerAdminDto>>
+
+    @DELETE("admin/jadwal-reguler/{id}")
+    suspend fun deleteAdminJadwalReguler(@Path("id") id: Int): Response<BasicResponse>
 }
