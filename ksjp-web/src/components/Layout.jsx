@@ -35,11 +35,10 @@ export default function Layout({
     }
   });
   const [brandHovered, setBrandHovered] = useState(false);
-  const [liquidMorphing, setLiquidMorphing] = useState(false);
-  const [dragIndex, setDragIndex] = useState(null);
+  const [dragPos, setDragPos] = useState(null); // continuous float position while swiping
   const sidebarSearchRef = useRef(null);
   const bottomNavRef = useRef(null);
-  const morphTimerRef = useRef(null);
+  const pointerSwipeRef = useRef({ active: false, startX: 0, didSwipe: false });
 
   useEffect(() => {
     setLocalSearch(searchQuery);
@@ -59,22 +58,16 @@ export default function Layout({
     0,
     navItems.findIndex((item) => item.id === activeTab)
   );
-  const displayIndex = dragIndex !== null ? dragIndex : activeNavIndex;
+  const dropletPos = dragPos !== null ? dragPos : activeNavIndex;
+  const highlightedIndex = dragPos !== null ? Math.round(dragPos) : activeNavIndex;
 
-  useEffect(() => {
-    setLiquidMorphing(true);
-    if (morphTimerRef.current) clearTimeout(morphTimerRef.current);
-    morphTimerRef.current = setTimeout(() => setLiquidMorphing(false), 220);
-    return () => {
-      if (morphTimerRef.current) clearTimeout(morphTimerRef.current);
-    };
-  }, [activeTab]);
-
-  const resolveSwipeIndex = (clientX) => {
+  const resolveSwipeFloat = (clientX) => {
     const rect = bottomNavRef.current?.getBoundingClientRect();
     if (!rect || rect.width <= 0) return activeNavIndex;
-    const ratio = Math.min(0.999, Math.max(0, (clientX - rect.left) / rect.width));
-    return Math.floor(ratio * navItems.length);
+    const trackWidth = Math.max(1, rect.width - 8);
+    const slotWidth = trackWidth / navItems.length;
+    const raw = (clientX - rect.left - 4 - slotWidth / 2) / slotWidth;
+    return Math.min(navItems.length - 1, Math.max(0, raw));
   };
 
   const toggleCollapsed = () => {
@@ -805,65 +798,76 @@ export default function Layout({
         </main>
       </div>
 
-      {/* Mobile iOS Liquid Glass Bottom Navigation Bar (Grey Glass + Black Text; Active Turns Red Only When Droplet Arrives) */}
+      {/* Mobile iOS Liquid Glass Bottom Navigation Bar (Zero-Delay Smooth Sliding Droplet Pill) */}
       <nav
         ref={bottomNavRef}
         onPointerDown={(e) => {
           if (e.pointerType === 'mouse' && e.button !== 0) return;
-          const idx = resolveSwipeIndex(e.clientX);
-          setDragIndex(idx);
-          setLiquidMorphing(true);
+          pointerSwipeRef.current = { active: true, startX: e.clientX, didSwipe: false };
         }}
         onPointerMove={(e) => {
-          if (dragIndex === null) return;
-          setDragIndex(resolveSwipeIndex(e.clientX));
+          if (!pointerSwipeRef.current.active) return;
+          if (!pointerSwipeRef.current.didSwipe && Math.abs(e.clientX - pointerSwipeRef.current.startX) < 6) {
+            return;
+          }
+          pointerSwipeRef.current.didSwipe = true;
+          setDragPos(resolveSwipeFloat(e.clientX));
         }}
         onPointerUp={(e) => {
-          if (dragIndex === null) return;
-          const finalIdx = resolveSwipeIndex(e.clientX);
-          setDragIndex(null);
-          const targetItem = navItems[finalIdx];
-          if (targetItem && targetItem.id !== activeTab) {
-            onSelectTab(targetItem.id);
-          } else {
-            setTimeout(() => setLiquidMorphing(false), 220);
+          if (!pointerSwipeRef.current.active) return;
+          const wasSwipe = pointerSwipeRef.current.didSwipe;
+          pointerSwipeRef.current.active = false;
+          setDragPos(null);
+          if (wasSwipe) {
+            const finalIdx = Math.round(resolveSwipeFloat(e.clientX));
+            const targetItem = navItems[finalIdx];
+            if (targetItem && targetItem.id !== activeTab) {
+              onSelectTab(targetItem.id);
+            }
           }
         }}
         onPointerCancel={() => {
-          setDragIndex(null);
-          setLiquidMorphing(false);
+          pointerSwipeRef.current.active = false;
+          pointerSwipeRef.current.didSwipe = false;
+          setDragPos(null);
         }}
         className="lg:hidden fixed bottom-3 inset-x-2.5 sm:inset-x-3.5 z-30 ios-liquid-glass-nav p-1 grid items-center select-none touch-pan-y"
         style={{ gridTemplateColumns: `repeat(${navItems.length}, minmax(0, 1fr))` }}
       >
-        {/* Sliding & Stretching Liquid Droplet Pill */}
+        {/* Exact Slot-Aligned Liquid Droplet Pill */}
         <span
           aria-hidden="true"
-          className={`ios-liquid-droplet ${liquidMorphing ? 'is-morphing' : ''}`}
+          className={`ios-liquid-droplet ${dragPos !== null ? 'is-dragging' : ''}`}
           style={{
             width: `calc((100% - 8px) / ${navItems.length})`,
-            transform: `translateX(${displayIndex * 100}%) scale(${
-              liquidMorphing ? '1.08, 1.14' : '1, 1'
-            })`,
+            transform: `translate3d(${dropletPos * 100}%, 0, 0)`,
           }}
         />
 
-        {navItems.map((item) => {
-          const isSettledActive = !liquidMorphing && dragIndex === null && activeTab === item.id;
+        {navItems.map((item, idx) => {
+          const isActiveItem = highlightedIndex === idx;
           return (
             <button
               key={item.id}
               type="button"
-              onClick={() => onSelectTab(item.id)}
-              className={`relative z-10 flex flex-col items-center justify-center gap-0.5 py-2 rounded-full transition-colors duration-200 cursor-pointer min-w-0 ${
+              onClick={() => {
+                if (pointerSwipeRef.current.didSwipe) {
+                  pointerSwipeRef.current.didSwipe = false;
+                  return;
+                }
+                if (item.id !== activeTab) {
+                  onSelectTab(item.id);
+                }
+              }}
+              className={`relative z-10 flex flex-col items-center justify-center gap-0.5 py-2 rounded-full cursor-pointer min-w-0 ${
                 navItems.length > 5 ? 'text-[9.5px] sm:text-[10px]' : 'text-[10px]'
               } ${
-                isSettledActive ? 'text-[#123249] font-extrabold' : 'text-[#061222] font-semibold'
+                isActiveItem ? 'text-[#123249] font-extrabold' : 'text-[#061222] font-semibold'
               }`}
             >
               <span
-                className={`material-symbols-outlined text-[19px] sm:text-[20px] transition-transform duration-200 ${
-                  isSettledActive ? 'material-symbols-fill scale-105 text-[#123249]' : 'text-[#061222]'
+                className={`material-symbols-outlined text-[19px] sm:text-[20px] ${
+                  isActiveItem ? 'material-symbols-fill text-[#123249]' : 'text-[#061222]'
                 }`}
               >
                 {item.icon}

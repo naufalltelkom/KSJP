@@ -1,13 +1,14 @@
-const CACHE_NAME = 'ksjp-stematel-shell-v21';
+const CACHE_NAME = 'ksjp-stematel-shell-v22';
 const APP_SHELL = [
   '/',
-  '/manifest.webmanifest?v=4',
-  '/favicon.svg?v=3',
+  '/manifest.webmanifest?v=5',
+  '/favicon.svg?v=4',
+  '/images/ksjp-logo-v4.png',
   '/images/ksjp-logo-v3.png',
   '/images/ksjp-logo.png',
-  '/icons/ksjp-icon-192-v3.png',
-  '/icons/ksjp-icon-512-v3.png',
-  '/icons/ksjp-apple-touch-icon-v3.png',
+  '/icons/ksjp-icon-192-v4.png',
+  '/icons/ksjp-icon-512-v4.png',
+  '/icons/ksjp-apple-touch-icon-v4.png',
   '/icons/icon-192.png',
   '/icons/apple-touch-icon.png',
 ];

@@ -1,5 +1,5 @@
 {
-  "id": "/?v=20261129-navy",
+  "id": "/?v=20261129-navy-v4",
   "name": "KSJP — SMK Telkom Purwokerto",
   "short_name": "KSJP Stematel",
   "description": "Kalender Siswa & Jadwal Pelajaran Real-Time SMK Telkom Purwokerto Tahun Pelajaran 2026/2027.",
@@ -12,25 +12,25 @@
   "lang": "id",
   "icons": [
     {
-      "src": "/icons/ksjp-icon-192-v3.png",
+      "src": "/icons/ksjp-icon-192-v4.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/ksjp-icon-maskable-192-v3.png",
+      "src": "/icons/ksjp-icon-maskable-192-v4.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "/icons/ksjp-icon-512-v3.png",
+      "src": "/icons/ksjp-icon-512-v4.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/ksjp-icon-maskable-512-v3.png",
+      "src": "/icons/ksjp-icon-maskable-512-v4.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

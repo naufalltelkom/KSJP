@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
 import Layout from './components/Layout';
-import { mountCoastalLiquidBubbles } from './utils/liquidBubble';
 import KsjpSplashOverlay from './components/KsjpSplashOverlay';
 import LoginView from './components/LoginView';
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -35,6 +34,8 @@ function PortalShell() {
       return 'dashboard';
     }
   });
+  const [pageTab, setPageTab] = useState(activeTab);
+  const [, startTabTransition] = useTransition();
   const [kalenderSearch, setKalenderSearch] = useState('');
 
   const [jadwalData, setJadwalData] = useState(null);
@@ -151,8 +152,10 @@ function PortalShell() {
       if (postTab) {
         if (postTab === 'admin' && (user?.role === 'guru' || user?.role === 'admin_organisasi')) {
           setActiveTab('admin');
+          setPageTab('admin');
         } else if (postTab !== 'admin') {
           setActiveTab(postTab);
+          setPageTab(postTab);
         }
         cleanupTabTimer = setTimeout(() => {
           try {
@@ -237,6 +240,9 @@ function PortalShell() {
     if (typeof window !== 'undefined' && window.scrollY > 0) {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
+    startTabTransition(() => {
+      setPageTab(nextTab);
+    });
   }, []);
 
   if (startupStage !== 'hidden' || initializing) {
@@ -276,8 +282,8 @@ function PortalShell() {
       toast={toast}
       onDismissToast={() => setToast(null)}
     >
-      <div key={activeTab} className="ksjp-page-transition flex-1 flex flex-col min-w-0 w-full">
-        {activeTab === 'dashboard' && (
+      <div key={pageTab} className="ksjp-page-transition flex-1 flex flex-col min-w-0 w-full">
+        {pageTab === 'dashboard' && (
           <DashboardPage
             jadwalData={jadwalData}
             kalenderItems={kalenderItems}
@@ -288,13 +294,13 @@ function PortalShell() {
           />
         )}
 
-        {activeTab === 'jadwal' && <JadwalPage initialHarianData={jadwalData?.harian} />}
+        {pageTab === 'jadwal' && <JadwalPage initialHarianData={jadwalData?.harian} />}
 
-        {activeTab === 'kalender' && (
+        {pageTab === 'kalender' && (
           <KalenderPage kalenderItems={kalenderItems} externalSearch={kalenderSearch} />
         )}
 
-        {activeTab === 'notifikasi' && (
+        {pageTab === 'notifikasi' && (
           <NotifikasiPage
             notifikasiState={notifikasiState}
             onMarkRead={handleMarkRead}
@@ -303,19 +309,17 @@ function PortalShell() {
           />
         )}
 
-        {activeTab === 'admin' && (user?.role === 'guru' || user?.role === 'admin_organisasi') && (
+        {pageTab === 'admin' && (user?.role === 'guru' || user?.role === 'admin_organisasi') && (
           <AdminPortalPage />
         )}
 
-        {activeTab === 'profil' && <ProfilPage />}
+        {pageTab === 'profil' && <ProfilPage />}
       </div>
     </Layout>
   );
 }
 
 export default function App() {
-  useEffect(() => mountCoastalLiquidBubbles(), []);
-
   return (
     <AuthProvider>
       <PortalShell />

@@ -11,26 +11,26 @@ const TIPE_META = {
   momentum: {
     label: 'Jadwal Momentum',
     icon: 'bolt',
-    badge: 'bg-[#EBF3F9] text-[#123249] border border-[#E2E8F0]',
-    iconWrap: 'bg-[#123249] text-white',
+    badge: 'bg-rose-50 text-[#ba1a1a] border border-rose-200',
+    iconWrap: 'bg-rose-100 text-[#ba1a1a] border border-rose-200',
   },
   kalender: {
     label: 'Agenda Kalender',
     icon: 'calendar_month',
-    badge: 'bg-[#EBF3F9] text-[#123249] border border-[#E2E8F0]',
-    iconWrap: 'bg-[#EBF3F9] text-[#123249] border border-[#E2E8F0]',
+    badge: 'bg-blue-50 text-blue-700 border border-blue-200',
+    iconWrap: 'bg-blue-100 text-blue-700 border border-blue-200',
   },
   pergantian_jam: {
     label: 'Pergantian Jam',
     icon: 'alarm',
-    badge: 'bg-[#FEF3C7] text-[#061222] border border-[#F59E0B]',
-    iconWrap: 'bg-[#F59E0B] text-[#061222]',
+    badge: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+    iconWrap: 'bg-emerald-100 text-emerald-700 border border-emerald-200',
   },
   pengumuman: {
     label: 'Pengumuman',
     icon: 'campaign',
-    badge: 'bg-[#EBF3F9] text-[#061222] border border-[#E2E8F0]',
-    iconWrap: 'bg-[#EBF3F9] text-[#123249] border border-[#E2E8F0]',
+    badge: 'bg-amber-50 text-amber-800 border border-amber-200',
+    iconWrap: 'bg-amber-100 text-amber-800 border border-amber-200',
   },
 };
 
@@ -80,7 +80,7 @@ export default function NotifikasiPage({
           <div className="text-[11px] font-bold uppercase tracking-wider text-[#123249]">
             PORTAL KSJP &gt; NOTIFIKASI REAL-TIME
           </div>
-          <h1 className="text-2xl font-extrabold text-[#061222] mt-1">
+          <h1 className="text-2xl font-extrabold text-[#123249] mt-1">
             Pusat Notifikasi &amp; Pengingat Jam Pelajaran
           </h1>
           <p className="text-sm text-slate-600 mt-1">
@@ -332,7 +332,7 @@ export default function NotifikasiPage({
                       )}
                     </div>
 
-                    <h3 className="text-base font-bold text-[#061222]">{notif.judul}</h3>
+                    <h3 className="text-base font-bold text-[#123249]">{notif.judul}</h3>
                     <p className="text-sm text-slate-600 leading-relaxed">{notif.pesan}</p>
                   </div>
                 </div>
