@@ -2,6 +2,8 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Auth\KsjpAdminLogin;
+use App\Filament\Pages\Auth\KsjpAdminRegister;
 use App\Filament\Widgets\KalenderDashboardWidget;
 use App\Filament\Widgets\KsjpStatsOverview;
 use App\Http\Middleware\AllowFilamentIframe;
@@ -40,7 +42,8 @@ class AdminPanelProvider extends PanelProvider
             ->renderHook(PanelsRenderHook::SIDEBAR_LOGO_AFTER, fn () => view('filament.glassy-sidebar-toggle'))
             ->renderHook(PanelsRenderHook::SIDEBAR_NAV_START, fn () => view('filament.glassy-sidebar-search'))
             ->renderHook(PanelsRenderHook::SIDEBAR_FOOTER, fn () => view('filament.glassy-sidebar-footer'))
-            ->login()
+            ->login(KsjpAdminLogin::class)
+            ->registration(KsjpAdminRegister::class)
             ->colors([
                 'primary' => Color::Amber,
             ])

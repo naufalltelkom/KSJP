@@ -7,6 +7,7 @@ import {
   getStoredUser,
   loginRequest,
   logoutRequest,
+  registerRequest,
   setAuthSession,
   uploadProfilePhoto as uploadProfilePhotoApi,
 } from '../services/api';
@@ -48,6 +49,15 @@ export function AuthProvider({ children }) {
 
   const login = useCallback(async (identifier, password, { deferCommit = false } = {}) => {
     const res = await loginRequest(identifier, password);
+    if (!deferCommit) {
+      setToken(res.data.token);
+      setUser(res.data.user);
+    }
+    return res.data;
+  }, []);
+
+  const register = useCallback(async (payload, { deferCommit = false } = {}) => {
+    const res = await registerRequest(payload);
     if (!deferCommit) {
       setToken(res.data.token);
       setUser(res.data.user);
@@ -103,6 +113,7 @@ export function AuthProvider({ children }) {
         initializing,
         isAuthenticated: Boolean(token && user),
         login,
+        register,
         commitAuth,
         logout,
         syncProfile,

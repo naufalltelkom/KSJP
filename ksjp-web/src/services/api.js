@@ -95,6 +95,26 @@ export async function loginRequest(identifier, password) {
   return res;
 }
 
+export async function registerRequest({ namaLengkap, nis, username, password }) {
+  const res = await apiRequest('/register', {
+    method: 'POST',
+    requiresAuth: false,
+    body: {
+      nama_lengkap: namaLengkap,
+      nis,
+      username: username || undefined,
+      password,
+      device_name: 'ksjp-web',
+    },
+  });
+
+  if (res?.data?.token && res?.data?.user) {
+    setAuthSession(res.data.token, res.data.user);
+  }
+
+  return res;
+}
+
 export function createFilamentSso() {
   return apiRequest('/admin/filament-sso', { method: 'POST' });
 }

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\UserRole;
+use App\Filament\Pages\Auth\KsjpAdminLogin;
 use App\Models\JadwalMomentum;
 use App\Models\JadwalPelajaran;
 use App\Models\KalenderAkademik;
@@ -17,6 +18,7 @@ use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 class KsjpApiAndRbacTest extends TestCase
@@ -871,5 +873,43 @@ class KsjpApiAndRbacTest extends TestCase
             ->deleteJson('/api/profile-photo')
             ->assertOk()
             ->assertJsonPath('data.foto_profil', null);
+    }
+
+    public function test_filament_admin_login_and_register_split_pages_work_correctly(): void
+    {
+        $this->get('/admin/login')
+            ->assertOk()
+            ->assertSee('Masuk Panel Admin')
+            ->assertSee('Daftar Akun Admin');
+
+        $this->get('/admin/register')
+            ->assertOk()
+            ->assertSee('Daftar Akun KSJP Admin');
+
+        // Student cannot sign in via KSJP Admin login
+        Livewire::test(KsjpAdminLogin::class)
+            ->set('loginIdentifier', '541251216')
+            ->set('loginPassword', 'stematel2026')
+            ->call('submitLogin')
+            ->assertHasErrors(['loginIdentifier']);
+
+        // New Admin Organisasi can register directly from KSJP Admin split page
+        Livewire::test(KsjpAdminLogin::class)
+            ->set('regNama', 'Pengurus PMR Baru')
+            ->set('regEmail', 'pmr.baru@smktelkom-pwt.sch.id')
+            ->set('regUsername', 'pmr.baru')
+            ->set('regRole', 'admin_organisasi')
+            ->set('regJabatan', 'PMR')
+            ->set('regPassword', 'rahasia123')
+            ->set('regPasswordConfirmation', 'rahasia123')
+            ->call('submitRegister')
+            ->assertRedirect('/admin');
+
+        $this->assertDatabaseHas('users', [
+            'email' => 'pmr.baru@smktelkom-pwt.sch.id',
+            'username' => 'pmr.baru',
+            'role' => 'admin_organisasi',
+            'jabatan_organisasi' => 'PMR',
+        ]);
     }
 }
